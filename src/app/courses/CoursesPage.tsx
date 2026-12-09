@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/siteUrl";
 import CourseGrid from "@/components/courses/CourseGrid";
 import { CourseGuide } from "@/components/courses/CourseGuide";
 import { CourseClosingCTA } from "@/components/courses/CourseClosingCTA";
@@ -63,7 +64,7 @@ export default async function CoursesPage({
     itemListElement: courses.map((c, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/courses/${c.slug}`,
+      url: `${siteUrl()}/courses/${c.slug}`,
       name: c.title,
     })),
   };

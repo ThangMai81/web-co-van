@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/siteUrl";
 import ProgramGrid from "@/components/programs/ProgramGrid";
 import {
   ProgramJourneyCurve,
@@ -71,7 +72,7 @@ export default async function ProgramsPage({
     itemListElement: programs.map((p, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/programs/${p.slug}`,
+      url: `${siteUrl()}/programs/${p.slug}`,
       name: p.title,
     })),
   };
