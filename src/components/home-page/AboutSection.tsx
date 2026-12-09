@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   Briefcase,
   CalendarCheck,
@@ -62,30 +62,37 @@ const ABOUT_CARDS: { icon: LucideIcon; title: string; desc: string }[] = [
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
+  // "static": hiện sẵn (HTML từ máy chủ, khi JS lỗi hoặc đã nằm trong màn hình);
+  // "hidden": chỉ ẩn khi JS đã chạy và khối còn nằm dưới màn hình; "shown": đã cuộn tới.
+  const [phase, setPhase] = useState<"static" | "hidden" | "shown">("static");
+  const visible = phase !== "hidden";
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || typeof IntersectionObserver === "undefined") return;
 
-    // Respect prefers-reduced-motion
     let prefersReduced = false;
     try {
       prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     } catch { /* noop */ }
-    if (prefersReduced) { setVisible(true); return; }
+    if (prefersReduced) return;
+    if (section.getBoundingClientRect().top < window.innerHeight) return;
 
+    const hide = window.setTimeout(() => setPhase((p) => (p === "static" ? "hidden" : p)), 0);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          setPhase("shown");
           observer.unobserve(section);
         }
       },
       { threshold: 0.1 },
     );
     observer.observe(section);
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(hide);
+      observer.disconnect();
+    };
   }, []);
 
   return (
