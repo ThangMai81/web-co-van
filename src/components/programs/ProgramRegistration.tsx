@@ -2,7 +2,7 @@
 
 import type { ProgramRegistration as Registration } from "@/types/program";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 const REGISTRATION_STEPS = [
   { step: "01", label: "Liên hệ", desc: "Gọi hoặc nhắn tin cho Sunshine Center qua số hotline bên dưới." },
@@ -22,20 +22,26 @@ export default function ProgramRegistration({
   hideRepeatedImage?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  // Hiện sẵn trong HTML; chỉ ẩn để chạy hiệu ứng khi JS đã sẵn sàng và khối còn nằm dưới màn hình.
+  const [phase, setPhase] = useState<"static" | "hidden" | "shown">("static");
+  const visible = phase !== "hidden";
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
     let prefersReduced = false;
     try { prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { /* noop */ }
-    if (prefersReduced || typeof IntersectionObserver === "undefined") { setVisible(true); return; }
+    if (prefersReduced || el.getBoundingClientRect().top < window.innerHeight) return;
+    const hide = window.setTimeout(() => setPhase((p) => (p === "static" ? "hidden" : p)), 0);
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
+      ([entry]) => { if (entry.isIntersecting) { setPhase("shown"); observer.disconnect(); } },
       { threshold: 0.1 },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(hide);
+      observer.disconnect();
+    };
   }, []);
 
   const seatsLeft =
