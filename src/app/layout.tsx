@@ -30,12 +30,7 @@ export const metadata: Metadata = {
     siteName: "Sunshine Center",
     description: SITE_DESCRIPTION,
   },
-  icons: {
-    icon: [
-      { url: "/images/Sunshine_brand_without_slogan.png", type: "image/png" },
-    ],
-    apple: "/images/Sunshine_brand_without_slogan.png",
-  },
+  // Biểu tượng tab/màn hình chính: src/app/favicon.ico, icon.png, apple-icon.png (bản thu nhỏ của logo).
 };
 
 export const viewport: Viewport = {
