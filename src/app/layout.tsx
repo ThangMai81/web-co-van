@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { BackToTop } from "@/components/navigation/BackToTop";
 import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
+import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { editorialFont } from "@/lib/editorialFont";
 import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
@@ -45,6 +46,7 @@ export default function RootLayout({
   return (
     <html lang="vi" className={`${beVietnamPro.variable} ${editorialFont.variable}`} data-scroll-behavior="smooth">
       <body>
+        <SkipToContent />
         <GoogleOAuthProvider
           clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID as string}
         >

@@ -89,6 +89,11 @@ body {
   overflow-x: clip;
 }
 
+/* Tiêu đề nhận focus từ link "Bỏ qua tới nội dung chính" không cần khung viền. */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
 @keyframes route-detail-fade {
   from {
     opacity: 0.88;
