@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import AuthScene from "@/components/auth/AuthScene";
 import Link from "next/link";
@@ -18,6 +18,19 @@ const delay = (ms: number) =>
 
 export function SignIn() {
   const [mode, setMode] = useState<Mode>("login");
+  // Nút Google có chiều rộng cố định: đo khung chứa để nút không tràn khỏi thẻ trên điện thoại nhỏ.
+  const googleSlotRef = useRef<HTMLDivElement>(null);
+  const [googleWidth, setGoogleWidth] = useState(310);
+  useEffect(() => {
+    const slot = googleSlotRef.current;
+    if (!slot || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const next = Math.max(200, Math.min(310, Math.floor(entry.contentRect.width)));
+      setGoogleWidth((prev) => (prev === next ? prev : next));
+    });
+    observer.observe(slot);
+    return () => observer.disconnect();
+  }, []);
   const [formError, setFormError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -237,12 +250,13 @@ export function SignIn() {
                 {mode === "login" ? "Chào mừng trở lại" : "Tạo tài khoản mới"}
               </h1>
 
-              <div className="mb-3 flex justify-center">
+              <div ref={googleSlotRef} className="mb-3 flex justify-center">
                 <GoogleLogin
+                  key={googleWidth}
                   onSuccess={handleGoogleSuccess}
                   onError={() => setFormError("Đăng nhập Google thất bại")}
                   text={mode === "login" ? "signin_with" : "signup_with"}
-                  width="310"
+                  width={String(googleWidth)}
                 />
               </div>
 
