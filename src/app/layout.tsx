@@ -4,6 +4,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import { BackToTop } from "@/components/navigation/BackToTop";
 import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
 import { editorialFont } from "@/lib/editorialFont";
+import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -16,7 +17,7 @@ const SITE_DESCRIPTION =
   "Sunshine Center đồng hành cùng bạn qua các khóa học, coaching 1:1 và những hành trình trải nghiệm để khai tâm, chữa lành và tìm lại chính mình.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://web-co-van.onrender.com"),
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "Sunshine Center — Giá trị tạo nên thương hiệu",
     template: "%s — Sunshine Center",
