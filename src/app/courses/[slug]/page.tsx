@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import CourseDetailPage, { getCourseDetail } from "@/components/courses/CourseDetailPage";
 import { getCourseDisplayImage } from "@/components/courses/courseThumbnails";
 import { metaDescription } from "@/lib/metaText";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteUrl } from "@/lib/siteUrl";
 
 export async function generateMetadata({
   params,
@@ -37,5 +39,28 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  return <CourseDetailPage slug={slug} />;
+  let schema: Record<string, unknown> | null = null;
+  try {
+    const data = await getCourseDetail(slug);
+    if (data) {
+      const { course } = data;
+      schema = {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: course.title,
+        description: metaDescription(course.description || course.slogan, 300) ?? course.title,
+        url: `${siteUrl()}/courses/${slug}`,
+        inLanguage: "vi",
+        provider: { "@type": "EducationalOrganization", name: "Sunshine Center", url: siteUrl() },
+      };
+    }
+  } catch {
+    // Không có dữ liệu có cấu trúc khi back-end đang khởi động; phần trang tự xử lý lỗi.
+  }
+  return (
+    <>
+      {schema && <JsonLd data={schema} />}
+      <CourseDetailPage slug={slug} />
+    </>
+  );
 }
