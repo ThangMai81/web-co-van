@@ -36,7 +36,9 @@ function lgSpan(index: number, total: number): 1 | 2 | 4 {
 }
 
 export function VideoGallery() {
-  const [videos, setVideos] = useState<Video[]>([]);
+  // null = đang tải: vẫn giữ chỗ cho mục #videos để nút "Xem video" ở hero luôn có chỗ để nhảy tới.
+  const [loadedVideos, setVideos] = useState<Video[] | null>(null);
+  const videos = loadedVideos ?? [];
   const [activeVideo, setActiveVideo] = useState<Video | null>(null);
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
   const activeTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -49,6 +51,12 @@ export function VideoGallery() {
       .then((json) => setVideos(json.data ?? []))
       .catch(() => setVideos([]));
   }, []);
+
+  // Mở thẳng link /#videos: trình duyệt cuộn trước khi danh sách video tải xong, nên cuộn lại khi đã có.
+  useEffect(() => {
+    if (!loadedVideos?.length || window.location.hash !== "#videos") return;
+    sectionRef.current?.scrollIntoView({ block: "start" });
+  }, [loadedVideos]);
 
   // Hiệu ứng xuất hiện khi cuộn tới (chỉ bật khi có video để hiển thị).
   useEffect(() => {
@@ -73,6 +81,9 @@ export function VideoGallery() {
     return () => observer.disconnect();
   }, [videos.length]);
 
+  if (loadedVideos === null) {
+    return <section id="videos" aria-busy="true" className="min-h-[60vh] bg-blue/5 py-28" />;
+  }
   if (videos.length === 0) return null;
 
   return (
