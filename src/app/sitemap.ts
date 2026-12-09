@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { fetchApiJson, swrCached } from "@/lib/apiCache";
 import { siteUrl } from "@/lib/siteUrl";
+import { getCoaches } from "@/data/coaches";
 
 // Tạo lại sitemap tối đa mỗi giờ một lần.
 export const revalidate = 3600;
@@ -35,7 +36,11 @@ async function listSlugs(path: string): Promise<{ slug: string; updatedAt?: stri
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  const [programs, courses] = await Promise.all([listSlugs("/api/programs"), listSlugs("/api/courses")]);
+  const [programs, courses, coaches] = await Promise.all([
+    listSlugs("/api/programs"),
+    listSlugs("/api/courses"),
+    getCoaches().catch(() => []),
+  ]);
   return [
     ...STATIC_ROUTES.map(({ path, priority }) => ({ url: `${base}${path}`, changeFrequency: "weekly" as const, priority })),
     ...programs.map(({ slug, updatedAt }) => ({
@@ -44,6 +49,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    // Bỏ các hồ sơ minh hoạ (slug kết thúc bằng "-demo").
+    ...coaches
+      .filter((coach) => !coach.slug.endsWith("-demo"))
+      .map((coach) => ({
+        url: `${base}/coaching/${coach.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     ...courses.map(({ slug, updatedAt }) => ({
       url: `${base}/courses/${slug}`,
       ...(updatedAt ? { lastModified: updatedAt } : {}),

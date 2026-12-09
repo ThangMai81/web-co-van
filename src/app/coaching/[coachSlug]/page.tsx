@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +13,7 @@ import { getCoach } from "@/data/coaches";
 import { CoachDetailMotion } from "@/components/coaching/CoachDetailMotion";
 import m from "@/components/coaching/CoachDetailMotion.module.css";
 import { Clock3, MapPin, UsersRound } from "lucide-react";
+import { metaDescription } from "@/lib/metaText";
 
 const SESSION_BASICS = [
   { icon: UsersRound, title: "Riêng tư, 1 đối 1", desc: "Chỉ có bạn và người đồng hành trong suốt phiên." },
@@ -20,6 +22,19 @@ const SESSION_BASICS = [
 ];
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ coachSlug: string }>;
+}): Promise<Metadata> {
+  const { coachSlug } = await params;
+  const coach = await getCoach(coachSlug);
+  if (!coach) return { title: "Người đồng hành" };
+  const title = `${coach.name} — Coaching 1:1`;
+  const description = metaDescription(coach.bio);
+  return { title, description, openGraph: { title, description } };
+}
 
 export default async function CoachProfilePage({
   params,

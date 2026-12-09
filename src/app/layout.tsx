@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { BackToTop } from "@/components/navigation/BackToTop";
@@ -36,6 +36,11 @@ export const metadata: Metadata = {
     ],
     apple: "/images/Sunshine_brand_without_slogan.png",
   },
+};
+
+export const viewport: Viewport = {
+  // Màu thanh địa chỉ trình duyệt trên điện thoại, theo màu xanh thương hiệu.
+  themeColor: "#142850",
 };
 
 export default function RootLayout({
