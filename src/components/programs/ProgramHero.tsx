@@ -131,7 +131,8 @@ export default function ProgramHero({
                     src={coverImage}
                     alt=""
                     fill
-                    sizes="42rem"
+                    // Lớp nền bị làm mờ mạnh: bản nhỏ là đủ.
+                    sizes="128px"
                     className="scale-125 object-cover opacity-70 blur-2xl saturate-150"
                   />
                   <span className="absolute inset-0 bg-gradient-to-b from-blue/10 via-transparent to-blue/40" />

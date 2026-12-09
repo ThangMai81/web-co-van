@@ -11,7 +11,8 @@ export function DetailHeroBackdrop({ image }: { image?: string | null }) {
           src={image}
           alt=""
           fill
-          sizes="100vw"
+          // Ảnh bị làm mờ 36px nên chỉ cần bản rất nhỏ: nhìn như nhau, nhẹ hơn hàng trăm KB.
+          sizes="128px"
           loading="eager"
           className={styles.backdropImage}
         />
