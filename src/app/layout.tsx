@@ -12,10 +12,22 @@ const beVietnamPro = Be_Vietnam_Pro({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const SITE_DESCRIPTION =
+  "Sunshine Center đồng hành cùng bạn qua các khóa học, coaching 1:1 và những hành trình trải nghiệm để khai tâm, chữa lành và tìm lại chính mình.";
+
 export const metadata: Metadata = {
-  title: "Sunshine Center — Giá trị tạo nên thương hiệu",
-  description:
-    "Sunshine Center - nơi tạo nên những giá trị bền vững cho cộng đồng.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://web-co-van.onrender.com"),
+  title: {
+    default: "Sunshine Center — Giá trị tạo nên thương hiệu",
+    template: "%s — Sunshine Center",
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: "Sunshine Center",
+    description: SITE_DESCRIPTION,
+  },
   icons: {
     icon: [
       { url: "/images/Sunshine_brand_without_slogan.png", type: "image/png" },

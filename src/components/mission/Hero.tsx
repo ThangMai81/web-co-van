@@ -45,7 +45,7 @@ export function Hero() {
           </div>
           <h1 className={`${styles.heading} ${missionHeadingFont.variable}`}>
             <MissionHeroMetallicSweep>
-              <span className={styles.headingLine}>Khai tâm mở lối</span>
+              <span className={styles.headingLine}>Khai tâm mở lối</span>{" "}
               <span className={styles.headingLine}>Tìm lại chính mình</span>
             </MissionHeroMetallicSweep>
           </h1>

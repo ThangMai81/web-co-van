@@ -64,7 +64,7 @@ function isProgramDetailData(value: unknown): value is Program {
   );
 }
 
-async function getProgram(slug: string): Promise<Program | null> {
+export async function getProgram(slug: string): Promise<Program | null> {
   return fetchDetailRouteData(
     (process.env.NEXT_PUBLIC_API_URL ?? "") + "/api/programs/" + slug,
     isProgramDetailData,

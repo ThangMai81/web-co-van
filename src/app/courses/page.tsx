@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import CoursesPage from "./CoursesPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
+
+export const metadata: Metadata = {
+  title: "Khóa học",
+  description:
+    "Các khóa học của Sunshine Center giúp bạn hiểu mình, chữa lành và phát triển, đồng hành cùng bạn từng bước một.",
+};
 
 export default async function Page({
   searchParams,

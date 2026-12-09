@@ -84,6 +84,9 @@ html:has(.route-detail-enter) {
 body {
   background: var(--color-cream);
   color: var(--color-ink);
+  /* Hiệu ứng trượt vào (translate-x) không được làm trang rộng ra và kéo ngang được trên điện thoại.
+     `clip` (không phải `hidden`) nên không tạo vùng cuộn mới, thanh menu sticky vẫn hoạt động. */
+  overflow-x: clip;
 }
 
 @keyframes route-detail-fade {

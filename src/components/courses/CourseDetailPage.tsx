@@ -158,7 +158,7 @@ function isCourseDetailResponseData(
   );
 }
 
-async function getCourseDetail(
+export async function getCourseDetail(
   slug: string,
 ): Promise<CourseDetailResponse | null> {
   return fetchDetailRouteData(
