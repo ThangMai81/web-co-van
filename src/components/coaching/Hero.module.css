@@ -26,3 +26,9 @@
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .gravityInitial {
+    animation: none;
+  }
+}
