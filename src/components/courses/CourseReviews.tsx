@@ -176,7 +176,7 @@ export default function CourseReviews({
                   </div>
                 </div>
                 <span className="shrink-0 text-xs font-medium text-blue/40">
-                  {new Date(review.createdAt).toLocaleDateString("vi-VN")}
+                  {new Date(review.createdAt).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
                 </span>
               </div>
               {review.comment && (

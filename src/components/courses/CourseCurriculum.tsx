@@ -8,7 +8,9 @@ import CurriculumAccordionItem from "./CurriculumAccordionItem";
 
 function formatDate(dateStr?: string) {
   if (!dateStr) return "";
+  // Cố định múi giờ Việt Nam: máy chủ (UTC) và trình duyệt phải ra cùng một chuỗi, tránh lỗi hydration.
   return new Date(dateStr).toLocaleString("vi-VN", {
+    timeZone: "Asia/Ho_Chi_Minh",
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

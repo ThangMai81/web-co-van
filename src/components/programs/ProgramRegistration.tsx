@@ -93,7 +93,7 @@ export default function ProgramRegistration({
           {registration.deadline && (
             <span className="text-sm font-medium text-white/70">
               Hạn đăng ký:{" "}
-              {new Date(registration.deadline).toLocaleDateString("vi-VN")}
+              {new Date(registration.deadline).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
             </span>
           )}
         </div>
