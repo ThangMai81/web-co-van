@@ -275,6 +275,7 @@ export function SignIn() {
                     name="name"
                     label="Họ và tên"
                     type="text"
+                    autoComplete="name"
                     placeholder="Nguyễn Văn A"
                     className={styles.fieldEnter}
                   />
@@ -284,6 +285,7 @@ export function SignIn() {
                   name="email"
                   label="Email"
                   type="email"
+                  autoComplete="email"
                   placeholder="ban@email.com"
                   error={fieldErrors.email}
                 />
@@ -295,6 +297,7 @@ export function SignIn() {
                       name="password"
                       label="Mật khẩu"
                       type="password"
+                      autoComplete="new-password"
                       placeholder="••••••••"
                       error={fieldErrors.password}
                     />
@@ -302,6 +305,7 @@ export function SignIn() {
                       name="confirmPassword"
                       label="Nhập lại"
                       type="password"
+                      autoComplete="new-password"
                       placeholder="••••••••"
                       error={fieldErrors.confirmPassword}
                       className={styles.fieldEnter}
@@ -312,6 +316,7 @@ export function SignIn() {
                     name="password"
                     label="Mật khẩu"
                     type="password"
+                    autoComplete="current-password"
                     placeholder="••••••••"
                     error={fieldErrors.password}
                   />
@@ -387,11 +392,13 @@ function Field({
   type,
   placeholder,
   error,
+  autoComplete,
   className = "",
 }: {
   name: string;
   label: string;
   type: string;
+  autoComplete?: string;
   placeholder: string;
   error?: string;
   className?: string;
@@ -404,6 +411,8 @@ function Field({
       <input
         name={name}
         type={type}
+        autoComplete={autoComplete}
+        aria-invalid={error ? true : undefined}
         placeholder={placeholder}
         required
         className={`rounded-xl border bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20 ${
