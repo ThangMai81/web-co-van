@@ -413,7 +413,7 @@ function Field({
       {error && (
         <span className="flex items-center gap-1 text-[11px] text-red-500">
           <span className="flex h-3.5 w-3.5 flex-shrink-0 items-center justify-center rounded-full bg-red-500/10">
-            <svg width="7" height="7" viewBox="0 0 24 24" fill="none">
+            <svg width="7" height="7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M6 6L18 18M18 6L6 18"
                 stroke="currentColor"

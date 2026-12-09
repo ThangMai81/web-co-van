@@ -145,7 +145,9 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
             className="mt-6 inline-flex items-center gap-3 rounded-full border-2 border-blue/15 bg-white px-5 py-3 font-bold text-blue transition-colors hover:border-yellow"
           >
             <Phone size={16} aria-hidden="true" className="text-yellow" />
-            Hoặc gọi ngay: 0935 626 186
+            <span>
+              Hoặc gọi ngay: <span className="whitespace-nowrap">0935 626 186</span>
+            </span>
           </a>
         </div>
 
@@ -281,6 +283,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
             {status === "loading" ? (
               <>
                 <svg
+                  aria-hidden="true"
                   className="h-4 w-4 animate-spin"
                   viewBox="0 0 24 24"
                   fill="none"

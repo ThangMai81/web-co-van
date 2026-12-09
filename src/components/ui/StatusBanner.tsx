@@ -38,7 +38,7 @@ export function StatusBanner({
       >
         {variant === "success" ? (
           <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-sun text-ink">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M5 13l4 4L19 7"
                 stroke="currentColor"

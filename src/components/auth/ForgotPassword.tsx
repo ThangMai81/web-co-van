@@ -111,7 +111,7 @@ export function ForgotPassword() {
               {sent ? (
                 <div className={`${motion.successIn} py-2 text-center`}>
                   <div className={`${motion.iconPop} mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-yellow/15`}>
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path
                         d="M4 7l8 6 8-6M4 7v10a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2z"
                         stroke="#142850"

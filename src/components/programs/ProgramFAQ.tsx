@@ -81,7 +81,7 @@ export function ProgramFAQ() {
                         isOpen ? "rotate-45 bg-yellow text-blue" : "bg-blue/5 text-yellow"
                       }`}
                     >
-                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                         <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
                       </svg>
                     </span>
