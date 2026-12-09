@@ -5,6 +5,9 @@ import { Pause, Play } from "lucide-react";
 import styles from "./HomeHeroBackdrop.module.css";
 
 const VIDEO_SOURCE = "/videos/home-fansipan-0147-loop.mp4";
+// Bản 540p nhẹ hơn (~1,5 MB thay vì 2 MB) cho màn hình điện thoại.
+const MOBILE_VIDEO_SOURCE = "/videos/home-fansipan-0147-loop-540.mp4";
+const SMALL_SCREEN_QUERY = "(max-width: 767px)";
 const POSTER_SOURCE = "/images/home-fansipan-0147-poster.jpg";
 const SECTION_CONTROL_SIZE_REM = 2.75;
 const SECTION_CONTROL_INSET_REM = 1;
@@ -92,6 +95,8 @@ function getServerPlaybackVideo() {
 type HomeHeroBackdropProps = {
   variant?: "home" | "coaching";
   videoSource?: string;
+  /** Bản video nhẹ hơn cho màn hình nhỏ (dưới 768px). */
+  mobileVideoSource?: string;
   posterSource?: string;
   controlPlacement?: "viewport" | "section-bottom";
   homeBloomActive?: boolean;
@@ -130,9 +135,22 @@ function subscribeToPreference(
   return () => query.removeListener(listener);
 }
 
+function subscribeToSmallScreen(listener: () => void) {
+  return subscribeToPreference(window.matchMedia?.(SMALL_SCREEN_QUERY), listener);
+}
+
+function getSmallScreen() {
+  return window.matchMedia?.(SMALL_SCREEN_QUERY).matches ?? false;
+}
+
+function getServerSmallScreen() {
+  return false;
+}
+
 export function HomeHeroBackdrop({
   variant = "home",
-  videoSource = VIDEO_SOURCE,
+  videoSource: desktopVideoSource = VIDEO_SOURCE,
+  mobileVideoSource,
   posterSource = POSTER_SOURCE,
   controlPlacement = "viewport",
   homeBloomActive = false,
@@ -142,6 +160,16 @@ export function HomeHeroBackdrop({
   onMotionActiveChange,
   onMotionPause,
 }: HomeHeroBackdropProps) {
+  const smallScreen = useSyncExternalStore(
+    subscribeToSmallScreen,
+    getSmallScreen,
+    getServerSmallScreen,
+  );
+  const smallScreenSource =
+    mobileVideoSource ??
+    (desktopVideoSource === VIDEO_SOURCE ? MOBILE_VIDEO_SOURCE : undefined);
+  const videoSource =
+    smallScreen && smallScreenSource ? smallScreenSource : desktopVideoSource;
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const activeVideo = useSyncExternalStore(
