@@ -41,7 +41,7 @@ export async function StoriesList() {
       <section
         id="cau-chuyen"
         aria-labelledby="stories-list-heading"
-        className="scroll-mt-24 bg-blue px-6 pb-28 pt-20 md:pt-24"
+        className="scroll-mt-24 overflow-x-clip bg-blue px-6 pb-28 pt-20 md:pt-24"
       >
         <div className="mx-auto max-w-[var(--page-w)]">
           <Reveal direction="up">
