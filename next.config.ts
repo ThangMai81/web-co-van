@@ -13,9 +13,20 @@ const staticMediaCache = [
   },
 ];
 
+// Header bảo mật cơ bản cho mọi trang (không dùng CSP để tránh chặn nhầm Google, YouTube, ảnh ngoài).
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   async headers() {
     return [
+      { source: "/:path*", headers: securityHeaders },
       { source: "/images/:path*", headers: staticMediaCache },
       { source: "/videos/:path*", headers: staticMediaCache },
     ];
