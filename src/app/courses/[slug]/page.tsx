@@ -4,6 +4,7 @@ import { getCourseDisplayImage } from "@/components/courses/courseThumbnails";
 import { metaDescription } from "@/lib/metaText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteUrl } from "@/lib/siteUrl";
+import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 
 export async function generateMetadata({
   params,
@@ -41,6 +42,7 @@ export default async function Page({
 }) {
   const { slug } = await params;
   let schema: Record<string, unknown> | null = null;
+  let crumbs: Record<string, unknown> | null = null;
   try {
     const data = await getCourseDetail(slug);
     if (data) {
@@ -54,6 +56,10 @@ export default async function Page({
         inLanguage: "vi",
         provider: { "@type": "EducationalOrganization", name: "Sunshine Center", url: siteUrl() },
       };
+      crumbs = breadcrumbSchema([
+        { name: "Khóa học", path: "/courses" },
+        { name: course.title, path: `/courses/${slug}` },
+      ]);
     }
   } catch {
     // Không có dữ liệu có cấu trúc khi back-end đang khởi động; phần trang tự xử lý lỗi.
@@ -61,6 +67,7 @@ export default async function Page({
   return (
     <>
       {schema && <JsonLd data={schema} />}
+      {crumbs && <JsonLd data={crumbs} />}
       <CourseDetailPage slug={slug} />
     </>
   );
