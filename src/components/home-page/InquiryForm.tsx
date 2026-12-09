@@ -269,6 +269,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                 aria-hidden={!needsDetail}
                 tabIndex={needsDetail ? 0 : -1}
                 value={concernDetail}
+                maxLength={1500}
                 onChange={(e) => setConcernDetail(e.target.value)}
                 placeholder="Bạn có thể chia sẻ cụ thể hơn ở đây..."
                 rows={3}

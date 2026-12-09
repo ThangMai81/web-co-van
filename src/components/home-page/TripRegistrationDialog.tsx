@@ -214,7 +214,7 @@ export function TripRegistrationDialog() {
                     Độ tuổi <span className="text-yellow">*</span>
                   </span>
                   <input
-                    autoComplete="bday-year"
+                    autoComplete="off"
                     name="age"
                     type="number"
                     min={1}
