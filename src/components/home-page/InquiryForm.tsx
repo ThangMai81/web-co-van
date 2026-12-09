@@ -205,7 +205,9 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                   onChange={(event) => setPreferredDate(event.target.value)}
                   className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
                 />
-                <span className="mt-2 block text-xs leading-5 text-blue/55">Đặt trước tối thiểu {bookingNoticeHours ?? 0} giờ.</span>
+                {bookingNoticeHours != null && bookingNoticeHours > 0 ? (
+                  <span className="mt-2 block text-xs leading-5 text-blue/55">Đặt trước tối thiểu {bookingNoticeHours} giờ.</span>
+                ) : null}
               </label>
               <label className="block">
                 <span className="mb-3 block font-mono text-xs font-bold uppercase tracking-wider text-blue">Khung giờ bạn muốn đăng ký</span>
