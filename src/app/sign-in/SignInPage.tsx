@@ -172,8 +172,11 @@ export function SignIn() {
 
         {/* Cột phải - form, luôn gọn trong 1 màn hình, overflow-y-auto chỉ là lưới an toàn cho màn hình rất thấp */}
         <div className="relative isolate flex h-full items-center justify-center overflow-y-auto bg-cream px-6 py-4">
-          <span aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-yellow/20 blur-3xl" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-blue/10 blur-3xl" />
+          {/* Lớp cắt viền: hai vòng sáng trang trí không làm khung form rộng ra / cuộn ngang trên điện thoại */}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <span className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-yellow/20 blur-3xl" />
+            <span className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-blue/10 blur-3xl" />
+          </span>
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(20_40_80/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
           <div className="relative w-full max-w-sm">
             <Link
@@ -341,7 +344,7 @@ export function SignIn() {
                     <button
                       type="button"
                       onClick={() => setMode("register")}
-                      className="font-semibold text-yellow hover:underline"
+                      className="font-semibold text-[#8a6300] underline decoration-yellow decoration-2 underline-offset-4 hover:text-blue"
                     >
                       Đăng ký ngay
                     </button>
@@ -352,7 +355,7 @@ export function SignIn() {
                     <button
                       type="button"
                       onClick={() => setMode("login")}
-                      className="font-semibold text-yellow hover:underline"
+                      className="font-semibold text-[#8a6300] underline decoration-yellow decoration-2 underline-offset-4 hover:text-blue"
                     >
                       Đăng nhập
                     </button>
