@@ -1,0 +1,48 @@
+import { siteUrl } from "@/lib/siteUrl";
+
+type ProgramEventFields = {
+  slug: string;
+  title: string;
+  description?: string;
+  schedule?: string;
+  location?: string;
+  format?: string;
+  status?: string;
+};
+
+function isoDate(day: string, month: string, year: string): string {
+  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+}
+
+/**
+ * Dữ liệu schema.org Event cho trang chương trình, chỉ khi lịch có ngày cụ thể (dd/mm/yyyy).
+ * Lịch kiểu "19h00 Thứ 5 hàng tuần" hay "tháng 9/2026" không có ngày rõ nên bỏ qua.
+ */
+export function programEventSchema(program: ProgramEventFields, image: string) {
+  const dates = [...(program.schedule ?? "").matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)].map((m) =>
+    isoDate(m[1], m[2], m[3]),
+  );
+  if (dates.length === 0) return null;
+
+  const base = siteUrl();
+  const url = `${base}/programs/${program.slug}`;
+  const online = program.format === "online";
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: program.title,
+    ...(program.description ? { description: program.description } : {}),
+    startDate: dates[0],
+    endDate: dates[1] ?? dates[0],
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: online
+      ? "https://schema.org/OnlineEventAttendanceMode"
+      : "https://schema.org/OfflineEventAttendanceMode",
+    location: online
+      ? { "@type": "VirtualLocation", url }
+      : { "@type": "Place", name: program.location || "Việt Nam", address: program.location || "Việt Nam" },
+    image: [image.startsWith("http") ? image : `${base}${image}`],
+    url,
+    organizer: { "@type": "Organization", "@id": `${base}/#organization`, name: "Sunshine Center", url: base },
+  };
+}

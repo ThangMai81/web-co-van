@@ -4,6 +4,7 @@ import { getProgramCoverImage } from "@/lib/programImageOverrides";
 import { metaDescription } from "@/lib/metaText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
+import { programEventSchema } from "@/lib/programEventSchema";
 
 export async function generateMetadata({
   params,
@@ -39,8 +40,11 @@ export default async function Page({
 }) {
   const { slug } = await params;
   let title: string | null = null;
+  let eventData: ReturnType<typeof programEventSchema> = null;
   try {
-    title = (await getProgram(slug))?.title ?? null;
+    const program = await getProgram(slug);
+    title = program?.title ?? null;
+    if (program) eventData = programEventSchema(program, getProgramCoverImage(program));
   } catch {
     // Back-end đang khởi động: bỏ qua dữ liệu có cấu trúc, phần trang tự xử lý lỗi.
   }
@@ -54,6 +58,7 @@ export default async function Page({
           ])}
         />
       )}
+      {eventData && <JsonLd data={eventData} />}
       <ProgramDetailPage slug={slug} />
     </>
   );

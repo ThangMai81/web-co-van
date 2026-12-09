@@ -14,6 +14,9 @@ import { CoachDetailMotion } from "@/components/coaching/CoachDetailMotion";
 import m from "@/components/coaching/CoachDetailMotion.module.css";
 import { Clock3, MapPin, UsersRound } from "lucide-react";
 import { metaDescription } from "@/lib/metaText";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
+import { siteUrl } from "@/lib/siteUrl";
 
 const SESSION_BASICS = [
   { icon: UsersRound, title: "Riêng tư, 1 đối 1", desc: "Chỉ có bạn và người đồng hành trong suốt phiên." },
@@ -48,6 +51,26 @@ export default async function CoachProfilePage({
 
   return (
     <main className="min-h-screen bg-white">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Coaching 1:1", path: "/coaching" },
+          { name: coach.name, path: `/coaching/${coachSlug}` },
+        ])}
+      />
+      {!coach.isDemo && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: coach.name,
+            jobTitle: coach.title,
+            description: coach.bio,
+            url: `${siteUrl()}/coaching/${coachSlug}`,
+            ...(coach.image ? { image: `${siteUrl()}${encodeURI(coach.image)}` } : {}),
+            worksFor: { "@id": `${siteUrl()}/#organization` },
+          }}
+        />
+      )}
       <SiteHeader />
       <CoachDetailMotion />
       <section className="relative overflow-hidden bg-blue pb-24 pt-[88px] text-white">
