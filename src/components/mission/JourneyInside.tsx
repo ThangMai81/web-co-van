@@ -50,10 +50,10 @@ export function JourneyInside() {
                 <Mountain size={14} aria-hidden="true" />
                 Kinabalu · 4.095 m
               </p>
-              <h3 className="font-display text-2xl font-bold leading-tight drop-shadow md:text-4xl lg:text-5xl">
-                Gặp gỡ chính mình
+              <h2 className="font-display text-2xl font-bold leading-tight drop-shadow md:text-4xl lg:text-5xl">
+                Gặp gỡ chính mình{" "}
                 <span className="block text-yellow">trên đỉnh biển mây</span>
-              </h3>
+              </h2>
               <p className="mt-3 hidden max-w-sm text-sm leading-6 text-white/85 sm:block md:text-base">
                 Mỗi bước chân cùng nhau là một lần chạm vào vùng sáng bên trong.
               </p>

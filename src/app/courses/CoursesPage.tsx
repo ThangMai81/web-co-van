@@ -164,10 +164,12 @@ export default async function CoursesPage({
       {/* === VÙNG 3: DANH SÁCH === */}
       <section
         id="danh-sach-khoa-hoc"
-        aria-label="Danh sách khóa học"
+        aria-labelledby="danh-sach-khoa-hoc-heading"
         className="scroll-mt-40 bg-blue/[0.025] py-10 md:py-14"
       >
         <div className="mx-auto max-w-[var(--page-w)] px-6">
+          {/* Tiêu đề ẩn cho máy đọc màn hình: thẻ khóa học (h3) nằm dưới một h2, không nhảy cóc cấp. */}
+          <h2 id="danh-sach-khoa-hoc-heading" className="sr-only">Danh sách khóa học</h2>
           {!isLoaded ? (
             <CatalogListUnavailable />
           ) : courses.length === 0 ? (
