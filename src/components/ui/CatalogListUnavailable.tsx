@@ -2,12 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+
+// Back-end Render Free có thể đang thức dậy (~1 phút): tự tải lại vài lần với khoảng chờ tăng dần.
+const AUTO_RETRY_DELAYS_S = [8, 15, 25];
 
 export default function CatalogListUnavailable() {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const retryRequested = useRef(false);
+  const [autoAttempts, setAutoAttempts] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
 
   useEffect(() => {
     if (!isPending) retryRequested.current = false;
@@ -19,6 +24,34 @@ export default function CatalogListUnavailable() {
     startTransition(() => router.refresh());
   };
 
+  useEffect(() => {
+    if (isPending) return;
+    const delay = AUTO_RETRY_DELAYS_S[autoAttempts];
+    if (delay === undefined) {
+      const done = window.setTimeout(() => setSecondsLeft(null), 0);
+      return () => window.clearTimeout(done);
+    }
+    let left = delay;
+    const first = window.setTimeout(() => setSecondsLeft(left), 0);
+    const timer = window.setInterval(() => {
+      left -= 1;
+      if (left > 0) {
+        setSecondsLeft(left);
+        return;
+      }
+      window.clearInterval(timer);
+      setSecondsLeft(0);
+      setAutoAttempts((n) => n + 1);
+      startTransition(() => router.refresh());
+    }, 1000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(timer);
+    };
+  }, [autoAttempts, isPending, router]);
+
+  const autoRetrying = secondsLeft !== null;
+
   return (
     <section
       aria-labelledby="catalog-list-unavailable-heading"
@@ -29,11 +62,14 @@ export default function CatalogListUnavailable() {
           id="catalog-list-unavailable-heading"
           className="text-xl font-bold leading-tight text-blue sm:text-2xl"
         >
-          Chưa tải được danh sách
+          {autoRetrying ? "Đang tải danh sách…" : "Chưa tải được danh sách"}
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-blue/75 sm:text-base sm:leading-7">
-          Bạn có thể chờ một lúc rồi thử lại. Nếu mất kết nối mạng, hãy thử khi
-          mạng hoạt động trở lại.
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-blue/75 sm:text-base sm:leading-7" aria-live="polite">
+          {autoRetrying
+            ? isPending || secondsLeft === 0
+              ? "Đang tải lại…"
+              : `Máy chủ đang khởi động lại sau một lúc nghỉ. Danh sách sẽ tự tải lại sau ${secondsLeft} giây.`
+            : "Bạn có thể chờ một lúc rồi thử lại. Nếu mất kết nối mạng, hãy thử khi mạng hoạt động trở lại."}
         </p>
       </div>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
@@ -44,7 +80,7 @@ export default function CatalogListUnavailable() {
           aria-busy={isPending}
           className="min-h-11 rounded-full bg-blue px-6 py-3 text-base font-semibold text-white hover:bg-blue/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue disabled:cursor-wait disabled:opacity-70"
         >
-          {isPending ? "Đang thử lại…" : "Thử lại"}
+          {isPending ? "Đang thử lại…" : autoRetrying ? "Tải lại ngay" : "Thử lại"}
         </button>
         <Link
           href="/#chon-khoa-hoc-hay-chuong-trinh"
