@@ -144,7 +144,7 @@ export function MissionChapterNav() {
                 aria-current={isActive ? "location" : undefined}
                 className={`inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-sm font-semibold hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 ${styles.chapterLink} ${isActive ? "text-blue" : "text-blue/70"}`}
               >
-                <span className="font-mono text-xs font-bold text-yellow">0{index + 1}</span>
+                <span className="font-mono text-xs font-bold text-yellow">0{index + 1}</span>{" "}
                 {label}
               </a>
             </li>

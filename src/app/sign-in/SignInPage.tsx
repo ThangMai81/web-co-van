@@ -150,7 +150,7 @@ export function SignIn() {
             <h2 className="max-w-md font-display text-3xl font-bold leading-tight text-white lg:text-4xl">
               <span className={styles.line}>
                 <span style={delay(650)}>Đồng hành cùng hàng trăm học viên</span>
-              </span>
+              </span>{" "}
               <span className={styles.line}>
                 <span style={delay(820)}>chinh phục những cột mốc mới.</span>
               </span>

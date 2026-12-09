@@ -131,7 +131,7 @@ export function SiteHeader() {
         }`}
       >
         <div className="mx-auto flex max-w-[var(--page-w)] items-center justify-between px-6 py-4 max-[359px]:px-4">
-          <Link href="/" className="flex items-center gap-3 max-[359px]:gap-2">
+          <Link href="/" aria-label="Sunshine Center — Trang chủ" className="flex items-center gap-3 max-[359px]:gap-2">
             <Image
               src="/images/Sunshine_brand_without_slogan.png"
               alt="Sunshine Center"
