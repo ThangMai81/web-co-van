@@ -4,6 +4,7 @@ import ProgramsPage from "./ProgramsPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/programs" },
   title: "Chương trình",
   description:
     "Những hành trình trải nghiệm của Sunshine Center: leo núi Fansipan, Kinabalu, trại hè, workshop và Off chữa lành.",

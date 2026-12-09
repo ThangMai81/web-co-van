@@ -33,7 +33,7 @@ export async function generateMetadata({
   if (!coach) return { title: "Người đồng hành" };
   const title = `${coach.name} — Coaching 1:1`;
   const description = metaDescription(coach.bio);
-  return { title, description, openGraph: { title, description } };
+  return { title, description, alternates: { canonical: `/coaching/${coachSlug}` }, openGraph: { title, description } };
 }
 
 export default async function CoachProfilePage({
