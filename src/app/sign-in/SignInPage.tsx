@@ -321,7 +321,7 @@ export function SignIn() {
                   <div className="text-right">
                     <Link
                       href="/forgot-password"
-                      className="font-mono text-xs text-blue/50 hover:text-yellow"
+                      className="-my-2 inline-block py-2 font-mono text-xs text-blue/50 hover:text-yellow"
                     >
                       Quên mật khẩu?
                     </Link>
@@ -344,7 +344,7 @@ export function SignIn() {
                     <button
                       type="button"
                       onClick={() => setMode("register")}
-                      className="font-semibold text-[#8a6300] underline decoration-yellow decoration-2 underline-offset-4 hover:text-blue"
+                      className="-my-2 py-2 font-semibold text-[#8a6300] underline decoration-yellow decoration-2 underline-offset-4 hover:text-blue"
                     >
                       Đăng ký ngay
                     </button>
@@ -355,7 +355,7 @@ export function SignIn() {
                     <button
                       type="button"
                       onClick={() => setMode("login")}
-                      className="font-semibold text-[#8a6300] underline decoration-yellow decoration-2 underline-offset-4 hover:text-blue"
+                      className="-my-2 py-2 font-semibold text-[#8a6300] underline decoration-yellow decoration-2 underline-offset-4 hover:text-blue"
                     >
                       Đăng nhập
                     </button>

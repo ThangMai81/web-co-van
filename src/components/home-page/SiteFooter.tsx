@@ -101,7 +101,7 @@ export function SiteFooter() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="group inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white"
+                  className="group -my-2 inline-flex items-center gap-2 py-2 text-sm text-white/75 transition-colors hover:text-white"
                 >
                   <span aria-hidden="true" className="h-px w-0 bg-yellow transition-all duration-300 group-hover:w-4" />
                   {l.label}

@@ -195,7 +195,7 @@ export function AboutSection() {
                   </dt>
                   <dd className="mt-1 text-sm font-semibold leading-6 text-blue sm:text-[15px]">
                     {item.href ? (
-                      <a href={item.href} className="underline-offset-4 hover:text-blue/80 hover:underline">
+                      <a href={item.href} className="-my-2 inline-block py-2 underline-offset-4 hover:text-blue/80 hover:underline">
                         {item.value}
                       </a>
                     ) : (

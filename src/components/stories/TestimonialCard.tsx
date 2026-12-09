@@ -53,7 +53,7 @@ export function TestimonialCard({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="mb-5 self-start font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
+          className="-mt-2 mb-3 self-start py-2 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
         >
           {expanded ? "Thu gọn" : "Đọc thêm →"}
         </button>

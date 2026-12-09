@@ -57,7 +57,7 @@ export function StatusBanner({
         <button
           onClick={onClose}
           aria-label="Đóng"
-          className="ml-2 text-white/60 hover:text-white"
+          className="-my-2 -mr-2 ml-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-white/60 hover:text-white"
         >
           ✕
         </button>

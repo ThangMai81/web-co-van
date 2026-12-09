@@ -80,7 +80,7 @@ export function VoiceCard({
             type="button"
             onClick={toggleExpanded}
             aria-expanded={expanded}
-            className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
+            className="-mb-2 mt-2 inline-flex items-center gap-1.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
           >
             {expanded ? "Thu gọn" : "Đọc thêm"}
             <ChevronDown
