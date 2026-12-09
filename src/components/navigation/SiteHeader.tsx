@@ -137,6 +137,7 @@ export function SiteHeader() {
               alt="Sunshine Center"
               width={42}
               height={42}
+              loading="eager"
             />
             <div className="leading-tight">
               <div className="whitespace-nowrap font-display text-lg font-bold text-blue-900 max-[359px]:text-base">
