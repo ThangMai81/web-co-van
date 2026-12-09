@@ -159,6 +159,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               name="name"
               type="text"
               placeholder="Nguyễn Văn A"
+              autoComplete="name"
               required
             />
             <Field
@@ -166,6 +167,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               name="phone"
               type="tel"
               placeholder="09xx xxx xxx"
+              autoComplete="tel"
               required
             />
             <Field
@@ -173,6 +175,8 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               name="age"
               type="number"
               placeholder="30"
+              inputMode="numeric"
+              autoComplete="off"
               required
             />
             <Field
@@ -180,6 +184,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               name="email"
               type="email"
               placeholder="ban@email.com"
+              autoComplete="email"
               required
             />
           </div>
@@ -256,6 +261,9 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               }`}
             >
               <textarea
+                aria-label="Chia sẻ cụ thể hơn điều bạn đang quan tâm"
+                aria-hidden={!needsDetail}
+                tabIndex={needsDetail ? 0 : -1}
                 value={concernDetail}
                 onChange={(e) => setConcernDetail(e.target.value)}
                 placeholder="Bạn có thể chia sẻ cụ thể hơn ở đây..."
@@ -313,12 +321,16 @@ function Field({
   type,
   placeholder,
   required,
+  autoComplete,
+  inputMode,
 }: {
   label: string;
   name: string;
   type: string;
   placeholder: string;
   required?: boolean;
+  autoComplete?: string;
+  inputMode?: "numeric" | "tel" | "email" | "text";
 }) {
   return (
     <label className="flex flex-col gap-1.5">
@@ -330,6 +342,8 @@ function Field({
         type={type}
         placeholder={placeholder}
         required={required}
+        autoComplete={autoComplete}
+        inputMode={inputMode}
         className="rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
       />
     </label>
