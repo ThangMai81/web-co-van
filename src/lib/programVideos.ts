@@ -5,12 +5,12 @@ export const PROGRAM_VIDEOS: Record<string, ProgramLocalVideo> = {
   "chinh-phuc-fansipan-noc-nha-dong-duong": {
     // ?v=: đổi số khi thay file để trình duyệt không dùng bản cũ đã lưu (cache 7 ngày)
     src: "/videos/chuong-trinh-fansipan.mp4?v=3",
-    poster: "/images/programs/video-fansipan-poster.jpg?v=2",
+    poster: "/images/programs/video-fansipan-poster.jpg?v=3",
     title: "Video giới thiệu hành trình Chinh Phục Fansipan",
   },
   "kinabalu-gap-go-chinh-minh": {
     src: "/videos/chuong-trinh-kinabalu.mp4?v=3",
-    poster: "/images/programs/video-kinabalu-poster.jpg?v=2",
+    poster: "/images/programs/video-kinabalu-poster.jpg?v=3",
     title: "Video giới thiệu hành trình Kinabalu - Gặp Gỡ Chính Mình",
   },
   "trai-he-khai-tam-2027": {
@@ -25,7 +25,7 @@ export const PROGRAM_VIDEOS: Record<string, ProgramLocalVideo> = {
   },
   "off-chua-lanh-thang-6": {
     src: "/videos/chuong-trinh-off-chua-lanh.mp4?v=3",
-    poster: "/images/programs/video-off-chua-lanh-poster.jpg?v=4",
+    poster: "/images/programs/video-off-chua-lanh-poster.jpg?v=5",
     title: "Video giới thiệu buổi Off Chữa Lành",
   },
 };

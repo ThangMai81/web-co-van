@@ -847,8 +847,8 @@ export function HomeHeroBackdrop({
           >
             <object
               className={styles.posterFallbackSecondary}
-              data="/images/home-opening-sunshine.png"
-              type="image/png"
+              data="/images/home-opening-sunshine.jpg"
+              type="image/jpeg"
               aria-hidden="true"
               tabIndex={-1}
             >
