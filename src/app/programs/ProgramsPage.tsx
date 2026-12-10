@@ -1,4 +1,5 @@
 import { siteUrl } from "@/lib/siteUrl";
+import { JsonLd } from "@/components/seo/JsonLd";
 import ProgramGrid from "@/components/programs/ProgramGrid";
 import {
   ProgramJourneyCurve,
@@ -82,12 +83,7 @@ export default async function ProgramsPage({
       hasPrograms={isLoaded && journeyPrograms.length > 0}
     >
       <main className="min-h-svh bg-white">
-      {isLoaded && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
+      {isLoaded && <JsonLd data={jsonLd} />}
 
       <header className="relative overflow-hidden bg-blue pb-12 pt-[88px] sm:pb-14">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-yellow/20 blur-3xl" />

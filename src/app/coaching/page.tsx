@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { CoachingPage } from "./CoachingPage";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/coaching" },
@@ -9,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <CoachingPage />;
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema([{ name: "Coaching 1:1", path: "/coaching" }])} />
+      <CoachingPage />
+    </>
+  );
 }

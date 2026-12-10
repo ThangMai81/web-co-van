@@ -1,4 +1,5 @@
 import { siteUrl } from "@/lib/siteUrl";
+import { JsonLd } from "@/components/seo/JsonLd";
 import CourseGrid from "@/components/courses/CourseGrid";
 import { CourseGuide } from "@/components/courses/CourseGuide";
 import { CourseClosingCTA } from "@/components/courses/CourseClosingCTA";
@@ -71,12 +72,7 @@ export default async function CoursesPage({
 
   return (
     <main className="min-h-svh bg-white">
-      {isLoaded && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
+      {isLoaded && <JsonLd data={jsonLd} />}
 
       {/* === VÙNG 1: GIỚI THIỆU === */}
       <HeroSection
