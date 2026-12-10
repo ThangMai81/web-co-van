@@ -6,9 +6,30 @@ export type StoredUser = {
 };
 
 const USER_KEY = "user";
+// Đánh dấu trong tab này: backend đã xác nhận "chưa đăng nhập" -> không hỏi lại ở mỗi trang.
+// sessionStorage tự xoá khi đóng tab; đăng nhập (saveSession) cũng xoá dấu này.
+const ANON_KEY = "auth:anon";
+
+function setAnonymous(value: boolean) {
+  try {
+    if (value) sessionStorage.setItem(ANON_KEY, "1");
+    else sessionStorage.removeItem(ANON_KEY);
+  } catch {
+    // Trình duyệt chặn sessionStorage -> vẫn chạy bình thường, chỉ là hỏi backend nhiều hơn.
+  }
+}
+
+function isKnownAnonymous(): boolean {
+  try {
+    return sessionStorage.getItem(ANON_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 export function saveSession(user: StoredUser) {
   localStorage.setItem(USER_KEY, JSON.stringify(user));
+  setAnonymous(false);
   window.dispatchEvent(new Event("authchange"));
 }
 
@@ -25,6 +46,7 @@ export function getStoredUser(): StoredUser | null {
 
 export async function clearSession() {
   localStorage.removeItem(USER_KEY);
+  setAnonymous(true);
   window.dispatchEvent(new Event("authchange"));
 
   try {
@@ -41,20 +63,30 @@ export async function clearSession() {
 // Gọi hàm này lúc app khởi động để tự động đăng nhập nếu cookie vẫn còn hợp lệ,
 // kể cả khi localStorage trống (xóa cache, đổi trình duyệt cùng máy, v.v.)
 export async function hydrateSession(): Promise<StoredUser | null> {
+  // Khách chưa đăng nhập và đã được backend xác nhận trong tab này -> khỏi gọi lại ở mỗi trang.
+  if (!getStoredUser() && isKnownAnonymous()) return null;
+
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/me`, {
       credentials: "include",
     });
 
-    if (!res.ok) {
-      // Cookie hết hạn hoặc không hợp lệ -> dọn sạch localStorage cho khớp trạng thái thật
+    if (res.status === 401 || res.status === 403 || res.status === 404) {
+      // Cookie hết hạn/không hợp lệ hoặc tài khoản không còn -> dọn sạch localStorage cho khớp trạng thái thật
       localStorage.removeItem(USER_KEY);
+      setAnonymous(true);
       window.dispatchEvent(new Event("authchange"));
       return null;
     }
 
+    if (!res.ok) {
+      // Backend đang khởi động hoặc lỗi tạm thời (5xx) -> giữ nguyên trạng thái hiện có, không đăng xuất oan
+      return getStoredUser();
+    }
+
     const data = await res.json();
     localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+    setAnonymous(false);
     window.dispatchEvent(new Event("authchange"));
     return data.user;
   } catch {
