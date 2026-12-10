@@ -53,12 +53,12 @@ export default function ProgramCard({ program }: { program: Program }) {
         <div className="mt-1 grid gap-2 border-t border-blue/10 pt-3">
           {program.location && (
             <p className="flex min-w-0 items-start gap-2 text-sm font-medium leading-5 text-blue/75">
-              <MapPin size={15} className="mt-0.5 shrink-0 text-blue/50" />
+              <MapPin size={15} className="mt-0.5 shrink-0 text-blue/70" />
               <span className="min-w-0 break-words">{program.location}</span>
             </p>
           )}
           <p className="flex min-w-0 items-start gap-2 text-sm font-semibold leading-5 text-blue">
-            <Calendar size={15} className="mt-0.5 shrink-0 text-blue/60" />
+            <Calendar size={15} className="mt-0.5 shrink-0 text-blue/70" />
             <span className="min-w-0 break-words">{program.schedule}</span>
           </p>
         </div>

@@ -18,7 +18,7 @@ export default function ProgramStats({ stats }: { stats: ProgramStat[] }) {
               value={stat.value}
             />
           </div>
-          <div className="mt-1 text-xs font-bold uppercase tracking-wide text-blue/60">
+          <div className="mt-1 text-xs font-bold uppercase tracking-wide text-blue/70">
             {stat.label}
           </div>
         </div>

@@ -105,7 +105,7 @@ export function VideoGallery() {
             </h2>
           </div>
           <p
-            className={`${styles.headingRise} max-w-[42ch] text-sm leading-relaxed text-blue/60`}
+            className={`${styles.headingRise} max-w-[42ch] text-sm leading-relaxed text-blue/70`}
             style={{ "--d": "240ms" } as CSSProperties}
           >
             Những khoảnh khắc thật từ các chuyến đi và buổi học — bấm vào một
@@ -168,7 +168,7 @@ export function VideoGallery() {
                       {v.title}
                     </span>
                     {v.place && (
-                      <div className="mt-0.5 text-xs font-medium text-blue/55">
+                      <div className="mt-0.5 text-xs font-medium text-blue/70">
                         {v.place}
                       </div>
                     )}

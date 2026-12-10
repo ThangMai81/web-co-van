@@ -165,7 +165,7 @@ export default async function ProgramsPage({
           {!isLoaded ? (
             <CatalogListUnavailable />
           ) : programs.length === 0 ? (
-            <p className="font-medium text-blue/50">
+            <p className="font-medium text-blue/70">
               Chưa có chương trình nào phù hợp với bộ lọc.
             </p>
           ) : showSplit ? (

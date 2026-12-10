@@ -29,7 +29,7 @@ export function Breadcrumb({
                 className={`inline-flex min-h-11 items-center rounded-full font-medium transition-colors hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                   isLight
                     ? "text-white/70 focus-visible:ring-yellow focus-visible:ring-offset-blue"
-                    : "text-blue/60 focus-visible:ring-blue focus-visible:ring-offset-white"
+                    : "text-blue/70 focus-visible:ring-blue focus-visible:ring-offset-white"
                 }`}
               >
                 {item.label}
@@ -39,7 +39,7 @@ export function Breadcrumb({
                 className={
                   isLast
                     ? `block truncate rounded-full px-3 py-1.5 font-bold ${isLight ? "bg-yellow text-blue" : "bg-yellow text-blue"}`
-                    : `font-medium ${isLight ? "text-white/70" : "text-blue/60"}`
+                    : `font-medium ${isLight ? "text-white/70" : "text-blue/70"}`
                 }
               >
                 {item.label}

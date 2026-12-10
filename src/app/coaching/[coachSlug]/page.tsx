@@ -165,7 +165,7 @@ export default async function CoachProfilePage({
       <section id="story" className="bg-white px-6 py-20 md:py-28">
         <div className="mx-auto grid max-w-[var(--page-w)] gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
           <div>
-            <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-yellow">Hành trình của người đồng hành</p>
+            <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Hành trình của người đồng hành</p>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-blue md:text-5xl">
               <span className="mr-1 inline-block align-[-.08em] font-serif text-7xl italic text-yellow md:text-8xl">C</span>
               âu chuyện của {coach.name.split(" ").slice(-1)[0]}
@@ -239,15 +239,15 @@ export default async function CoachProfilePage({
               </div>
               <div className="mt-7 grid gap-4 border-t border-blue/10 pt-6 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-blue/45">Kiểm tra email & xác nhận</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-blue/70">Kiểm tra email & xác nhận</p>
                   <p className="mt-2 font-semibold text-blue">{coach.responseTime}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-blue/45">Đặt lịch trước</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-blue/70">Đặt lịch trước</p>
                   <p className="mt-2 font-semibold text-blue">{coach.bookingNoticeHours ? `Tối thiểu ${coach.bookingNoticeHours} giờ` : "Cần xác nhận với coach"}</p>
                 </div>
               </div>
-              <p className="mt-5 text-sm leading-6 text-blue/60">Yêu cầu sát giờ cần chờ coach xác nhận trước khi lịch được xem là đã đặt. Sunshine Center sẽ liên hệ lại theo thời gian phản hồi ở trên.</p>
+              <p className="mt-5 text-sm leading-6 text-blue/70">Yêu cầu sát giờ cần chờ coach xác nhận trước khi lịch được xem là đã đặt. Sunshine Center sẽ liên hệ lại theo thời gian phản hồi ở trên.</p>
               <Link href="#booking" className="mt-6 inline-flex items-center rounded-full bg-yellow px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:-translate-y-0.5 hover:bg-blue hover:text-white">Gửi yêu cầu đặt phiên</Link>
             </div>
           </div>
@@ -263,7 +263,7 @@ export default async function CoachProfilePage({
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-xs leading-5 text-blue/50">Kết quả phụ thuộc vào mục tiêu, hoàn cảnh và mức độ tham gia của từng người; nội dung này không phải cam kết bảo đảm kết quả.</p>
+            <p className="mt-4 text-xs leading-5 text-blue/70">Kết quả phụ thuộc vào mục tiêu, hoàn cảnh và mức độ tham gia của từng người; nội dung này không phải cam kết bảo đảm kết quả.</p>
           </div>
 
           <div data-cd-reveal className={`${m.reveal} mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl border border-yellow/50 bg-yellow/15 p-6 md:flex-row md:items-center md:p-8`}>

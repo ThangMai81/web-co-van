@@ -114,7 +114,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
       <div className="mx-auto max-w-[var(--page-w)] px-6">
         <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28">
-          <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-widest text-yellow">
+          <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-widest text-[#8a6300]">
             <span className="block h-px w-6 bg-yellow" />
             Bắt đầu hành trình của bạn
 
@@ -135,7 +135,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                 </span>
                 <div>
                   <div className="font-bold text-blue">{title}</div>
-                  <p className="mt-0.5 text-sm leading-relaxed text-blue/65">{body}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-blue/70">{body}</p>
                 </div>
               </li>
             ))}
@@ -206,7 +206,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                   className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
                 />
                 {bookingNoticeHours != null && bookingNoticeHours > 0 ? (
-                  <span className="mt-2 block text-xs leading-5 text-blue/55">Đặt trước tối thiểu {bookingNoticeHours} giờ.</span>
+                  <span className="mt-2 block text-xs leading-5 text-blue/70">Đặt trước tối thiểu {bookingNoticeHours} giờ.</span>
                 ) : null}
               </label>
               <label className="block">
@@ -220,7 +220,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                   <option value="">Chọn một khung giờ phù hợp</option>
                   {availability?.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
                 </select>
-                <span className="mt-2 block text-xs leading-5 text-blue/55">Thời gian chỉ được xác nhận sau khi coach phản hồi.</span>
+                <span className="mt-2 block text-xs leading-5 text-blue/70">Thời gian chỉ được xác nhận sau khi coach phản hồi.</span>
               </label>
             </div>
           )}

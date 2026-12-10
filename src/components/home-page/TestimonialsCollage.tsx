@@ -63,7 +63,7 @@ export async function TestimonialsCollage() {
                   <div>
                     <div className="text-sm font-bold text-blue">{t.name}</div>
                     {t.role && (
-                      <div className="font-mono text-xs font-bold uppercase tracking-wider text-blue/50">
+                      <div className="font-mono text-xs font-bold uppercase tracking-wider text-blue/70">
                         {t.role}
                       </div>
                     )}

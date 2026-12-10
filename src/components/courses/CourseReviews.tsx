@@ -61,7 +61,7 @@ export default function CourseReviews({
               </span>
               <div>
                 <StarRating value={ratingAverage} size={16} />
-                <div className="mt-0.5 text-xs font-medium text-blue/50">
+                <div className="mt-0.5 text-xs font-medium text-blue/70">
                   {ratingCount} lượt đánh giá
                 </div>
               </div>
@@ -78,7 +78,7 @@ export default function CourseReviews({
                       className="inline-flex items-center gap-1 rounded-full border border-blue/15 bg-white px-3 py-1 text-xs font-bold text-blue"
                     >
                       {b.star} sao
-                      <span className="font-normal text-blue/50">({b.count})</span>
+                      <span className="font-normal text-blue/70">({b.count})</span>
                     </span>
                   ))}
               </div>
@@ -92,7 +92,7 @@ export default function CourseReviews({
           </span>
           <div>
             <p className="font-bold text-blue">Chưa có đánh giá cho khóa học này</p>
-            <p className="mt-0.5 text-sm text-blue/60">
+            <p className="mt-0.5 text-sm text-blue/70">
               Nếu bạn đã tham gia, hãy chia sẻ cảm nhận để giúp người đến sau.
             </p>
           </div>
@@ -109,7 +109,7 @@ export default function CourseReviews({
           <div className="mb-3">
             <label
               htmlFor={`course-review-rating-${courseId}`}
-              className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-blue/60"
+              className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-blue/70"
             >
               Số sao
             </label>
@@ -145,7 +145,7 @@ export default function CourseReviews({
           </button>
         </form>
       ) : (
-        <p className="mt-4 rounded-xl border border-blue/10 bg-blue/5 px-5 py-4 text-sm font-medium text-blue/60">
+        <p className="mt-4 rounded-xl border border-blue/10 bg-blue/5 px-5 py-4 text-sm font-medium text-blue/70">
           Bạn cần đăng nhập để gửi đánh giá cho khóa học này.
         </p>
       )}
@@ -175,7 +175,7 @@ export default function CourseReviews({
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 text-xs font-medium text-blue/40">
+                <span className="shrink-0 text-xs font-medium text-blue/70">
                   {new Date(review.createdAt).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
                 </span>
               </div>

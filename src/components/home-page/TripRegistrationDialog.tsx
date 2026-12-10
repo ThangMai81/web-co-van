@@ -266,7 +266,7 @@ export function TripRegistrationDialog() {
               )}
 
               <div className="flex flex-col-reverse gap-3 border-t border-blue/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs leading-5 text-blue/55">
+                <p className="text-xs leading-5 text-blue/70">
                   Gửi thông tin để được tư vấn; chưa phát sinh thanh toán.
                 </p>
                 <button

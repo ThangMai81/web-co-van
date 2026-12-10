@@ -38,7 +38,7 @@ export function ProgramFAQ() {
       <div className="mx-auto max-w-[var(--page-w)]">
         <Reveal direction="up">
           <div className="mb-10 text-center">
-            <div className="mb-3 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-yellow">
+            <div className="mb-3 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-[#8a6300]">
               <span className="block h-px w-6 bg-yellow" />
               Câu hỏi thường gặp
               <span className="block h-px w-6 bg-yellow" />

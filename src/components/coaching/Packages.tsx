@@ -51,7 +51,7 @@ export function Packages() {
                 </h3>
                 <div
                   className={`mb-4 font-mono text-sm ${
-                    pkg.featured ? "text-yellow" : "text-blue/60"
+                    pkg.featured ? "text-yellow" : "text-blue/70"
                   }`}
                 >
                   {pkg.sessions}

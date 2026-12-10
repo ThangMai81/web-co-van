@@ -72,7 +72,7 @@ export function CourseProgramChoice() {
       <div className="mx-auto max-w-[var(--page-w)]">
         <div className={`${styles.headingRise} flex flex-col gap-4 md:flex-row md:items-end md:justify-between`}>
           <div>
-            <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-[0.2em] text-blue/60">
+            <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-[0.2em] text-blue/70">
               <span className="block h-px w-8 bg-yellow" />
               Bắt đầu từ đâu?
             </div>
@@ -83,7 +83,7 @@ export function CourseProgramChoice() {
               Khóa học hay Chương trình?
             </h2>
           </div>
-          <p className="max-w-[42ch] text-base leading-relaxed text-blue/65 md:text-right">
+          <p className="max-w-[42ch] text-base leading-relaxed text-blue/70 md:text-right">
             Mỗi hành trình là khác nhau. Học sâu theo khóa, hoặc trải nghiệm
             cùng cộng đồng qua chương trình.
           </p>

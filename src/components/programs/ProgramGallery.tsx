@@ -436,7 +436,7 @@ export default function ProgramGallery({
       />
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3 md:mb-8">
         <div>
-          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-[.2em] text-blue/55">
+          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-[.2em] text-blue/70">
             Khoảnh khắc chương trình
           </p>
           <h2
@@ -453,7 +453,7 @@ export default function ProgramGallery({
         </div>
         <span aria-hidden="true" className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-sm font-semibold text-blue shadow-sm ring-1 ring-blue/10">
           <span className="font-bold">{images.length} ảnh</span>
-          <span className="text-blue/50">· bấm để phóng to</span>
+          <span className="text-blue/70">· bấm để phóng to</span>
         </span>
       </div>
 

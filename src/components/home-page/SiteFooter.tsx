@@ -144,7 +144,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[var(--page-w)] flex-wrap justify-between gap-3 py-6 pl-6 pr-20 text-xs lg:px-6 text-white/45">
+        <div className="mx-auto flex max-w-[var(--page-w)] flex-wrap justify-between gap-3 py-6 pl-6 pr-20 text-xs lg:px-6 text-white/60">
           <span>© 2026 Sunshine Center · Lê Thị Kim Yến</span>
           <span className="italic">
             Khai tâm mở lối · Tìm lại chính mình · Chạm đỉnh vinh quang · Sống đời xuất chúng

@@ -225,7 +225,7 @@ export function SignIn() {
                   className={`flex-1 rounded-full py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
                     mode === "login"
                       ? "text-blue"
-                      : "text-blue/50 hover:text-blue"
+                      : "text-blue/70 hover:text-blue"
                   }`}
                 >
                   Đăng nhập
@@ -239,7 +239,7 @@ export function SignIn() {
                   className={`flex-1 rounded-full py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
                     mode === "register"
                       ? "text-blue"
-                      : "text-blue/50 hover:text-blue"
+                      : "text-blue/70 hover:text-blue"
                   }`}
                 >
                   Đăng ký
@@ -261,7 +261,7 @@ export function SignIn() {
               </div>
 
               {loading && (
-                <p className="mb-3 text-center text-xs text-blue/60">
+                <p className="mb-3 text-center text-xs text-blue/70">
                   Đang xử lý...
                 </p>
               )}
@@ -274,7 +274,7 @@ export function SignIn() {
 
               <div className="mb-3 flex items-center gap-3">
                 <div className="h-px flex-1 bg-blue/15" />
-                <span className="font-mono text-[9px] uppercase tracking-wider text-blue/50">
+                <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
                   Hoặc dùng email
                 </span>
                 <div className="h-px flex-1 bg-blue/15" />
@@ -340,7 +340,7 @@ export function SignIn() {
                   <div className="text-right">
                     <Link
                       href="/forgot-password"
-                      className="-my-2 inline-block py-2 font-mono text-xs text-blue/50 hover:text-yellow"
+                      className="-my-2 inline-block py-2 font-mono text-xs text-blue/70 hover:text-yellow"
                     >
                       Quên mật khẩu?
                     </Link>
@@ -356,7 +356,7 @@ export function SignIn() {
                 </button>
               </form>
 
-              <p className="mt-4 text-center text-xs text-blue/50">
+              <p className="mt-4 text-center text-xs text-blue/70">
                 {mode === "login" ? (
                   <>
                     Chưa có tài khoản?{" "}
@@ -383,12 +383,12 @@ export function SignIn() {
               </p>
             </div>
 
-            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-blue/50">
+            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-blue/70">
               <li className="inline-flex items-center gap-1.5"><ShieldCheck size={13} className="text-yellow" aria-hidden="true" />Thông tin được bảo mật</li>
               <li className="inline-flex items-center gap-1.5"><Lock size={13} className="text-yellow" aria-hidden="true" />Kết nối mã hoá</li>
             </ul>
 
-            <p className="mt-3 text-center text-xs text-blue/30">
+            <p className="mt-3 text-center text-xs text-blue/70">
               <Link href="/" className="hover:text-yellow">
                 ← Quay về trang chủ
               </Link>
@@ -419,7 +419,7 @@ function Field({
 }) {
   return (
     <label className={`flex flex-col gap-1 ${className}`.trim()}>
-      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/60">
+      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
         {label}
       </span>
       <input

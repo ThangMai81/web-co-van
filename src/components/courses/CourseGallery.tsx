@@ -61,14 +61,14 @@ export default function CourseGallery({
     <section aria-labelledby="course-gallery-heading">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-blue/55">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-blue/70">
             Hình ảnh khóa học
           </p>
           <h2 id="course-gallery-heading" className="mt-1 font-display text-2xl font-bold text-blue md:text-3xl">
             Lớp học & tài liệu chính thức
           </h2>
         </div>
-        <p className="text-sm text-blue/60">{items.length} ảnh · bấm để xem lớn</p>
+        <p className="text-sm text-blue/70">{items.length} ảnh · bấm để xem lớn</p>
       </div>
 
       <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">

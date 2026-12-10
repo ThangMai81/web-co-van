@@ -49,7 +49,7 @@ export default function ProgramCardThumbnail({
           <CategoryIcon
             category={category}
             size={48}
-            className="text-blue/50"
+            className="text-blue/70"
           />
         </div>
       )}

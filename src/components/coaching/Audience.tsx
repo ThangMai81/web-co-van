@@ -26,7 +26,7 @@ export function Audience() {
         <Reveal direction="up">
           <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-[0.2em] text-blue/60">
+              <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-[0.2em] text-blue/70">
                 <span className="block h-px w-8 bg-yellow" />
                 Dành cho ai
               </div>
@@ -34,7 +34,7 @@ export function Audience() {
                 Coaching 1:1 dành cho bạn nếu…
               </h2>
             </div>
-            <p className="max-w-[38ch] text-blue/65 md:text-right">
+            <p className="max-w-[38ch] text-blue/70 md:text-right">
               Nếu bạn thấy mình trong một trong ba điều dưới đây, đây có thể là
               lúc để có người đi cùng.
             </p>

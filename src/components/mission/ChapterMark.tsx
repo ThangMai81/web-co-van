@@ -19,7 +19,7 @@ export function ChapterMark({
 }) {
   const strokeColor =
     tone === "dark" ? "rgba(254, 206, 1, 0.75)" : tone === "sun" ? "rgba(24, 37, 68, 0.5)" : "rgba(24, 37, 68, 0.3)";
-  const labelColor = tone === "dark" ? "text-yellow" : tone === "sun" ? "text-blue" : "text-yellow";
+  const labelColor = tone === "dark" ? "text-yellow" : tone === "sun" ? "text-blue" : "text-[#8a6300]";
   return (
     <div className={`mb-6 flex items-end gap-4 ${align === "center" ? "justify-center" : ""}`}>
       <span
@@ -31,7 +31,7 @@ export function ChapterMark({
       </span>
       <span className="pb-2">
         <span className={`flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[.2em] ${labelColor}`}>
-          <span className="block h-px w-6 bg-current" />
+          <span className={`block h-px w-6 ${tone === "light" ? "bg-yellow" : "bg-current"}`} />
           {label}
         </span>
         {children}

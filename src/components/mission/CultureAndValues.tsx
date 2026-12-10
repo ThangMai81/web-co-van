@@ -42,7 +42,7 @@ export function CultureAndValues() {
                 vào vùng sáng bên trong.
               </p>
               <div className="mt-auto border-t border-white/10 pt-6">
-                <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white/50">
+                <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">
                   Cách chúng tôi đồng hành
                 </p>
                 <ul className="grid grid-cols-2 gap-2.5">

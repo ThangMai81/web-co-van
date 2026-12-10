@@ -44,7 +44,7 @@ function PhoneFrame({ step, coach, active, compact = false, screenImage, confirm
             <div className={["mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-yellow text-blue shadow-lg shadow-yellow/30", confirmationMarkAnimating ? motionStyles.confirmationCircle : ""].filter(Boolean).join(" ")}>
               <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7" aria-hidden="true"><path d="m6 12.5 4 4 8-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={confirmationMarkAnimating ? motionStyles.confirmationCheck : undefined} onAnimationEnd={onConfirmationMarkAnimationEnd} /></svg>
             </div>
-            <span className="font-mono text-[8px] font-bold uppercase tracking-[.16em] text-blue/45">{CONFIRMATION_SCREEN_COPY.brand}</span>
+            <span className="font-mono text-[8px] font-bold uppercase tracking-[.16em] text-blue/70">{CONFIRMATION_SCREEN_COPY.brand}</span>
             <strong className="mt-2 font-display text-lg leading-tight text-blue">{CONFIRMATION_SCREEN_COPY.received}</strong>
             <span className="mt-3 rounded-full bg-yellow/20 px-3 py-1.5 text-[9px] font-bold text-blue">{CONFIRMATION_SCREEN_COPY.coachPrefix} {coach.name}</span>
             <div className="mt-6 w-full rounded-full bg-blue px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-white">{CONFIRMATION_SCREEN_COPY.greeting}</div>
@@ -81,7 +81,7 @@ function PhotoStage({ coach, activeStep, confirmationMarkAnimating, onConfirmati
             <span
               className={[
                 "relative z-40 mt-4 whitespace-nowrap border-b-2 pb-1 font-mono text-[10px] font-bold uppercase tracking-wider",
-                index === activeStep ? "border-yellow text-blue" : "border-transparent text-blue/55",
+                index === activeStep ? "border-yellow text-blue" : "border-transparent text-blue/70",
               ].join(" ")}
             >
               {step.number} · {labels[index]}
@@ -287,10 +287,10 @@ export function CoachingJourney({ coach }: { coach: Coach }) {
         ].join(" ")}
       >
         <div ref={readingColumnRef} className={["relative z-10 min-w-0", wideLayout && !stickyEligible ? "col-span-2" : ""].join(" ")}>
-          <p className="font-mono text-sm font-bold uppercase tracking-[.17em] text-yellow">Phiên coaching 1:1 cùng {coach.name}</p>
+          <p className="font-mono text-sm font-bold uppercase tracking-[.17em] text-[#8a6300]">Phiên coaching 1:1 cùng {coach.name}</p>
           <h2 className="mt-3 max-w-xl font-display text-3xl font-bold leading-tight text-blue md:text-4xl xl:text-4xl">Một không gian riêng dành cho bạn</h2>
           <p ref={bioRef} className={["mt-3 max-w-xl leading-6 text-blue/70 md:leading-7 xl:mt-2", stickyEligible ? "md:pointer-fine:motion-safe:line-clamp-3 xl:pointer-fine:motion-safe:line-clamp-2" : ""].join(" ")}>{coach.bio}</p>
-          <p ref={approachRef} className={["mt-2 max-w-xl text-sm leading-6 text-blue/65 md:text-base xl:mt-1", stickyEligible ? "md:pointer-fine:motion-safe:line-clamp-2 xl:pointer-fine:motion-safe:line-clamp-1" : ""].join(" ")}>{coach.approach}</p>
+          <p ref={approachRef} className={["mt-2 max-w-xl text-sm leading-6 text-blue/70 md:text-base xl:mt-1", stickyEligible ? "md:pointer-fine:motion-safe:line-clamp-2 xl:pointer-fine:motion-safe:line-clamp-1" : ""].join(" ")}>{coach.approach}</p>
           <div className="mt-3 flex flex-wrap gap-2 xl:mt-2">
             {coach.focusAreas.map((area) => <span key={area} className="rounded-full bg-yellow/20 px-3 py-1.5 text-[11px] font-bold text-blue">{area}</span>)}
           </div>
@@ -317,12 +317,12 @@ export function CoachingJourney({ coach }: { coach: Coach }) {
                     aria-pressed={isActive}
                     className="flex w-full items-start gap-4 p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow md:p-4 xl:gap-3 xl:p-2.5"
                   >
-                    <span className={["flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold", isActive ? "bg-yellow text-blue" : "bg-blue/5 text-blue/45"].join(" ")}>
+                    <span className={["flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold", isActive ? "bg-yellow text-blue" : "bg-blue/5 text-blue/70"].join(" ")}>
                       {step.number}
                     </span>
                     <span>
-                      <span className={["block font-display text-base font-bold md:text-lg xl:text-base", isActive ? "text-blue" : "text-blue/65"].join(" ")}>{step.title}</span>
-                      <span className="mt-1 block text-xs leading-5 text-blue/65 md:text-sm xl:text-sm xl:leading-5 xl:line-clamp-2">{step.body}</span>
+                      <span className={["block font-display text-base font-bold md:text-lg xl:text-base", isActive ? "text-blue" : "text-blue/70"].join(" ")}>{step.title}</span>
+                      <span className="mt-1 block text-xs leading-5 text-blue/70 md:text-sm xl:text-sm xl:leading-5 xl:line-clamp-2">{step.body}</span>
                     </span>
                   </button>
                   {stickyEligible && isActive && imageDescription && <span className="sr-only">{imageDescription}</span>}

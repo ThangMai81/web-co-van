@@ -29,7 +29,7 @@ export default function ProgramFilterBar({
     <div className="flex min-w-0 flex-col gap-4 xl:flex-row xl:flex-wrap xl:items-end xl:justify-between">
       <div className="grid min-w-0 gap-3 md:grid-cols-2 xl:flex xl:flex-wrap">
         <div className="grid min-w-0 gap-1.5">
-          <span className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-blue/55">Loại chương trình</span>
+          <span className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-blue/70">Loại chương trình</span>
           <div className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-yellow/40 bg-yellow/[0.08] p-1">
           <CategoryPill
             href={buildHref(undefined, activeStatus, activeSort)}
@@ -49,7 +49,7 @@ export default function ProgramFilterBar({
         </div>
 
         <div className="grid min-w-0 gap-1.5">
-          <span className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-blue/55">Thời gian</span>
+          <span className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-blue/70">Thời gian</span>
           <div className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-blue/15 bg-blue/[0.04] p-1">
           <StatusPill
             href={buildHref(activeCategory, undefined, activeSort)}

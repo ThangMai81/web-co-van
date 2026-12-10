@@ -197,7 +197,7 @@ export function AboutSection() {
                   <item.icon size={18} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <dt className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue/50">
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue/70">
                     {item.label}
                   </dt>
                   <dd className="mt-1 text-sm font-semibold leading-6 text-blue sm:text-[15px]">

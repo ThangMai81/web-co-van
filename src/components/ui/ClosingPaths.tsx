@@ -73,7 +73,7 @@ export function ClosingPaths({
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-blue/65">
+                  <span className="mt-1 block text-sm leading-relaxed text-blue/70">
                     {item.desc}
                   </span>
                 </span>

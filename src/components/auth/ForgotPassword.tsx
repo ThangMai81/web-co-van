@@ -130,7 +130,7 @@ export function ForgotPassword() {
                     tại trong hệ thống, chúng tôi đã gửi liên kết đặt lại mật
                     khẩu. Liên kết có hiệu lực trong 15 phút.
                   </p>
-                  <p className="mt-3 text-xs text-blue/40">
+                  <p className="mt-3 text-xs text-blue/70">
                     Không thấy email? Kiểm tra thêm mục Spam/Quảng cáo trong hộp
                     thư.
                   </p>
@@ -140,14 +140,14 @@ export function ForgotPassword() {
                   <h1 className="mb-2 font-display text-xl font-bold text-blue">
                     Quên mật khẩu?
                   </h1>
-                  <p className="mb-5 text-sm text-blue/60">
+                  <p className="mb-5 text-sm text-blue/70">
                     Nhập email đã đăng ký, chúng tôi sẽ gửi liên kết để bạn đặt
                     lại mật khẩu.
                   </p>
 
                   <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <label className="flex flex-col gap-1">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/60">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
                         Email
                       </span>
                       <input
@@ -174,7 +174,7 @@ export function ForgotPassword() {
             </div>
 
             <p
-              className={`${motion.formEnter} mt-3 text-center text-xs text-blue/30`}
+              className={`${motion.formEnter} mt-3 text-center text-xs text-blue/70`}
               style={{ "--d": "420ms" } as React.CSSProperties}
             >
               <Link href="/sign-in" className="hover:text-yellow">

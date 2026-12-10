@@ -97,7 +97,7 @@ export function FAQ() {
                     <span
                       aria-hidden="true"
                       className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-mono text-xs font-bold transition-colors duration-500 ${
-                        isOpen ? "bg-blue text-yellow" : "bg-blue/5 text-blue/60 group-hover:bg-blue/10"
+                        isOpen ? "bg-blue text-yellow" : "bg-blue/5 text-blue/70 group-hover:bg-blue/10"
                       }`}
                     >
                       {String(i + 1).padStart(2, "0")}
@@ -108,7 +108,7 @@ export function FAQ() {
                       className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all duration-500 ${
                         isOpen
                           ? "rotate-180 border-yellow bg-yellow text-blue"
-                          : "border-blue/15 text-blue/60 group-hover:border-yellow group-hover:text-blue"
+                          : "border-blue/15 text-blue/70 group-hover:border-yellow group-hover:text-blue"
                       }`}
                     >
                       <ChevronDown size={16} strokeWidth={2.2} />

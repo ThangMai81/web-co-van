@@ -480,22 +480,22 @@ export default function CourseCard({ course }: { course: CourseListItem }) {
 
           {course.instructor?.name && (
             <p className="line-clamp-1 text-sm font-medium text-blue/75">
-              <span className="text-blue/50">Giảng viên · </span>{course.instructor.name}
+              <span className="text-blue/70">Giảng viên · </span>{course.instructor.name}
             </p>
           )}
 
           {course.ratingCount > 0 && (
             <div className="flex items-center gap-1.5">
               <StarRating value={course.ratingAverage} size={14} />
-              <span className="text-xs font-bold text-blue/60">
+              <span className="text-xs font-bold text-blue/70">
                 ({course.ratingCount})
               </span>
             </div>
           )}
 
           <p className="flex min-w-0 items-start gap-2 border-t border-blue/10 pt-3 text-sm font-semibold leading-5 text-blue">
-            <Calendar size={15} className="mt-0.5 shrink-0 text-blue/60" />
-            <span className="min-w-0 break-words"><span className="font-medium text-blue/55">Lịch học · </span>{course.schedule}</span>
+            <Calendar size={15} className="mt-0.5 shrink-0 text-blue/70" />
+            <span className="min-w-0 break-words"><span className="font-medium text-blue/70">Lịch học · </span>{course.schedule}</span>
           </p>
 
           <div className="mt-auto pt-0">

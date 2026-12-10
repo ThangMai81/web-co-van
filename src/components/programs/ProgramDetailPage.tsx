@@ -171,7 +171,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                       </span>
                       <h2
                         id="program-description-heading"
-                        className="relative mb-5 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-blue/55"
+                        className="relative mb-5 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-blue/70"
                       >
                         <span aria-hidden="true" className="block h-px w-8 bg-yellow" />
                         Giới thiệu chương trình

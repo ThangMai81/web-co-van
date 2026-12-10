@@ -34,7 +34,7 @@ export default function CourseDescription({
 
   return (
     <section>
-      <span className="mb-2 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-blue/55"><span aria-hidden="true" className="block h-px w-8 bg-yellow" />Về khóa học</span>
+      <span className="mb-2 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-blue/70"><span aria-hidden="true" className="block h-px w-8 bg-yellow" />Về khóa học</span>
       <h2 className="mb-6 font-editorial text-3xl font-bold text-blue md:text-4xl">Mô tả</h2>
 
       {(description || bullets.length > 0) && (

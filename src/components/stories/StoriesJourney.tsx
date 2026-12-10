@@ -103,7 +103,7 @@ export function StoriesJourney() {
       <div className="mx-auto max-w-[var(--page-w)]">
         <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-[0.2em] text-blue/60">
+            <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-[0.2em] text-blue/70">
               <span className="block h-px w-8 bg-yellow" />
               Điểm chung của mọi câu chuyện
             </div>
@@ -114,7 +114,7 @@ export function StoriesJourney() {
               Một hành trình, ba khoảnh khắc
             </h2>
           </div>
-          <p className="max-w-[40ch] text-blue/65 md:text-right">
+          <p className="max-w-[40ch] text-blue/70 md:text-right">
             Mỗi người đến với Sunshine theo một cách riêng, nhưng hầu hết đều đi
             qua ba chặng này.
           </p>
@@ -158,7 +158,7 @@ export function StoriesJourney() {
                     </div>
                     <div
                       className={`font-mono text-xs font-bold uppercase tracking-widest ${
-                        i === 1 ? "text-yellow" : "text-blue/55"
+                        i === 1 ? "text-yellow" : "text-blue/70"
                       }`}
                     >
                       0{i + 1} · {stage.label}

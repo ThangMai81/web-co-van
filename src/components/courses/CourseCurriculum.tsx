@@ -319,7 +319,7 @@ export default function CourseCurriculum({
               summary={
                 <span>
                   Chương {chapterIndex + 1}: {chapter.title}
-                  <span className="ml-2 whitespace-nowrap text-xs font-medium text-blue/60">
+                  <span className="ml-2 whitespace-nowrap text-xs font-medium text-blue/70">
                     {lessons.length} bài giảng
                   </span>
                 </span>
@@ -327,7 +327,7 @@ export default function CourseCurriculum({
             >
               <div className="divide-y divide-blue/10">
                 {chapter.lessons.length === 0 ? (
-                  <p className="px-5 py-3 text-sm font-medium text-blue/60">
+                  <p className="px-5 py-3 text-sm font-medium text-blue/70">
                     Chương này chưa có bài giảng.
                   </p>
                 ) : (
@@ -343,7 +343,7 @@ export default function CourseCurriculum({
                         {lesson.format === "online" ? "Trực tuyến" : "Trực tiếp"}
                       </span>
                       {lesson.scheduledAt && (
-                        <span className="text-sm font-medium text-blue/60">
+                        <span className="text-sm font-medium text-blue/70">
                           {formatDate(lesson.scheduledAt)}
                           {lesson.durationHours
                             ? ` - ${lesson.durationHours} tiếng`

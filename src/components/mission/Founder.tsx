@@ -70,14 +70,14 @@ export function Founder() {
                     aria-hidden="true"
                     className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-yellow/10 transition-transform duration-700 group-hover:scale-150"
                   />
-                  <stat.icon size={20} className="relative mb-3 text-blue/50" strokeWidth={1.8} aria-hidden="true" />
+                  <stat.icon size={20} className="relative mb-3 text-blue/70" strokeWidth={1.8} aria-hidden="true" />
                   <div
                     data-founder-stat-value={stat.key}
                     className="relative font-display text-3xl font-extrabold text-blue sm:text-4xl"
                   >
                     {stat.value}
                   </div>
-                  <div className="relative mt-1 font-mono text-xs font-bold uppercase tracking-wider text-blue/60">
+                  <div className="relative mt-1 font-mono text-xs font-bold uppercase tracking-wider text-blue/70">
                     {stat.label}
                   </div>
                 </div>

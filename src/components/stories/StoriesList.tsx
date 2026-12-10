@@ -70,7 +70,7 @@ export async function StoriesList() {
                 <p className="text-lg font-medium text-white/50">
                   Chưa có câu chuyện nào được đăng tải.
                 </p>
-                <p className="mt-2 text-sm text-white/30">
+                <p className="mt-2 text-sm text-white/60">
                   Hãy quay lại sau nhé.
                 </p>
               </div>

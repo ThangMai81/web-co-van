@@ -78,7 +78,7 @@ export function NextTripSection() {
                   Số chỗ có hạn — ưu tiên đăng ký sớm để giữ chỗ.
                 </p>
                 <TripRegistrationDialog />
-                <p className="mt-4 text-xs font-medium text-white/40">
+                <p className="mt-4 text-xs font-medium text-white/60">
                   Liên hệ: 0935 626 186 (Yến Lê)
                 </p>
               </div>

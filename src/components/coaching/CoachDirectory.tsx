@@ -574,9 +574,9 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
       <div className="mb-6 max-w-xl">
         <label htmlFor="coach-directory-search" className="sr-only">Tìm người đồng hành theo tên hoặc lĩnh vực</label>
         <div className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white px-4 py-3 text-blue shadow-sm transition focus-within:border-yellow focus-within:ring-2 focus-within:ring-yellow/40">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-blue/50" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-blue/70" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
           <input id="coach-directory-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Tìm theo tên, lĩnh vực hoặc điều bạn đang quan tâm" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-blue/45" />
-          {searchQuery && <button type="button" onClick={() => setSearchQuery("")} className="shrink-0 rounded-full px-2 py-1 text-xs font-semibold text-blue/65 transition hover:bg-blue/5 hover:text-blue">Xóa</button>}
+          {searchQuery && <button type="button" onClick={() => setSearchQuery("")} className="shrink-0 rounded-full px-2 py-1 text-xs font-semibold text-blue/70 transition hover:bg-blue/5 hover:text-blue">Xóa</button>}
         </div>
       </div>
       <div className="mb-5 flex flex-wrap gap-3" aria-label="Lọc theo lĩnh vực đồng hành">
@@ -638,7 +638,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
                       </div>
                       <div className={styles.portraitCopy}>
                         <span className={`${styles.portraitName} font-sans text-2xl font-bold text-blue`}>{coach.name}</span>
-                        <span className={`${styles.portraitDetail} text-[10px] font-bold uppercase tracking-[0.16em] text-blue/55`}>
+                        <span className={`${styles.portraitDetail} text-[10px] font-bold uppercase tracking-[0.16em] text-blue/70`}>
                           {coach.focusAreas.length > 1
                             ? coach.focusAreas.slice(0, 2).join(" · ")
                             : [coach.focusAreas[0], coach.title].filter(Boolean).join(" · ")}
@@ -670,7 +670,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
               data-direction={profileDirection > 0 ? "next" : "previous"}
             >
               <div className={styles.detailsIdentity}>
-                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue/55">{currentCoach.title}</div>
+                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue/70">{currentCoach.title}</div>
                 <h3 className={`mt-2 font-display text-2xl font-bold text-blue ${styles.detailsName}`}>{currentCoach.name}</h3>
                 {currentCoach.isDemo && <p className={styles.detailsDemo}>Hồ sơ demo</p>}
               </div>
@@ -679,7 +679,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
                 {currentCoach.bio && <p className="text-sm leading-6 text-blue/75">{currentCoach.bio}</p>}
                 {currentCoach.approach.trim() && currentCoach.approach !== currentCoach.quote && currentCoach.approach !== currentCoach.bio && (
                   <div className="grid gap-1">
-                    <h4 className="m-0 text-xs font-bold text-blue/55">Cách tiếp cận</h4>
+                    <h4 className="m-0 text-xs font-bold text-blue/70">Cách tiếp cận</h4>
                     <p className="break-words text-sm leading-6 text-blue/75">{currentCoach.approach}</p>
                   </div>
                 )}

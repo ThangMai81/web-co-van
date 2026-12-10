@@ -127,13 +127,13 @@ export function ResetPassword({ token }: { token: string }) {
                   <h1 className="mb-2 font-display text-xl font-bold text-blue">
                     Đặt mật khẩu mới
                   </h1>
-                  <p className="mb-5 text-sm text-blue/60">
+                  <p className="mb-5 text-sm text-blue/70">
                     Nhập mật khẩu mới cho tài khoản của bạn.
                   </p>
 
                   <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <label className="flex flex-col gap-1">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/60">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
                         Mật khẩu mới
                       </span>
                       <input
@@ -149,7 +149,7 @@ export function ResetPassword({ token }: { token: string }) {
                     </label>
 
                     <label className="flex flex-col gap-1">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/60">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
                         Nhập lại mật khẩu
                       </span>
                       <input
@@ -177,7 +177,7 @@ export function ResetPassword({ token }: { token: string }) {
             </div>
 
             <p
-              className={`${motion.formEnter} mt-3 text-center text-xs text-blue/30`}
+              className={`${motion.formEnter} mt-3 text-center text-xs text-blue/70`}
               style={{ "--d": "420ms" } as React.CSSProperties}
             >
               <Link href="/sign-in" className="hover:text-yellow">
