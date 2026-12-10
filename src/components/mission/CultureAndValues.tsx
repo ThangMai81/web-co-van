@@ -38,7 +38,7 @@ export function CultureAndValues() {
               </div>
               <p className="mb-8 text-lg font-medium text-white/90">
                 Sunshine phụng sự bằng trái tim có trí tuệ, mỗi thành viên đều
-                là một "shipper ánh sáng", với phương châm giúp khách hàng chạm
+                là một &quot;shipper ánh sáng&quot;, với phương châm giúp khách hàng chạm
                 vào vùng sáng bên trong.
               </p>
               <div className="mt-auto border-t border-white/10 pt-6">

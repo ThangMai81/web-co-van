@@ -211,7 +211,7 @@ export function HomeHeroBackdrop({
     firstFrameTimerRef.current = null;
   }, []);
 
-  const usePosterFallback = useCallback(() => {
+  const showPosterFallback = useCallback(() => {
     if (failedRef.current) return;
     failedRef.current = true;
     onEntryMotionAllowedChange?.(false);
@@ -239,7 +239,7 @@ export function HomeHeroBackdrop({
         if (playbackAttemptRef.current !== attempt || isAbortError(error)) {
           return;
         }
-        usePosterFallback();
+        showPosterFallback();
       };
 
       try {
@@ -255,7 +255,7 @@ export function HomeHeroBackdrop({
         handleRejection(error);
       }
     },
-    [usePosterFallback],
+    [showPosterFallback],
   );
 
   const pauseVideo = useCallback((video: HTMLVideoElement) => {
@@ -760,7 +760,7 @@ export function HomeHeroBackdrop({
 
     if (!mediaReady && firstFrameTimerRef.current === null) {
       firstFrameTimerRef.current = window.setTimeout(
-        usePosterFallback,
+        showPosterFallback,
         5000,
       );
     }
@@ -786,7 +786,7 @@ export function HomeHeroBackdrop({
     requestVideoPlay,
     stageInView,
     stageVisibilityRatio,
-    usePosterFallback,
+    showPosterFallback,
     userPaused,
     videoMetadataReady,
     videoSource,
@@ -894,7 +894,7 @@ export function HomeHeroBackdrop({
               if (event.currentTarget.error?.code === MediaError.MEDIA_ERR_ABORTED) {
                 return;
               }
-              usePosterFallback();
+              showPosterFallback();
             }}
           />
         </div>

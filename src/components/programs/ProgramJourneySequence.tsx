@@ -23,7 +23,7 @@ type JourneyStage = "pending" | "static" | "path" | "stats" | "cards";
 type JourneySequenceValue = {
   stage: JourneyStage;
   completePath: () => void;
-  useStaticFallback: () => void;
+  switchToStaticFallback: () => void;
 };
 
 type JourneyProgram = Pick<Program, "slug" | "title">;
@@ -140,7 +140,7 @@ function getJourneyMilestones(programs: JourneyProgram[]): JourneyMilestone[] {
 const staticSequence: JourneySequenceValue = {
   stage: "static",
   completePath: () => undefined,
-  useStaticFallback: () => undefined,
+  switchToStaticFallback: () => undefined,
 };
 
 const JourneySequenceContext = createContext(staticSequence);
@@ -262,7 +262,7 @@ export function ProgramJourneySequenceProvider({
   const completePath = useCallback(() => {
     setStage((current) => (current === "path" ? "stats" : current));
   }, []);
-  const useStaticFallback = useCallback(() => {
+  const switchToStaticFallback = useCallback(() => {
     setStage("static");
   }, []);
 
@@ -284,7 +284,7 @@ export function ProgramJourneySequenceProvider({
 
   return (
     <JourneySequenceContext.Provider
-      value={{ stage, completePath, useStaticFallback }}
+      value={{ stage, completePath, switchToStaticFallback }}
     >
       {children}
     </JourneySequenceContext.Provider>
@@ -300,7 +300,7 @@ export function ProgramJourneyCurve({
 }: {
   items: JourneyProgram[];
 }) {
-  const { stage, completePath, useStaticFallback } =
+  const { stage, completePath, switchToStaticFallback } =
     useProgramJourneySequence();
   const pathRef = useRef<SVGPathElement>(null);
   const markerRef = useRef<SVGCircleElement>(null);
@@ -316,7 +316,7 @@ export function ProgramJourneyCurve({
     const path = pathRef.current;
     const marker = markerRef.current;
     if (!path || !marker) {
-      useStaticFallback();
+      switchToStaticFallback();
       return;
     }
 
@@ -324,11 +324,11 @@ export function ProgramJourneyCurve({
     try {
       pathLength = path.getTotalLength();
       if (!Number.isFinite(pathLength) || pathLength <= 0) {
-        useStaticFallback();
+        switchToStaticFallback();
         return;
       }
     } catch {
-      useStaticFallback();
+      switchToStaticFallback();
       return;
     }
 
@@ -344,7 +344,7 @@ export function ProgramJourneyCurve({
         marker.setAttribute("cx", String(point.x));
         marker.setAttribute("cy", String(point.y));
       } catch {
-        useStaticFallback();
+        switchToStaticFallback();
         return;
       }
 
@@ -357,14 +357,14 @@ export function ProgramJourneyCurve({
       try {
         frame = window.requestAnimationFrame(trackCurve);
       } catch {
-        useStaticFallback();
+        switchToStaticFallback();
       }
     };
 
     try {
       frame = window.requestAnimationFrame(trackCurve);
     } catch {
-      useStaticFallback();
+      switchToStaticFallback();
     }
 
     return () => {
@@ -378,7 +378,7 @@ export function ProgramJourneyCurve({
       marker.setAttribute("cx", "214");
       marker.setAttribute("cy", "8");
     };
-  }, [completePath, stage, useStaticFallback]);
+  }, [completePath, stage, switchToStaticFallback]);
 
   const pathClassName = [
     motionStyles.journeyPath,

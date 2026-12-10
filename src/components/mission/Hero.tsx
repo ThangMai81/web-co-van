@@ -73,8 +73,8 @@ export function Hero() {
               <Quote size={28} className="text-yellow" aria-hidden="true" />
             </span>
             <p className="text-lg italic leading-relaxed text-white/90">
-              "Bạn đến với cuộc đời này bạn là một mặt trời, và cuộc đời cần bạn
-              và nguồn ánh sáng chỉ riêng bạn mới có mà thôi."
+              &quot;Bạn đến với cuộc đời này bạn là một mặt trời, và cuộc đời cần bạn
+              và nguồn ánh sáng chỉ riêng bạn mới có mà thôi.&quot;
             </p>
             <p className="mt-4 font-mono text-xs font-bold uppercase tracking-widest text-yellow">
               — Shining Coach Yến Lê

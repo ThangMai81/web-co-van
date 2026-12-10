@@ -190,8 +190,8 @@ export function Hero() {
             <em className="text-white not-italic md:block lg:inline">
               SUNSHINE CENTER
             </em>{" "}
-            "Đánh
-            thức ánh sáng bên trong – Kiến tạo cuộc đời bạn mong muốn"
+            &quot;Đánh
+            thức ánh sáng bên trong – Kiến tạo cuộc đời bạn mong muốn&quot;
           </h1>
 
           <div

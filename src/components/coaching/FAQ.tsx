@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronDown, MessageCircleQuestion, Phone } from "lucide-react";
 import { Reveal } from "@/components/animation/Reveal";
 
@@ -155,12 +156,12 @@ export function FAQ() {
                 <Phone size={15} aria-hidden="true" />
                 0935 626 186
               </a>
-              <a
+              <Link
                 href="/#lien-he"
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white transition-colors duration-300 hover:border-yellow hover:text-yellow"
               >
                 Gửi lời nhắn
-              </a>
+              </Link>
             </div>
           </div>
         </Reveal>
