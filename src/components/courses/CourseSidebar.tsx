@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Phone, Send } from "lucide-react";
 import type { CourseDetail } from "@/types/course";
 import { contactHref, courseAskAbout } from "@/lib/contactHref";
+import { formatPhone, telDigits } from "@/lib/phone";
 
 const DEFAULT_PHONE = "0935 626 186";
 
@@ -19,11 +20,8 @@ export default function CourseSidebar({
   if (!detail) return null;
 
   const raw = contactPhone?.trim() || DEFAULT_PHONE;
-  const tel = raw.replace(/[^\d+]/g, "");
-  // 0935626186 -> 0935 626 186 cho dễ đọc
-  const phone = /^0\d{9}$/.test(tel)
-    ? `${tel.slice(0, 4)} ${tel.slice(4, 7)} ${tel.slice(7)}`
-    : raw;
+  const tel = telDigits(raw);
+  const phone = formatPhone(raw);
 
   return (
     <div className="mt-8">

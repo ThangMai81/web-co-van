@@ -5,6 +5,7 @@ import type { ProgramRegistration as Registration } from "@/types/program";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { contactHref } from "@/lib/contactHref";
+import { formatPhone, telDigits } from "@/lib/phone";
 
 const REGISTRATION_STEPS = [
   { step: "01", label: "Liên hệ", desc: "Gọi hoặc nhắn tin cho Sunshine Center qua số hotline bên dưới." },
@@ -122,7 +123,7 @@ export default function ProgramRegistration({
         <div className="mt-5 flex flex-wrap items-center gap-3">
           {registration.contactPhone ? (
             <a
-              href={`tel:${registration.contactPhone}`}
+              href={`tel:${telDigits(registration.contactPhone)}`}
               className="inline-flex min-h-11 items-center rounded-full bg-yellow px-8 py-3 font-bold text-blue transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
             >
               {isClosed ? "Gọi hỏi đợt tiếp theo" : "Gọi để đăng ký"}
@@ -141,7 +142,7 @@ export default function ProgramRegistration({
           </Link>
           {registration.contactPhone && (
             <span className="text-sm font-medium text-white/60">
-              Hotline: <span className="font-bold text-white">{registration.contactPhone}</span>
+              Hotline: <span className="font-bold text-white">{formatPhone(registration.contactPhone)}</span>
             </span>
           )}
         </div>
