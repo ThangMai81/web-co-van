@@ -5,6 +5,12 @@ import type { Course, CourseDetail } from "@/types/course";
 import styles from "./CourseDescription.module.css";
 import { CircleCheck, Sparkles } from "lucide-react";
 
+/** So sánh câu chữ bỏ qua hoa/thường, khoảng trắng và dấu câu cuối ("…coach ước mơ." = "…coach ước mơ"). */
+function sameText(a: string, b: string) {
+  const normalize = (value: string) => value.trim().replace(/[\s.!…;,]+$/u, "").replace(/\s+/g, " ").toLowerCase();
+  return normalize(a) === normalize(b);
+}
+
 export default function CourseDescription({
   course,
   detail,
@@ -13,11 +19,14 @@ export default function CourseDescription({
   detail: CourseDetail | null;
 }) {
   const description = course.description?.trim() ?? "";
-  const bullets = (detail?.descriptionBullets ?? []).filter((line) => line.trim());
+  // Nhiều khóa nhập câu mô tả lặp lại làm gạch đầu dòng/điểm nổi bật đầu tiên → bỏ bản trùng để không đọc 2–3 lần.
+  const bullets = (detail?.descriptionBullets ?? []).filter(
+    (line) => line.trim() && !sameText(line, description),
+  );
   const extraBullets = bullets.slice(2);
   const extraBulletsId = useId();
   const [expanded, setExpanded] = useState(false);
-  const highlights = course.highlights.filter((item) => item.trim());
+  const highlights = course.highlights.filter((item) => item.trim() && !sameText(item, description));
   const extraHighlights = highlights.slice(2);
   const extraHighlightsId = useId();
   const [highlightsExpanded, setHighlightsExpanded] = useState(false);
@@ -40,11 +49,11 @@ export default function CourseDescription({
       {(description || bullets.length > 0) && (
         <div className="relative overflow-hidden rounded-[1.75rem] bg-white p-6 shadow-[0_30px_60px_-40px_rgb(20_40_80/0.45)] ring-1 ring-blue/5 md:p-8">
           {description && (
-            <p className="mb-5 font-editorial text-xl font-semibold leading-relaxed text-blue md:text-[1.45rem]">{description}</p>
+            <p className="font-editorial text-xl font-semibold leading-relaxed text-blue md:text-[1.45rem]">{description}</p>
           )}
 
           {bullets.length > 0 && (
-            <ul className="list-disc space-y-2 pl-5 font-medium text-blue/90">
+            <ul className={`list-disc space-y-2 pl-5 font-medium text-blue/90 ${description ? "mt-5" : ""}`}>
               {bullets.slice(0, 2).map((line, idx) => (
                 <li key={idx}>{line}</li>
               ))}
