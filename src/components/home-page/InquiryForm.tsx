@@ -16,6 +16,13 @@ function earliestBookingDate(noticeHours: number | null | undefined) {
   earliest.setMinutes(earliest.getMinutes() - earliest.getTimezoneOffset());
   return earliest.toISOString().slice(0, 10);
 }
+/** Giới hạn trên của ngày đặt lịch: 6 tháng tới (tránh chọn nhầm năm, vd. 2062). */
+function latestBookingDate() {
+  const latest = new Date();
+  latest.setMonth(latest.getMonth() + 6);
+  latest.setMinutes(latest.getMinutes() - latest.getTimezoneOffset());
+  return latest.toISOString().slice(0, 10);
+}
 const noSubscribe = () => () => {};
 
 /** Khối khác trên trang (vd. "Nhận thông báo chuyến tiếp theo") phát sự kiện này để chọn sẵn mối quan tâm. */
@@ -89,6 +96,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
     () => earliestBookingDate(bookingNoticeHours),
     () => undefined,
   );
+  const maxDate = useSyncExternalStore(noSubscribe, latestBookingDate, () => undefined);
   const canSubmit =
     concern && (!needsDetail || concernDetail.trim().length > 0) && (!needsPreferredSlot || (preferredSlot && preferredDate));
 
@@ -251,6 +259,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                   required
                   type="date"
                   min={minDate}
+                  max={maxDate}
                   value={preferredDate}
                   onChange={(event) => setPreferredDate(event.target.value)}
                   className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
