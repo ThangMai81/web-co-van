@@ -5,12 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu as MenuIcon, X as CloseIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  getStoredUser,
-  clearSession,
-  hydrateSession,
-  type StoredUser,
-} from "@/lib/auth";
+import { clearSession, hydrateSession } from "@/lib/auth";
+import { useStoredUser } from "@/lib/useStoredUser";
 import { signInHref } from "@/lib/signInHref";
 
 const NAV_LINKS = [
@@ -24,7 +20,9 @@ const NAV_LINKS = [
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [user, setUser] = useState<StoredUser | null>(null);
+  // Server luôn render "chưa đăng nhập"; client đổi sang user trong localStorage ngay sau hydrate
+  // và tự cập nhật khi đăng nhập/đăng xuất (sự kiện authchange) hoặc đổi ở tab khác (storage).
+  const user = useStoredUser();
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const menuCloseRef = useRef<HTMLButtonElement>(null);
   const menuPanelRef = useRef<HTMLElement>(null);
@@ -49,20 +47,9 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    // Hiện ngay user từ localStorage nếu có (tránh nháy UI "chưa đăng nhập" khi tải trang)
-    setUser(getStoredUser());
-
-    // Rồi xác nhận lại với backend qua cookie -> tự động đăng nhập / tự động đăng xuất đúng trạng thái thật
-    hydrateSession().then(setUser);
-
-    const onAuthChange = () => setUser(getStoredUser());
-    window.addEventListener("authchange", onAuthChange);
-    window.addEventListener("storage", onAuthChange);
-
-    return () => {
-      window.removeEventListener("authchange", onAuthChange);
-      window.removeEventListener("storage", onAuthChange);
-    };
+    // Xác nhận lại với backend qua cookie -> tự động đăng nhập / đăng xuất đúng trạng thái thật
+    // (hydrateSession ghi localStorage + phát authchange, useStoredUser tự nhận).
+    void hydrateSession();
   }, []);
 
   useEffect(() => {
