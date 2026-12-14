@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { siteUrl } from "@/lib/siteUrl";
+import { contactHref } from "@/lib/contactHref";
 import { JsonLd } from "@/components/seo/JsonLd";
 import CourseGrid from "@/components/courses/CourseGrid";
 import { CourseGuide } from "@/components/courses/CourseGuide";
@@ -171,9 +173,30 @@ export default async function CoursesPage({
           {!isLoaded ? (
             <CatalogListUnavailable />
           ) : courses.length === 0 ? (
-            <p className="font-medium text-blue">
-              Không tìm thấy khóa học phù hợp.
-            </p>
+            <div className="mx-auto max-w-xl rounded-3xl border border-blue/10 bg-white p-8 text-center shadow-sm">
+              <p className="break-words font-medium text-blue">
+                {search
+                  ? <>Không tìm thấy khóa học nào khớp với “{search}”.</>
+                  : "Không tìm thấy khóa học phù hợp."}
+              </p>
+              <p className="mt-2 text-sm text-blue/70">
+                Bạn thử từ khóa ngắn hơn, xem tất cả khóa học, hoặc kể cho chúng tôi điều bạn cần để được gợi ý.
+              </p>
+              <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/courses#danh-sach-khoa-hoc"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-blue px-6 py-3 text-sm font-semibold text-white hover:bg-blue/90"
+                >
+                  Xem tất cả khóa học
+                </Link>
+                <Link
+                  href={contactHref({ askAbout: search ? `khóa học về “${search}”` : "khóa học phù hợp" })}
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-blue/20 px-6 py-3 text-sm font-semibold text-blue hover:bg-blue/5"
+                >
+                  Nhờ tư vấn chọn khóa
+                </Link>
+              </div>
+            </div>
           ) : (
             <CourseGrid items={courses} />
           )}
