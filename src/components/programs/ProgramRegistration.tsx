@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ProgramRegistration as Registration } from "@/types/program";
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { contactHref } from "@/lib/contactHref";
 
 const REGISTRATION_STEPS = [
@@ -11,6 +11,9 @@ const REGISTRATION_STEPS = [
   { step: "02", label: "Tư vấn", desc: "Đội ngũ sẽ tư vấn chi tiết về chương trình, lịch trình và những điều cần chuẩn bị." },
   { step: "03", label: "Xác nhận", desc: "Xác nhận tham gia và hoàn tất thủ tục đăng ký theo hướng dẫn." },
 ];
+
+const noSubscribe = () => () => {};
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 export default function ProgramRegistration({
   registration,
@@ -48,8 +51,18 @@ export default function ProgramRegistration({
 
   const seatsLeft =
     registration.seatsTotal != null
-      ? registration.seatsTotal - (registration.seatsTaken || 0)
+      ? Math.max(0, registration.seatsTotal - (registration.seatsTaken || 0))
       : null;
+  const isFull = seatsLeft === 0;
+  // Hạn đăng ký là ngày (00:00 giờ VN) → còn nhận hết ngày đó. Tính trên trình duyệt vì HTML có thể được cache;
+  // máy chủ coi như chưa hết hạn (giữ nguyên giao diện cũ cho tới khi trình duyệt kiểm tra).
+  const deadlineMs = registration.deadline ? new Date(registration.deadline).getTime() : NaN;
+  const deadlinePassed = useSyncExternalStore(
+    noSubscribe,
+    () => Number.isFinite(deadlineMs) && Date.now() > deadlineMs + DAY_MS,
+    () => false,
+  );
+  const isClosed = isFull || deadlinePassed;
 
   return (
     <div
@@ -95,12 +108,12 @@ export default function ProgramRegistration({
         <div className="flex flex-wrap items-center gap-4 border-t border-white/15 pt-5">
           {seatsLeft !== null && (
             <span className="rounded-full bg-white/10 px-3 py-1 text-sm font-bold">
-              Còn {seatsLeft}/{registration.seatsTotal} chỗ
+              {isFull ? "Đã đủ chỗ" : `Còn ${seatsLeft}/${registration.seatsTotal} chỗ`}
             </span>
           )}
           {registration.deadline && (
             <span className="text-sm font-medium text-white/70">
-              Hạn đăng ký:{" "}
+              {deadlinePassed ? "Đã hết hạn đăng ký" : "Hạn đăng ký"}:{" "}
               {new Date(registration.deadline).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
             </span>
           )}
@@ -112,7 +125,7 @@ export default function ProgramRegistration({
               href={`tel:${registration.contactPhone}`}
               className="inline-flex min-h-11 items-center rounded-full bg-yellow px-8 py-3 font-bold text-blue transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
             >
-              Gọi để đăng ký
+              {isClosed ? "Gọi hỏi đợt tiếp theo" : "Gọi để đăng ký"}
             </a>
           ) : (
             <p className="text-sm font-medium text-white/70">
@@ -124,7 +137,7 @@ export default function ProgramRegistration({
             href={contactHref({ concern: "chuyen_di_trai_nghiem", askAbout: `chương trình ${title}` })}
             className="inline-flex min-h-11 items-center rounded-full border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:border-yellow hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
           >
-            Để lại thông tin, chúng tôi gọi lại
+            {isClosed ? "Nhận thông báo đợt tiếp theo" : "Để lại thông tin, chúng tôi gọi lại"}
           </Link>
           {registration.contactPhone && (
             <span className="text-sm font-medium text-white/60">
