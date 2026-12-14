@@ -120,7 +120,7 @@ export default function ProgramRegistration({
           )}
           {/* Cách không cần gọi điện (máy tính, hoặc khách ngại gọi): để lại thông tin ở form liên hệ trang chủ. */}
           <Link
-            href="/?quan-tam=chuyen_di_trai_nghiem#lien-he"
+            href={`/?quan-tam=chuyen_di_trai_nghiem&chuong-trinh=${encodeURIComponent(title)}#lien-he`}
             className="inline-flex min-h-11 items-center rounded-full border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:border-yellow hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
           >
             Để lại thông tin, chúng tôi gọi lại

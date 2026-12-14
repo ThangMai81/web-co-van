@@ -56,6 +56,8 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
   const [concern, setConcern] = useState("");
   const [concernDetail, setConcernDetail] = useState("");
   const [preferredSlot, setPreferredSlot] = useState("");
+  // Tên chương trình khi khách đến từ trang chi tiết chương trình (?chuong-trinh=...), để đội ngũ biết khách hỏi chương trình nào.
+  const [programOfInterest, setProgramOfInterest] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
 
   useEffect(() => {
@@ -65,8 +67,13 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
     };
     window.addEventListener(PRESET_CONCERN_EVENT, onPreset);
     // Link từ trang khác có thể chọn sẵn mối quan tâm: /?quan-tam=chuyen_di_trai_nghiem#lien-he
-    const fromUrl = new URLSearchParams(window.location.search).get("quan-tam");
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get("quan-tam");
     if (fromUrl) onPreset(new CustomEvent(PRESET_CONCERN_EVENT, { detail: fromUrl }));
+    const program = params.get("chuong-trinh")?.trim().slice(0, 150);
+    // URL chỉ đọc được sau khi trang đã hiển thị (tránh lệch HTML giữa server và trình duyệt).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (program) setProgramOfInterest(program);
     return () => window.removeEventListener(PRESET_CONCERN_EVENT, onPreset);
   }, []);
 
@@ -102,6 +109,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
             email: data.get("email"),
             concern,
             concernDetail: [
+              programOfInterest ? `Chương trình quan tâm: ${programOfInterest}` : "",
               needsDetail ? concernDetail : "",
               preferredDate ? `Ngày mong muốn: ${preferredDate}` : "",
               preferredSlot ? `Khung giờ mong muốn: ${preferredSlot}` : "",
@@ -122,6 +130,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
       setConcernDetail("");
       setPreferredSlot("");
       setPreferredDate("");
+      setProgramOfInterest("");
     } catch (err) {
       setErrorMsg(friendlyError(err, "Có lỗi xảy ra"));
       setStatus("error");
@@ -275,6 +284,21 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               </label>
             </div>
           )}
+
+          {programOfInterest ? (
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-yellow/15 px-4 py-3 text-sm text-blue">
+              <span>
+                Bạn đang hỏi về chương trình <strong className="font-bold">{programOfInterest}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => setProgramOfInterest("")}
+                className="min-h-11 text-xs font-bold text-blue/70 underline underline-offset-2 hover:text-blue"
+              >
+                Bỏ chọn
+              </button>
+            </p>
+          ) : null}
 
           <div>
             <span className="mb-3 block font-mono text-xs font-bold uppercase tracking-wider text-blue">
