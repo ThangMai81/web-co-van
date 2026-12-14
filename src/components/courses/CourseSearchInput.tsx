@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "@/lib/icons";
 
@@ -14,11 +14,14 @@ export default function CourseSearchInput({
   search?: string;
 }) {
   const [value, setValue] = useState(search || "");
+  const [syncedSearch, setSyncedSearch] = useState(search);
   const router = useRouter();
 
-  useEffect(() => {
+  // URL đổi (bấm lọc khác, quay lại trang) thì ô tìm hiện đúng từ khóa — chỉnh ngay lúc render, không cần effect.
+  if (search !== syncedSearch) {
+    setSyncedSearch(search);
     setValue(search || "");
-  }, [search]);
+  }
 
   function handleSearch(nextValue = value) {
     const query = new URLSearchParams();
