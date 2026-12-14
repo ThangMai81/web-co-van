@@ -8,8 +8,10 @@ export default function CourseSidebar({
   detail,
   contactPhone,
   contactName,
+  courseTitle,
 }: {
   detail: CourseDetail | null;
+  courseTitle?: string;
   contactPhone?: string;
   contactName?: string;
 }) {
@@ -35,7 +37,7 @@ export default function CourseSidebar({
           </span>
         </a>
         <Link
-          href="/#lien-he"
+          href={courseTitle ? `/?hoi-ve=${encodeURIComponent(/^khóa/i.test(courseTitle) ? courseTitle : `khóa học ${courseTitle}`)}#lien-he` : "/#lien-he"}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-yellow hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
         >
           <Send size={15} aria-hidden="true" />

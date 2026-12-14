@@ -230,6 +230,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                     detail={detail}
                     contactPhone={course.contact?.phone}
                     contactName={course.contact?.name}
+                    courseTitle={course.title}
                   />
                 )}
               </div>

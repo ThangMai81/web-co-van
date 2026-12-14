@@ -56,7 +56,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
   const [concern, setConcern] = useState("");
   const [concernDetail, setConcernDetail] = useState("");
   const [preferredSlot, setPreferredSlot] = useState("");
-  // Tên chương trình khi khách đến từ trang chi tiết chương trình (?chuong-trinh=...), để đội ngũ biết khách hỏi chương trình nào.
+  // Khách đến từ trang chương trình/khóa học (?hoi-ve=chương trình X), để đội ngũ biết khách hỏi về gì.
   const [programOfInterest, setProgramOfInterest] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
 
@@ -70,7 +70,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
     const params = new URLSearchParams(window.location.search);
     const fromUrl = params.get("quan-tam");
     if (fromUrl) onPreset(new CustomEvent(PRESET_CONCERN_EVENT, { detail: fromUrl }));
-    const program = params.get("chuong-trinh")?.trim().slice(0, 150);
+    const program = params.get("hoi-ve")?.trim().slice(0, 150);
     // URL chỉ đọc được sau khi trang đã hiển thị (tránh lệch HTML giữa server và trình duyệt).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (program) setProgramOfInterest(program);
@@ -109,7 +109,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
             email: data.get("email"),
             concern,
             concernDetail: [
-              programOfInterest ? `Chương trình quan tâm: ${programOfInterest}` : "",
+              programOfInterest ? `Hỏi về: ${programOfInterest}` : "",
               needsDetail ? concernDetail : "",
               preferredDate ? `Ngày mong muốn: ${preferredDate}` : "",
               preferredSlot ? `Khung giờ mong muốn: ${preferredSlot}` : "",
@@ -288,7 +288,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
           {programOfInterest ? (
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-yellow/15 px-4 py-3 text-sm text-blue">
               <span>
-                Bạn đang hỏi về chương trình <strong className="font-bold">{programOfInterest}</strong>
+                Bạn đang hỏi về <strong className="font-bold">{programOfInterest}</strong>
               </span>
               <button
                 type="button"
