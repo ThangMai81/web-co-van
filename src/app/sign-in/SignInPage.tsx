@@ -162,7 +162,7 @@ export function SignIn() {
         }
         onClose={() => setSuccess(false)}
       />
-      <div className="grid h-svh overflow-hidden md:grid-cols-2">
+      <main className="grid h-svh overflow-hidden md:grid-cols-2">
         {/* Cột trái - ảnh, chỉ hiện từ md trở lên */}
         <div className="relative hidden h-full overflow-hidden md:block">
           <AuthScene />
@@ -412,7 +412,7 @@ export function SignIn() {
             </p>
           </div>
         </div>
-      </div>
+      </main>
     </>
   );
 }

@@ -66,7 +66,7 @@ export function ResetPassword({ token }: { token: string }) {
         message={error}
         onClose={() => setError("")}
       />
-      <div className="grid h-svh overflow-hidden md:grid-cols-2">
+      <main className="grid h-svh overflow-hidden md:grid-cols-2">
         <div className="relative hidden h-full overflow-hidden md:block">
           <AuthScene />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-blue/95 via-blue/30 to-transparent" />
@@ -226,7 +226,7 @@ export function ResetPassword({ token }: { token: string }) {
             </p>
           </div>
         </div>
-      </div>
+      </main>
     </>
   );
 }
