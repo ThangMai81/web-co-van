@@ -131,6 +131,7 @@ export default function CourseReviews({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             maxLength={2000}
+            aria-label="Nội dung đánh giá"
             placeholder="Chia sẻ cảm nhận của bạn về khóa học này..."
             rows={3}
             className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 p-3 text-sm font-medium text-blue outline-none focus:border-blue"
