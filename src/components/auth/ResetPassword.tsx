@@ -8,10 +8,13 @@ import motion from "@/components/auth/AuthMotion.module.css";
 import { useRouter } from "next/navigation";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { friendlyError } from "@/lib/friendlyError";
+import { Eye, EyeOff } from "lucide-react";
 
 export function ResetPassword({ token }: { token: string }) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  // Một nút "hiện" dùng chung cho cả 2 ô, để khách so được hai mật khẩu đã gõ.
+  const [showPasswords, setShowPasswords] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -137,32 +140,54 @@ export function ResetPassword({ token }: { token: string }) {
                       <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
                         Mật khẩu mới
                       </span>
-                      <input
-                        type="password"
-                        autoComplete="new-password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        minLength={6}
-                        placeholder="••••••••"
-                        className={`${motion.input} rounded-xl border border-blue/15 bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
-                      />
+                      <span className="relative flex">
+                        <input
+                          type={showPasswords ? "text" : "password"}
+                          autoComplete="new-password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          required
+                          minLength={6}
+                          placeholder="••••••••"
+                          className={`${motion.input} w-full min-w-0 rounded-xl border border-blue/15 bg-cream/40 py-2.5 pl-3.5 pr-10 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPasswords((v) => !v)}
+                          aria-label={showPasswords ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                          aria-pressed={showPasswords}
+                          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+                        >
+                          {showPasswords ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                        </button>
+                      </span>
                     </label>
 
                     <label className="flex flex-col gap-1">
                       <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
                         Nhập lại mật khẩu
                       </span>
-                      <input
-                        type="password"
-                        autoComplete="new-password"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        required
-                        minLength={6}
-                        placeholder="••••••••"
-                        className={`${motion.input} rounded-xl border border-blue/15 bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
-                      />
+                      <span className="relative flex">
+                        <input
+                          type={showPasswords ? "text" : "password"}
+                          autoComplete="new-password"
+                          value={confirmPassword}
+                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          required
+                          minLength={6}
+                          placeholder="••••••••"
+                          className={`${motion.input} w-full min-w-0 rounded-xl border border-blue/15 bg-cream/40 py-2.5 pl-3.5 pr-10 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPasswords((v) => !v)}
+                          aria-label={showPasswords ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                          aria-pressed={showPasswords}
+                          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+                        >
+                          {showPasswords ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                        </button>
+                      </span>
                     </label>
 
                     <button

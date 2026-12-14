@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import AuthScene from "@/components/auth/AuthScene";
 import Link from "next/link";
-import { Lock, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
 import { saveSession } from "@/lib/auth";
@@ -418,24 +418,41 @@ function Field({
   error?: string;
   className?: string;
 }) {
+  const isPassword = type === "password";
+  const [visible, setVisible] = useState(false);
+  const errorId = `${name}-error`;
   return (
     <label className={`flex flex-col gap-1 ${className}`.trim()}>
       <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
         {label}
       </span>
-      <input
-        name={name}
-        type={type}
-        autoComplete={autoComplete}
-        aria-invalid={error ? true : undefined}
-        placeholder={placeholder}
-        required
-        className={`rounded-xl border bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20 ${
-          error ? "border-red-400" : "border-blue/20"
-        }`}
-      />
+      <span className="relative flex">
+        <input
+          name={name}
+          type={isPassword && visible ? "text" : type}
+          autoComplete={autoComplete}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          placeholder={placeholder}
+          required
+          className={`w-full min-w-0 rounded-xl border bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20 ${
+            isPassword ? "pr-10" : ""
+          } ${error ? "border-red-400" : "border-blue/20"}`}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            onClick={() => setVisible((v) => !v)}
+            aria-label={visible ? `Ẩn ${label.toLowerCase()}` : `Hiện ${label.toLowerCase()}`}
+            aria-pressed={visible}
+            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+          >
+            {visible ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+          </button>
+        )}
+      </span>
       {error && (
-        <span className="flex items-center gap-1 text-[11px] text-red-500">
+        <span id={errorId} className="flex items-center gap-1 text-[11px] text-red-500">
           <span className="flex h-3.5 w-3.5 flex-shrink-0 items-center justify-center rounded-full bg-red-500/10">
             <svg width="7" height="7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
