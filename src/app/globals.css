@@ -81,6 +81,12 @@ html:has(.route-detail-enter) {
   }
 }
 
+/* overflow-x: clip trên body không chặn khung nhìn (Chrome vẫn cho kéo ngang phần thẻ đang chờ trượt vào,
+   vd. trang coach ~32px trên điện thoại) → đặt cả trên html; ở phần tử gốc, trình duyệt áp nó cho khung nhìn. */
+html {
+  overflow-x: clip;
+}
+
 body {
   background: var(--color-cream);
   color: var(--color-ink);
