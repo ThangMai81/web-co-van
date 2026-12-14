@@ -11,6 +11,20 @@ function sameText(a: string, b: string) {
   return normalize(a) === normalize(b);
 }
 
+// Lợi ích thường được nhập lại thành bản rút gọn của một "Nội dung nổi bật" (vd. "Tạo tính tự lập, chủ động").
+// Coi là trùng khi ≥85% số từ của lợi ích nằm trong cùng một điểm nổi bật (đo trên 5 khóa: trùng 0,9–1, khác ≤0,64).
+function words(value: string) {
+  return value.normalize("NFC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+function coveredBy(item: string, candidates: string[]) {
+  const itemWords = words(item);
+  if (itemWords.length === 0) return false;
+  return candidates.some((candidate) => {
+    const pool = new Set(words(candidate));
+    return itemWords.filter((word) => pool.has(word)).length / itemWords.length >= 0.85;
+  });
+}
+
 export default function CourseDescription({
   course,
   detail,
@@ -30,7 +44,9 @@ export default function CourseDescription({
   const extraHighlights = highlights.slice(2);
   const extraHighlightsId = useId();
   const [highlightsExpanded, setHighlightsExpanded] = useState(false);
-  const benefits = (detail?.benefits ?? []).filter((item) => item.trim());
+  const benefits = (detail?.benefits ?? []).filter(
+    (item) => item.trim() && !coveredBy(item, highlights),
+  );
 
   if (
     !description &&
