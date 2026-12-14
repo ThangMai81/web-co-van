@@ -1,10 +1,22 @@
 "use client";
 
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
 /**
  * Link "Bỏ qua tới nội dung chính": chỉ hiện khi dùng phím Tab, giúp người dùng bàn phím
  * và máy đọc màn hình nhảy qua thanh menu tới tiêu đề chính (h1) của trang.
  */
 export function SkipToContent() {
+  const pathname = usePathname();
+
+  // Không trang nào đặt sẵn id="noi-dung": gắn nó vào h1 đầu tiên sau mỗi lần đổi trang, để link là
+  // một liên kết nội trang hợp lệ (trình duyệt/máy đọc màn hình hiểu đích đến, kể cả khi không qua onClick).
+  useEffect(() => {
+    if (document.getElementById("noi-dung")) return;
+    document.querySelector("h1")?.setAttribute("id", "noi-dung");
+  }, [pathname]);
+
   return (
     <a
       href="#noi-dung"
