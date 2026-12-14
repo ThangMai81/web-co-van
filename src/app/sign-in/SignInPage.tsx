@@ -12,6 +12,7 @@ import { StatusBanner } from "@/components/ui/StatusBanner";
 import styles from "./SignIn.module.css";
 import { friendlyError } from "@/lib/friendlyError";
 import { safeNextPath } from "@/lib/signInHref";
+import { SlowServerHint } from "@/components/ui/SlowServerHint";
 
 // Trang cần quay lại sau khi đăng nhập (?next=/courses/...), chỉ nhận đường dẫn nội bộ.
 function returnPath() {
@@ -273,9 +274,12 @@ export function SignIn() {
               </div>
 
               {loading && (
-                <p className="mb-3 text-center text-xs text-blue/70">
-                  Đang xử lý...
-                </p>
+                <>
+                  <p className="mb-1 text-center text-xs text-blue/70">
+                    Đang xử lý...
+                  </p>
+                  <SlowServerHint className="mb-3 text-center" />
+                </>
               )}
 
               {formError && (

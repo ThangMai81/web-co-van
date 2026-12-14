@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { friendlyError } from "@/lib/friendlyError";
 import { Eye, EyeOff } from "lucide-react";
+import { SlowServerHint } from "@/components/ui/SlowServerHint";
 
 export function ResetPassword({ token }: { token: string }) {
   const [password, setPassword] = useState("");
@@ -201,6 +202,7 @@ export function ResetPassword({ token }: { token: string }) {
                     >
                       {loading ? "Đang xử lý..." : "Đặt lại mật khẩu"}
                     </button>
+                    {loading && <SlowServerHint className="text-center" />}
                   </form>
                   {linkExpired && (
                     <p className="mt-4 rounded-xl bg-yellow/15 px-4 py-3 text-sm text-blue">

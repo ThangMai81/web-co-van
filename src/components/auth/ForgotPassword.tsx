@@ -7,6 +7,7 @@ import Link from "next/link";
 import motion from "@/components/auth/AuthMotion.module.css";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { friendlyError } from "@/lib/friendlyError";
+import { SlowServerHint } from "@/components/ui/SlowServerHint";
 
 export function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -169,6 +170,7 @@ export function ForgotPassword() {
                     >
                       {loading ? "Đang gửi..." : "Gửi liên kết đặt lại"}
                     </button>
+                    {loading && <SlowServerHint className="text-center" />}
                   </form>
                 </>
               )}
