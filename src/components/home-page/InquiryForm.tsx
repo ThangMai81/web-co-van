@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { StatusBanner } from "@/components/ui/StatusBanner";
-import { Send } from "@/lib/icons";
+import { Check, Send } from "@/lib/icons";
 import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
 import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
@@ -68,6 +68,8 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
   // Khách đến từ trang chương trình/khóa học (?hoi-ve=chương trình X), để đội ngũ biết khách hỏi về gì.
   const [programOfInterest, setProgramOfInterest] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
+  // Giờ gửi thành công gần nhất: giữ dòng xác nhận dưới nút gửi (thông báo nổi tự ẩn sau 5 giây, form đã xóa trắng).
+  const [sentAt, setSentAt] = useState<string | null>(null);
 
   useEffect(() => {
     const onPreset = (event: Event) => {
@@ -103,6 +105,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
+    setSentAt(null);
     const form = e.currentTarget;
     const data = new FormData(form);
 
@@ -135,6 +138,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
       }
 
       setStatus("success");
+      setSentAt(new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }));
       form.reset();
       setConcern("");
       setConcernDetail("");
@@ -401,6 +405,12 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
             )}
           </button>
           {status === "loading" && <SlowServerHint className="mt-3 text-center" />}
+          {sentAt && status !== "loading" && (
+            <p className="mt-3 text-center text-sm font-medium text-blue/80">
+              <Check size={14} className="mr-1 inline-block align-[-2px] text-[#2f7d4f]" aria-hidden="true" />
+              Đã gửi lúc {sentAt}. Sunshine Center sẽ liên hệ lại với bạn sớm.
+            </p>
+          )}
         </form>
         </div>
       </div>

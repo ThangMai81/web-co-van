@@ -19,6 +19,7 @@ export {
   Quote,
   Play,
   Building2,
+  Check,
   Send,
   X,
 } from "lucide-react";
