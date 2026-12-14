@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
-import { getStoredUser } from "@/lib/auth";
+import { useStoredUser } from "@/lib/useStoredUser";
 import type { RatingBreakdownItem, Review } from "@/types/course";
 import StarRating from "../ui/StarRating";
 import { friendlyError } from "@/lib/friendlyError";
@@ -31,7 +31,9 @@ export default function CourseReviews({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const user = getStoredUser();
+  const user = useStoredUser();
+  // Mỗi người chỉ đánh giá 1 lần (back-end có unique index) → không mời viết lại, tránh lỗi 409.
+  const hasReviewed = Boolean(user && localReviews.some((review) => review.user?._id === user.id));
   const pathname = usePathname();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -107,7 +109,11 @@ export default function CourseReviews({
       )}
 
       {/* Form gửi đánh giá */}
-      {user ? (
+      {hasReviewed ? (
+        <p className="mt-4 rounded-xl border border-blue/10 bg-blue/5 px-5 py-4 text-sm font-medium text-blue/70">
+          Cảm ơn bạn đã chia sẻ đánh giá cho khóa học này.
+        </p>
+      ) : user ? (
         <form
           onSubmit={handleSubmit}
           onFocus={warmUpApi}

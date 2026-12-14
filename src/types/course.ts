@@ -41,7 +41,7 @@ export interface CourseDetail {
 
 export interface Review {
   _id: string;
-  user: { name: string; avatarUrl?: string };
+  user: { _id?: string; name: string; avatarUrl?: string };
   rating: number;
   comment?: string;
   createdAt: string;
