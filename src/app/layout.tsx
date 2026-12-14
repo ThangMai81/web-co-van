@@ -28,7 +28,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     siteName: "Sunshine Center",
-    description: SITE_DESCRIPTION,
+    // Không đặt description ở đây: Next tự lấy mô tả riêng của từng trang cho og:description.
+    // Ảnh chia sẻ mặc định: src/app/opengraph-image.jpg (trang chi tiết tự đặt ảnh riêng).
   },
   // Biểu tượng tab/màn hình chính: src/app/favicon.ico, icon.png, apple-icon.png (bản thu nhỏ của logo).
 };
