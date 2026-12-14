@@ -18,6 +18,8 @@ export function ResetPassword({ token }: { token: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  // Liên kết hết hạn/không hợp lệ: gõ lại mật khẩu cũng vô ích → chỉ đường xin liên kết mới.
+  const [linkExpired, setLinkExpired] = useState(false);
   const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -47,7 +49,9 @@ export function ResetPassword({ token }: { token: string }) {
       setSuccess(true);
       setTimeout(() => router.push("/sign-in"), 1800);
     } catch (err) {
-      setError(friendlyError(err, "Có lỗi xảy ra"));
+      const message = friendlyError(err, "Có lỗi xảy ra");
+      setError(message);
+      if (/hết hạn|không hợp lệ/i.test(message)) setLinkExpired(true);
     } finally {
       setLoading(false);
     }
@@ -198,6 +202,14 @@ export function ResetPassword({ token }: { token: string }) {
                       {loading ? "Đang xử lý..." : "Đặt lại mật khẩu"}
                     </button>
                   </form>
+                  {linkExpired && (
+                    <p className="mt-4 rounded-xl bg-yellow/15 px-4 py-3 text-sm text-blue">
+                      Liên kết này đã hết hạn hoặc đã được dùng.{" "}
+                      <Link href="/forgot-password" className="font-bold underline underline-offset-2 hover:text-[#8a6300]">
+                        Gửi lại liên kết mới
+                      </Link>
+                    </p>
+                  )}
                 </>
               )}
             </div>
