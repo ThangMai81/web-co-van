@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /** Ngày khởi hành chuyến leo núi #3 (giờ Việt Nam) — trùng với ngày đang hiển thị trên site. */
-const DEPARTURE = new Date("2026-12-03T00:00:00+07:00").getTime();
+export const DEPARTURE = new Date("2026-12-03T00:00:00+07:00").getTime();
 
 type Parts = { days: number; hours: number; minutes: number; seconds: number };
 
