@@ -78,6 +78,11 @@ export function SignIn() {
       const name = formData.get("name") as string;
       const confirmPassword = formData.get("confirmPassword") as string;
 
+      // Cùng quy định với back-end (auth.controller: ít nhất 6 ký tự) — báo ngay dưới ô mật khẩu.
+      if (password.length < 6) {
+        setFieldErrors({ password: "Cần ít nhất 6 ký tự" });
+        return;
+      }
       if (password !== confirmPassword) {
         setFieldErrors({ confirmPassword: "Mật khẩu không khớp" });
         return;
@@ -102,9 +107,9 @@ export function SignIn() {
         setSuccess(true);
         setTimeout(() => router.push("/"), 1200);
       } catch (err) {
-        setFieldErrors({
-          email: friendlyError(err, "Đăng ký thất bại"),
-        });
+        const message = friendlyError(err, "Đăng ký thất bại");
+        // Lỗi về mật khẩu hiện dưới ô mật khẩu; còn lại (email trùng, mất mạng…) dưới ô email.
+        setFieldErrors(/mật khẩu/i.test(message) ? { password: message } : { email: message });
       } finally {
         setLoading(false);
       }
