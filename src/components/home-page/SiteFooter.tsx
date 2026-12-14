@@ -145,7 +145,10 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[var(--page-w)] flex-wrap justify-between gap-3 py-6 pl-6 pr-20 text-xs lg:px-6 text-white/60">
-          <span>© 2026 Sunshine Center · Lê Thị Kim Yến</span>
+          {/* Năm theo giờ Việt Nam (máy chủ chạy UTC); suppressHydrationWarning cho khoảnh khắc giao thừa. */}
+          <span suppressHydrationWarning>
+            © {new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric" })} Sunshine Center · Lê Thị Kim Yến
+          </span>
           <span className="italic">
             Khai tâm mở lối · Tìm lại chính mình · Chạm đỉnh vinh quang · Sống đời xuất chúng
           </span>
