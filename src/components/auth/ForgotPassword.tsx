@@ -6,6 +6,7 @@ import AuthScene from "@/components/auth/AuthScene";
 import Link from "next/link";
 import motion from "@/components/auth/AuthMotion.module.css";
 import { StatusBanner } from "@/components/ui/StatusBanner";
+import { friendlyError } from "@/lib/friendlyError";
 
 export function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -33,7 +34,7 @@ export function ForgotPassword() {
 
       setSent(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Có lỗi xảy ra");
+      setError(friendlyError(err, "Có lỗi xảy ra"));
     } finally {
       setLoading(false);
     }

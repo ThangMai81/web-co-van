@@ -7,6 +7,7 @@ import Link from "next/link";
 import motion from "@/components/auth/AuthMotion.module.css";
 import { useRouter } from "next/navigation";
 import { StatusBanner } from "@/components/ui/StatusBanner";
+import { friendlyError } from "@/lib/friendlyError";
 
 export function ResetPassword({ token }: { token: string }) {
   const [password, setPassword] = useState("");
@@ -43,7 +44,7 @@ export function ResetPassword({ token }: { token: string }) {
       setSuccess(true);
       setTimeout(() => router.push("/sign-in"), 1800);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Có lỗi xảy ra");
+      setError(friendlyError(err, "Có lỗi xảy ra"));
     } finally {
       setLoading(false);
     }

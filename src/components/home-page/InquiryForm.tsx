@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Send } from "@/lib/icons";
 import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
+import { friendlyError } from "@/lib/friendlyError";
 
 const REASSURANCES: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -91,7 +92,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
       setPreferredSlot("");
       setPreferredDate("");
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Có lỗi xảy ra");
+      setErrorMsg(friendlyError(err, "Có lỗi xảy ra"));
       setStatus("error");
     }
   }

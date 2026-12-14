@@ -18,10 +18,11 @@ export function StatusBanner({
   autoHideMs?: number;
 }) {
   useEffect(() => {
-    if (!show) return;
+    // Lỗi giữ nguyên tới khi người dùng đóng hoặc gửi lại (kịp đọc, kể cả với trình đọc màn hình); thành công tự ẩn.
+    if (!show || variant === "error") return;
     const timer = setTimeout(onClose, autoHideMs);
     return () => clearTimeout(timer);
-  }, [show, autoHideMs, onClose]);
+  }, [show, variant, autoHideMs, onClose]);
 
   return (
     <div
@@ -31,7 +32,9 @@ export function StatusBanner({
         show ? "translate-y-0" : "-translate-y-full"
       }`}
     >
+      {/* Khi ẩn (trượt ra ngoài màn hình): inert để nút Đóng không nhận Tab; vùng role="status" bên ngoài luôn có sẵn để đọc thông báo mới. */}
       <div
+        inert={!show}
         className={`flex items-center gap-3 rounded-full px-5 py-3 shadow-lg shadow-black/10 ${
           variant === "success" ? "bg-ink text-white" : "bg-rust text-white"
         }`}
@@ -53,8 +56,9 @@ export function StatusBanner({
             !
           </span>
         )}
-        <span className="text-sm font-medium">{message}</span>
+        <span className="text-sm font-medium">{show ? message : ""}</span>
         <button
+          type="button"
           onClick={onClose}
           aria-label="Đóng"
           className="-my-2 -mr-2 ml-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-white/60 hover:text-white"

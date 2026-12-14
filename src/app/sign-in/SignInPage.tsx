@@ -10,6 +10,7 @@ import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
 import { saveSession } from "@/lib/auth";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import styles from "./SignIn.module.css";
+import { friendlyError } from "@/lib/friendlyError";
 
 type Mode = "login" | "register";
 
@@ -102,7 +103,7 @@ export function SignIn() {
         setTimeout(() => router.push("/"), 1200);
       } catch (err) {
         setFieldErrors({
-          email: err instanceof Error ? err.message : "Đăng ký thất bại",
+          email: friendlyError(err, "Đăng ký thất bại"),
         });
       } finally {
         setLoading(false);
@@ -128,7 +129,7 @@ export function SignIn() {
         setTimeout(() => router.push("/"), 1200);
       } catch (err) {
         setFieldErrors({
-          password: err instanceof Error ? err.message : "Đăng nhập thất bại",
+          password: friendlyError(err, "Đăng nhập thất bại"),
         });
       } finally {
         setLoading(false);
@@ -267,7 +268,7 @@ export function SignIn() {
               )}
 
               {formError && (
-                <p className="mb-3 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs text-red-600">
+                <p role="alert" className="mb-3 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs text-red-600">
                   {formError}
                 </p>
               )}
