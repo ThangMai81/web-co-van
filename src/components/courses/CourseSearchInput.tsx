@@ -20,27 +20,38 @@ export default function CourseSearchInput({
     setValue(search || "");
   }, [search]);
 
-  function handleSearch() {
+  function handleSearch(nextValue = value) {
     const query = new URLSearchParams();
     if (category) query.set("category", category);
     if (sort) query.set("sort", sort);
-    if (value.trim()) query.set("search", value.trim());
+    if (nextValue.trim()) query.set("search", nextValue.trim());
     const qs = query.toString();
     router.push(qs ? `/courses?${qs}` : "/courses", { scroll: false });
   }
 
   return (
-    <div className="flex min-h-11 min-w-0 w-full items-center gap-2 rounded-full border-2 border-blue/20 bg-white px-4 py-2 focus-within:border-blue focus-within:ring-2 focus-within:ring-yellow focus-within:ring-offset-2 focus-within:ring-offset-white lg:w-auto">
+    <form
+      role="search"
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleSearch();
+      }}
+      className="flex min-h-11 min-w-0 w-full items-center gap-2 rounded-full border-2 border-blue/20 bg-white px-4 py-2 focus-within:border-blue focus-within:ring-2 focus-within:ring-yellow focus-within:ring-offset-2 focus-within:ring-offset-white lg:w-auto"
+    >
       <Search size={16} className="shrink-0 text-blue/70" />
       <input
-        type="text"
+        type="search"
+        enterKeyHint="search"
         aria-label="Tìm khóa học"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
-        onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+        onChange={(e) => {
+          setValue(e.target.value);
+          // Xóa hết chữ (kể cả bằng nút × của trình duyệt) thì bỏ lọc tìm kiếm luôn.
+          if (!e.target.value && search) handleSearch("");
+        }}
         placeholder="Tìm khóa học..."
         className="min-w-0 flex-1 bg-transparent text-sm font-medium text-blue outline-none placeholder:text-blue/40 sm:w-auto sm:flex-1 lg:w-52 lg:flex-none"
       />
-    </div>
+    </form>
   );
 }
