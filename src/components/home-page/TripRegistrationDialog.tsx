@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { friendlyError } from "@/lib/friendlyError";
+import { SlowServerHint } from "@/components/ui/SlowServerHint";
 
 const TRIP_TITLE = "Leo núi #3 - Chinh phục nóc nhà Đông Dương Tháng 12";
 const TRIP_SCHEDULE = "3 Th12 - 8 Th12, 2026";
@@ -276,6 +277,7 @@ export function TripRegistrationDialog() {
                   {status === "loading" ? "Đang gửi…" : "Gửi đăng ký"}
                 </button>
               </div>
+              {status === "loading" && <SlowServerHint className="mt-3" />}
             </form>
           )}
         </div>

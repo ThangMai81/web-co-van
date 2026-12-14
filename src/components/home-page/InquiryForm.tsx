@@ -5,6 +5,7 @@ import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Send } from "@/lib/icons";
 import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
 import { friendlyError } from "@/lib/friendlyError";
+import { SlowServerHint } from "@/components/ui/SlowServerHint";
 
 // Ngày sớm nhất được chọn (yyyy-mm-dd) theo giờ máy người dùng.
 // Chỉ tính trên trình duyệt: máy chủ Render chạy giờ UTC nên từ 0h–7h sáng giờ Việt Nam sẽ lệch một ngày,
@@ -389,6 +390,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               </>
             )}
           </button>
+          {status === "loading" && <SlowServerHint className="mt-3 text-center" />}
         </form>
         </div>
       </div>
