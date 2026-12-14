@@ -141,7 +141,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
               <div className="mx-auto max-w-4xl">
                 {hasVideo && (
                   <div id="program-video" className="scroll-mt-28 md:scroll-mt-32">
-                    <ProgramVideo url={videoUrl} local={localVideo} />
+                    <ProgramVideo url={videoUrl} local={localVideo} programTitle={program.title} />
                   </div>
                 )}
 

@@ -4,9 +4,11 @@ import type { ProgramLocalVideo } from "@/lib/programVideos";
 export default function ProgramVideo({
   url,
   local,
+  programTitle,
 }: {
   url?: string;
   local?: ProgramLocalVideo;
+  programTitle?: string;
 }) {
   const embedUrl = url ? toYoutubeEmbedUrl(url) : null;
 
@@ -16,7 +18,8 @@ export default function ProgramVideo({
         <div className="aspect-video w-full">
           <iframe
             src={embedUrl}
-            title="Video chương trình"
+            title={programTitle ? `Video chương trình ${programTitle}` : "Video chương trình"}
+            loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
             className="h-full w-full"
