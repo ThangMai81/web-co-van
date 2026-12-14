@@ -1,7 +1,8 @@
 import { Compass, MessageCircle, Phone } from "lucide-react";
 import { ClosingPaths } from "@/components/ui/ClosingPaths";
+import { contactHref } from "@/lib/contactHref";
 
-export function ProgramClosingCTA() {
+export function ProgramClosingCTA({ programTitle }: { programTitle?: string } = {}) {
   return (
     <ClosingPaths
       id="program-closing-heading"
@@ -19,7 +20,7 @@ export function ProgramClosingCTA() {
           icon: MessageCircle,
           title: "Gửi câu hỏi",
           desc: "Để lại lời nhắn, đội ngũ sẽ lắng nghe và gợi ý hướng phù hợp.",
-          href: "/#lien-he",
+          href: contactHref({ askAbout: programTitle ? `chương trình ${programTitle}` : undefined }),
         },
         {
           icon: Phone,

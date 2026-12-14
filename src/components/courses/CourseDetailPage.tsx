@@ -338,7 +338,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
             </div>
           </div>
         </section>
-        <CourseClosingCTA />
+        <CourseClosingCTA courseTitle={course.title} />
       </main>
       <SiteFooter />
     </div>

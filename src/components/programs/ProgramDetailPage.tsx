@@ -241,7 +241,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
-        <ProgramClosingCTA />
+        <ProgramClosingCTA programTitle={program.title} />
       </main>
       <SiteFooter />
     </div>

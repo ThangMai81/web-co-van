@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, Send } from "lucide-react";
 import type { CourseDetail } from "@/types/course";
+import { contactHref, courseAskAbout } from "@/lib/contactHref";
 
 const DEFAULT_PHONE = "0935 626 186";
 
@@ -37,7 +38,7 @@ export default function CourseSidebar({
           </span>
         </a>
         <Link
-          href={courseTitle ? `/?hoi-ve=${encodeURIComponent(/^khóa/i.test(courseTitle) ? courseTitle : `khóa học ${courseTitle}`)}#lien-he` : "/#lien-he"}
+          href={contactHref({ askAbout: courseAskAbout(courseTitle) })}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-yellow hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
         >
           <Send size={15} aria-hidden="true" />

@@ -1,7 +1,8 @@
 import { GraduationCap, MessageCircle, Phone } from "lucide-react";
 import { ClosingPaths } from "@/components/ui/ClosingPaths";
+import { contactHref, courseAskAbout } from "@/lib/contactHref";
 
-export function CourseClosingCTA() {
+export function CourseClosingCTA({ courseTitle }: { courseTitle?: string } = {}) {
   return (
     <ClosingPaths
       id="course-closing-heading"
@@ -19,7 +20,7 @@ export function CourseClosingCTA() {
           icon: MessageCircle,
           title: "Gửi câu hỏi",
           desc: "Kể mong muốn của bạn, đội ngũ sẽ gợi ý khóa học phù hợp.",
-          href: "/#lien-he",
+          href: contactHref({ askAbout: courseAskAbout(courseTitle) }),
         },
         {
           icon: Phone,
