@@ -1,5 +1,5 @@
 import { Reveal } from "../animation/Reveal";
-import { TripEyebrow, TripSignup } from "./TripSignup";
+import { TripEyebrow, TripSignup, TripSignupTitle } from "./TripSignup";
 import { CalendarDays, Compass, Flag, Mountain, type LucideIcon } from "lucide-react";
 
 const TRIP_HIGHLIGHTS: { icon: LucideIcon; label: string; desc: string }[] = [
@@ -65,7 +65,7 @@ export function NextTripSection() {
                   3 Th12 – 8 Th12, 2026
                 </div>
                 <div className="my-3 font-display text-xl font-bold text-white">
-                  Đăng ký đồng hành
+                  <TripSignupTitle />
                 </div>
                 <TripSignup />
                 <p className="mt-4 text-xs font-medium text-white/60">

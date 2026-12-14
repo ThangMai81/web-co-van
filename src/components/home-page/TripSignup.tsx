@@ -23,6 +23,11 @@ export function TripEyebrow() {
   return <>{useTripDeparted() ? "Chuyến đi gần nhất" : "Chuyến đi tiếp theo"}</>;
 }
 
+/** Tiêu đề hộp bên phải: sau ngày khởi hành không còn mời "đăng ký" chuyến đã đi. */
+export function TripSignupTitle() {
+  return <>{useTripDeparted() ? "Đồng hành chuyến tiếp theo" : "Đăng ký đồng hành"}</>;
+}
+
 /**
  * Phần đăng ký của khối "Chuyến đi tiếp theo".
  * Sau ngày khởi hành không mời "Đăng ký ngay" cho chuyến đã đi nữa, mà mời nhận thông báo chuyến tiếp theo.
