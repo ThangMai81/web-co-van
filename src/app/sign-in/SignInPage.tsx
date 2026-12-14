@@ -11,6 +11,12 @@ import { saveSession } from "@/lib/auth";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import styles from "./SignIn.module.css";
 import { friendlyError } from "@/lib/friendlyError";
+import { safeNextPath } from "@/lib/signInHref";
+
+// Trang cần quay lại sau khi đăng nhập (?next=/courses/...), chỉ nhận đường dẫn nội bộ.
+function returnPath() {
+  return safeNextPath(new URLSearchParams(window.location.search).get("next"));
+}
 
 type Mode = "login" | "register";
 
@@ -57,7 +63,7 @@ export function SignIn() {
 
       saveSession(data.user);
       setSuccess(true);
-      setTimeout(() => router.push("/"), 1200);
+      setTimeout(() => router.push(returnPath()), 1200);
     } catch (err) {
       setFormError("Không thể đăng nhập bằng Google. Vui lòng thử lại.");
     } finally {
@@ -105,7 +111,7 @@ export function SignIn() {
 
         saveSession(data.user);
         setSuccess(true);
-        setTimeout(() => router.push("/"), 1200);
+        setTimeout(() => router.push(returnPath()), 1200);
       } catch (err) {
         const message = friendlyError(err, "Đăng ký thất bại");
         // Lỗi về mật khẩu hiện dưới ô mật khẩu; còn lại (email trùng, mất mạng…) dưới ô email.
@@ -131,7 +137,7 @@ export function SignIn() {
 
         saveSession(data.user);
         setSuccess(true);
-        setTimeout(() => router.push("/"), 1200);
+        setTimeout(() => router.push(returnPath()), 1200);
       } catch (err) {
         setFieldErrors({
           password: friendlyError(err, "Đăng nhập thất bại"),

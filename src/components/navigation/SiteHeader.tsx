@@ -11,6 +11,7 @@ import {
   hydrateSession,
   type StoredUser,
 } from "@/lib/auth";
+import { signInHref } from "@/lib/signInHref";
 
 const NAV_LINKS = [
   { href: "/programs", label: "CHƯƠNG TRÌNH" },
@@ -198,7 +199,7 @@ export function SiteHeader() {
               </div>
             ) : (
               <Link
-                href="/sign-in"
+                href={signInHref(pathname)}
                 className="rounded-full bg-[#fece01] px-5 py-2 font-mono text-xs uppercase tracking-wider text-black transition-colors hover:brightness-90"
               >
                 Đăng nhập
@@ -299,7 +300,7 @@ export function SiteHeader() {
               </button>
             ) : (
               <Link
-                href="/sign-in"
+                href={signInHref(pathname)}
                 onClick={() => closeMenu(false)}
                 className="flex min-h-12 w-full items-center rounded-xl border border-sun/40 bg-sun px-3 py-2 text-left font-display text-lg font-semibold text-ink"
               >

@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import { getStoredUser } from "@/lib/auth";
 import type { RatingBreakdownItem, Review } from "@/types/course";
 import StarRating from "../ui/StarRating";
 import { friendlyError } from "@/lib/friendlyError";
+import { signInHref } from "@/lib/signInHref";
 
 export default function CourseReviews({
   courseId,
@@ -27,6 +30,7 @@ export default function CourseReviews({
   const [error, setError] = useState("");
 
   const user = getStoredUser();
+  const pathname = usePathname();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -149,7 +153,11 @@ export default function CourseReviews({
         </form>
       ) : (
         <p className="mt-4 rounded-xl border border-blue/10 bg-blue/5 px-5 py-4 text-sm font-medium text-blue/70">
-          Bạn cần đăng nhập để gửi đánh giá cho khóa học này.
+          Bạn cần{" "}
+          <Link href={signInHref(pathname)} className="font-bold text-blue underline underline-offset-2 hover:text-[#8a6300]">
+            đăng nhập
+          </Link>{" "}
+          để gửi đánh giá cho khóa học này.
         </p>
       )}
 
