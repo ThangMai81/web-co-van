@@ -92,7 +92,7 @@ export function VideoGallery() {
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div>
             <div
-              className={`${styles.headingRise} mb-4 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-yellow`}
+              className={`${styles.headingRise} mb-4 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-[#8a6300]`}
             >
               <span className={`${styles.kickerLine} block h-px w-6 bg-yellow`} />
               Thư viện video

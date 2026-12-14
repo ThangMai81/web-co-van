@@ -21,7 +21,7 @@ export function ProcessVideo() {
           <div className="mx-auto max-w-4xl">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="mb-2 font-mono text-sm font-bold uppercase tracking-[.18em] text-yellow">Xem trong 47 giây</p>
+                <p className="mb-2 font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Xem trong 47 giây</p>
                 <h2 id="process-video-title" className="font-display text-2xl font-bold text-blue md:text-3xl">
                   Hành trình đồng hành, từ lời nhắn đầu tiên
                 </h2>

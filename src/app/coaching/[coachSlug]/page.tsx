@@ -198,7 +198,7 @@ export default async function CoachProfilePage({
       <section id="session-details" className="bg-[#f4f6fa] px-6 py-20 md:py-28">
         <div className="mx-auto max-w-[var(--page-w)]">
           <div data-cd-reveal className={`${m.reveal} mb-10 max-w-3xl`}>
-            <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-yellow">Thông tin phiên khai vấn</p>
+            <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Thông tin phiên khai vấn</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-blue md:text-5xl">Một phiên cùng {coach.name.split(" ").slice(-1)[0]}</h2>
             <p className="mt-4 leading-7 text-blue/70">Phí và thời gian được hiển thị trước để bạn chủ động sắp xếp. Các hồ sơ minh hoạ cần được Sunshine Center xác nhận trước khi nhận đăng ký thật.</p>
           </div>

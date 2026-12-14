@@ -31,7 +31,7 @@ export async function TestimonialsCollage() {
       <div className="mx-auto max-w-[var(--page-w)]">
         <Reveal direction="up">
           <div className="mb-14 text-center">
-            <div className="mb-3 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-yellow">
+            <div className="mb-3 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-[#8a6300]">
               <span className="block h-px w-6 bg-yellow" />
               Tiếng nói học viên
               <span className="block h-px w-6 bg-yellow" />

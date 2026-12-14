@@ -49,7 +49,7 @@ export function FAQ() {
       <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-16 lg:gap-y-8">
         <Reveal direction="up" className="lg:col-start-1 lg:row-start-1">
           <div className="lg:pt-2">
-            <div className="mb-3 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-yellow">
+            <div className="mb-3 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-[#8a6300]">
               <span className="block h-px w-6 bg-yellow" />
               Câu hỏi thường gặp
             </div>
