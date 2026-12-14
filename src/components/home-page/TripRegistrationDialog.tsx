@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { friendlyError } from "@/lib/friendlyError";
 
 const TRIP_TITLE = "Leo núi #3 - Chinh phục nóc nhà Đông Dương Tháng 12";
 const TRIP_SCHEDULE = "3 Th12 - 8 Th12, 2026";
@@ -73,11 +74,7 @@ export function TripRegistrationDialog() {
       setStatus("success");
       form.reset();
     } catch (error) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Chưa gửi được đăng ký. Vui lòng thử lại.",
-      );
+      setErrorMessage(friendlyError(error, "Chưa gửi được đăng ký. Vui lòng thử lại."));
       setStatus("error");
     }
   }
