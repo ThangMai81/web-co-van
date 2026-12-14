@@ -50,7 +50,7 @@ export function TripRegistrationDialog() {
             phone: data.get("phone"),
             age: Number(data.get("age")),
             email: data.get("email"),
-            concern: "khac",
+            concern: "chuyen_di_trai_nghiem",
             concernDetail: [
               `Đăng ký đồng hành: ${TRIP_TITLE}`,
               `Thời gian: ${TRIP_SCHEDULE}`,
