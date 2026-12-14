@@ -69,6 +69,9 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
 
   const needsDetail = concern === "khac";
   const needsPreferredSlot = Boolean(coachName && availability?.length);
+  // Lịch coach có khi chỉ là lời nhắn ("Lịch đang được cập nhật", "Vui lòng gửi khung giờ mong muốn")
+  // chứ không phải khung giờ thật. Không có mục nào chứa số (giờ/ngày) → cho khách tự ghi khung giờ.
+  const hasRealSlots = Boolean(availability?.some((slot) => /\d/.test(slot)));
   const minDate = useSyncExternalStore(
     noSubscribe,
     () => earliestBookingDate(bookingNoticeHours),
@@ -244,15 +247,27 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               </label>
               <label className="block">
                 <span className="mb-3 block font-mono text-xs font-bold uppercase tracking-wider text-blue">Khung giờ bạn muốn đăng ký</span>
-                <select
-                  required
-                  value={preferredSlot}
-                  onChange={(event) => setPreferredSlot(event.target.value)}
-                  className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
-                >
-                  <option value="">Chọn một khung giờ phù hợp</option>
-                  {availability?.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
-                </select>
+                {hasRealSlots ? (
+                  <select
+                    required
+                    value={preferredSlot}
+                    onChange={(event) => setPreferredSlot(event.target.value)}
+                    className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
+                  >
+                    <option value="">Chọn một khung giờ phù hợp</option>
+                    {availability?.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
+                  </select>
+                ) : (
+                  <input
+                    required
+                    type="text"
+                    maxLength={120}
+                    value={preferredSlot}
+                    onChange={(event) => setPreferredSlot(event.target.value)}
+                    placeholder="VD: tối thứ 3, sau 19h"
+                    className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
+                  />
+                )}
                 <span className="mt-2 block text-xs leading-5 text-blue/70">Thời gian chỉ được xác nhận sau khi coach phản hồi.</span>
               </label>
             </div>
