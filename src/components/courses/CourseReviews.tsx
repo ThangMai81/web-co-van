@@ -9,6 +9,8 @@ import type { RatingBreakdownItem, Review } from "@/types/course";
 import StarRating from "../ui/StarRating";
 import { friendlyError } from "@/lib/friendlyError";
 import { signInHref } from "@/lib/signInHref";
+import { SlowServerHint } from "@/components/ui/SlowServerHint";
+import { warmUpApi } from "@/lib/warmUpApi";
 
 export default function CourseReviews({
   courseId,
@@ -108,6 +110,7 @@ export default function CourseReviews({
       {user ? (
         <form
           onSubmit={handleSubmit}
+          onFocus={warmUpApi}
           className="mt-5 rounded-xl border border-blue/15 bg-white p-5"
         >
           <h3 className="mb-3 font-editorial text-xl font-bold text-blue">Viết đánh giá của bạn</h3>
@@ -150,6 +153,7 @@ export default function CourseReviews({
           >
             {submitting ? "Đang gửi..." : "Gửi đánh giá"}
           </button>
+          {submitting && <SlowServerHint className="mt-2" />}
         </form>
       ) : (
         <p className="mt-4 rounded-xl border border-blue/10 bg-blue/5 px-5 py-4 text-sm font-medium text-blue/70">
