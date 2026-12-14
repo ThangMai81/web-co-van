@@ -188,16 +188,17 @@ export function AboutSection() {
             {COMPANY_INFO.map((item, index) => (
               <div
                 key={item.label}
-                className={`group flex gap-4 bg-white px-6 py-5 transition-all duration-700 ease-out hover:bg-cream sm:px-7 ${
+                // dl > div > dt/dd trực tiếp (đúng chuẩn HTML cho máy đọc màn hình): icon nằm trong dt, định vị tuyệt đối
+                // vào đúng chỗ cột icon cũ; pl = lề (6/7) + icon (10) + khoảng cách (4).
+                className={`group relative min-w-0 bg-white py-5 pl-20 pr-6 transition-all duration-700 ease-out hover:bg-cream sm:pl-[5.25rem] sm:pr-7 ${
                   item.wide ? "sm:col-span-2" : ""
                 } ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
                 style={{ transitionDelay: `${420 + index * 60}ms` }}
               >
-                <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue/5 text-blue transition-colors duration-500 group-hover:bg-yellow group-hover:text-blue">
-                  <item.icon size={18} strokeWidth={1.8} aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
                   <dt className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue/70">
+                    <span className="absolute left-6 top-5 mt-0.5 grid h-10 w-10 place-items-center rounded-xl bg-blue/5 text-blue transition-colors duration-500 group-hover:bg-yellow group-hover:text-blue sm:left-7">
+                      <item.icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                    </span>
                     {item.label}
                   </dt>
                   <dd className="mt-1 text-sm font-semibold leading-6 text-blue sm:text-[15px]">
@@ -209,7 +210,6 @@ export function AboutSection() {
                       item.value
                     )}
                   </dd>
-                </div>
               </div>
             ))}
           </dl>

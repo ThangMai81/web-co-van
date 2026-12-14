@@ -119,7 +119,9 @@ export function MetaStrip({ items, className = "" }: { items: MetaItem[]; classN
         <div
           key={item.label}
           className={[
-            "flex items-start gap-3 px-5 py-4",
+            // dl > div > dt/dd trực tiếp (chuẩn HTML): icon nằm trong dt, định vị tuyệt đối vào chỗ cột icon cũ;
+            // pl = lề (5) + icon (9) + khoảng cách (3).
+            "relative min-w-0 py-4 pl-[4.25rem] pr-5",
             item.wide || lonely ? "sm:col-span-2" : "",
             i > 0 ? "border-t border-dashed border-white/15" : "",
             secondInRow ? `sm:border-l ${i === 1 ? "sm:border-t-0" : ""}` : "",
@@ -127,17 +129,15 @@ export function MetaStrip({ items, className = "" }: { items: MetaItem[]; classN
             .filter(Boolean)
             .join(" ")}
         >
-          <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-yellow/15 text-yellow ring-1 ring-yellow/30">
-            {item.icon}
-          </span>
-          <span className="min-w-0">
             <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-white/55">
+              <span className="absolute left-5 top-4 mt-0.5 grid h-9 w-9 place-items-center rounded-full bg-yellow/15 text-yellow ring-1 ring-yellow/30">
+                {item.icon}
+              </span>
               {item.label}
             </dt>
             <dd className="mt-1 break-words text-[15px] font-semibold leading-snug text-white">
               {item.value}
             </dd>
-          </span>
         </div>
       ))}
     </dl>
