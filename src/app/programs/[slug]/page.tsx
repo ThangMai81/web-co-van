@@ -5,6 +5,7 @@ import { metaDescription } from "@/lib/metaText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { programEventSchema } from "@/lib/programEventSchema";
+import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 
 export async function generateMetadata({
   params,
@@ -22,6 +23,8 @@ export async function generateMetadata({
       description,
       alternates: { canonical: `/programs/${slug}` },
       openGraph: {
+        ...OPEN_GRAPH_BASE,
+        url: `/programs/${slug}`,
         title: program.title,
         description,
         ...(image ? { images: [{ url: image }] } : {}),

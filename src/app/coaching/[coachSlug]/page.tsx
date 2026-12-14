@@ -17,6 +17,7 @@ import { metaDescription } from "@/lib/metaText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { siteUrl } from "@/lib/siteUrl";
+import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 
 const SESSION_BASICS = [
   { icon: UsersRound, title: "Riêng tư, 1 đối 1", desc: "Chỉ có bạn và người đồng hành trong suốt phiên." },
@@ -36,7 +37,7 @@ export async function generateMetadata({
   if (!coach) return { title: "Người đồng hành" };
   const title = `${coach.name} — Coaching 1:1`;
   const description = metaDescription(coach.bio);
-  return { title, description, alternates: { canonical: `/coaching/${coachSlug}` }, openGraph: { title, description, ...(coach.image ? { images: [{ url: coach.image, alt: coach.name }] } : {}) } };
+  return { title, description, alternates: { canonical: `/coaching/${coachSlug}` }, openGraph: { ...OPEN_GRAPH_BASE, url: `/coaching/${coachSlug}`, title, description, ...(coach.image ? { images: [{ url: coach.image, alt: coach.name }] } : {}) } };
 }
 
 export default async function CoachProfilePage({

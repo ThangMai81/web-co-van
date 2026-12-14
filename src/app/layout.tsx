@@ -6,6 +6,7 @@ import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { editorialFont } from "@/lib/editorialFont";
 import { siteUrl } from "@/lib/siteUrl";
+import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -25,9 +26,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   openGraph: {
-    type: "website",
-    locale: "vi_VN",
-    siteName: "Sunshine Center",
+    ...OPEN_GRAPH_BASE,
     // Không đặt description ở đây: Next tự lấy mô tả riêng của từng trang cho og:description.
     // Ảnh chia sẻ mặc định: src/app/opengraph-image.jpg (trang chi tiết tự đặt ảnh riêng).
   },
