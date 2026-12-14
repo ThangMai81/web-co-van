@@ -13,6 +13,7 @@ import styles from "./SignIn.module.css";
 import { friendlyError } from "@/lib/friendlyError";
 import { safeNextPath } from "@/lib/signInHref";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
+import { warmUpApi } from "@/lib/warmUpApi";
 
 // Trang cần quay lại sau khi đăng nhập (?next=/courses/...), chỉ nhận đường dẫn nội bộ.
 function returnPath() {
@@ -297,7 +298,7 @@ export function SignIn() {
               </div>
 
               <form
-                onSubmit={handleFormSubmit}
+                onSubmit={handleFormSubmit} onFocus={warmUpApi}
                 className="flex flex-col gap-2.5"
               >
                 {mode === "register" && (

@@ -6,6 +6,7 @@ import { Send } from "@/lib/icons";
 import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
 import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
+import { warmUpApi } from "@/lib/warmUpApi";
 
 // Ngày sớm nhất được chọn (yyyy-mm-dd) theo giờ máy người dùng.
 // Chỉ tính trên trình duyệt: máy chủ Render chạy giờ UTC nên từ 0h–7h sáng giờ Việt Nam sẽ lệch một ngày,
@@ -194,7 +195,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
         </div>
 
         <form
-          onSubmit={handleSubmit}
+          onSubmit={handleSubmit} onFocus={warmUpApi}
           className="w-full rounded-3xl border-2 border-blue/15 bg-white p-6 shadow-xl shadow-blue/10 sm:p-10"
         >
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
+import { warmUpApi } from "@/lib/warmUpApi";
 
 const TRIP_TITLE = "Leo núi #3 - Chinh phục nóc nhà Đông Dương Tháng 12";
 const TRIP_SCHEDULE = "3 Th12 - 8 Th12, 2026";
@@ -156,7 +157,7 @@ export function TripRegistrationDialog() {
           ) : (
             <form
               ref={formRef}
-              onSubmit={handleSubmit}
+              onSubmit={handleSubmit} onFocus={warmUpApi}
               className="relative space-y-5 px-6 py-6 sm:px-9 sm:py-8"
             >
               <p className="max-w-[62ch] text-sm leading-6 text-blue/70">
