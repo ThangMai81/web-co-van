@@ -41,6 +41,7 @@ const CONCERNS = [
   { value: "dinh_huong_muc_tieu", label: "Định hướng mục tiêu" },
   { value: "lam_cha_me_tot_hon", label: "Làm cha mẹ tốt hơn" },
   { value: "su_nghiep_be_tac", label: "Sự nghiệp bế tắc" },
+  { value: "chuyen_di_trai_nghiem", label: "Tham gia chuyến đi, trải nghiệm" },
   { value: "khac", label: "Điều khác" },
 ];
 
