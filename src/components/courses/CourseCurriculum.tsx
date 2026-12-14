@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Chapter, Lesson } from "@/types/course";
 import styles from "./CourseCurriculum.module.css";
 import CurriculumAccordionItem from "./CurriculumAccordionItem";
@@ -19,6 +19,12 @@ function formatDate(dateStr?: string) {
   });
 }
 
+// "Bây giờ" chỉ đọc ở trình duyệt (server trả null) → không lệch HTML lúc hydrate; đủ chính xác theo lần tải trang.
+const noSubscribe = () => () => {};
+let clientNow: number | undefined;
+const readNow = () => (clientNow ??= Date.now()); // cố định trong lần tải trang: snapshot phải ổn định
+const serverNow = () => null;
+
 export default function CourseCurriculum({
   curriculum,
   totalDurationLabel,
@@ -26,6 +32,7 @@ export default function CourseCurriculum({
   curriculum: Chapter[];
   totalDurationLabel?: string;
 }) {
+  const now = useSyncExternalStore(noSubscribe, readNow, serverNow);
   const totalLessons = curriculum.reduce((sum, c) => sum + c.lessons.length, 0);
   const onlineLessonCount = curriculum.reduce(
     (sum, chapter) =>
@@ -344,6 +351,8 @@ export default function CourseCurriculum({
                       </span>
                       {lesson.scheduledAt && (
                         <span className="text-sm font-medium text-blue/70">
+                          {/* Ngày của đợt học đã qua: ghi rõ để không bị đọc như lịch sắp tới. */}
+                          {now !== null && new Date(lesson.scheduledAt).getTime() < now ? "Khóa trước: " : ""}
                           {formatDate(lesson.scheduledAt)}
                           {lesson.durationHours
                             ? ` - ${lesson.durationHours} tiếng`
