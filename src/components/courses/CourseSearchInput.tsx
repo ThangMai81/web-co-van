@@ -45,6 +45,7 @@ export default function CourseSearchInput({
       <input
         type="search"
         enterKeyHint="search"
+        maxLength={100}
         aria-label="Tìm khóa học"
         value={value}
         onChange={(e) => {
