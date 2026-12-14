@@ -9,7 +9,7 @@ import { formatPhone } from "@/lib/phone";
 const preparationSteps = [
   "Xác định điều bạn muốn ưu tiên khi cân nhắc chương trình.",
   "Đọc các điểm nổi bật để xem nội dung nào gần với ưu tiên đó.",
-  "Kiểm tra lịch trình và địa điểm ở phần đầu trang nếu các thông tin này được cung cấp.",
+  "Xem lại lịch trình và địa điểm ở đầu trang để sắp xếp thời gian cho phù hợp.",
 ];
 
 export default function ProgramHighlights({
