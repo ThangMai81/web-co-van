@@ -64,6 +64,9 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
       if (CONCERNS.some((c) => c.value === value)) setConcern(value);
     };
     window.addEventListener(PRESET_CONCERN_EVENT, onPreset);
+    // Link từ trang khác có thể chọn sẵn mối quan tâm: /?quan-tam=chuyen_di_trai_nghiem#lien-he
+    const fromUrl = new URLSearchParams(window.location.search).get("quan-tam");
+    if (fromUrl) onPreset(new CustomEvent(PRESET_CONCERN_EVENT, { detail: fromUrl }));
     return () => window.removeEventListener(PRESET_CONCERN_EVENT, onPreset);
   }, []);
 

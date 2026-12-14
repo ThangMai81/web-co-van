@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ProgramRegistration as Registration } from "@/types/program";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -117,6 +118,13 @@ export default function ProgramRegistration({
               Vui lòng liên hệ Sunshine Center để nhận hướng dẫn đăng ký.
             </p>
           )}
+          {/* Cách không cần gọi điện (máy tính, hoặc khách ngại gọi): để lại thông tin ở form liên hệ trang chủ. */}
+          <Link
+            href="/?quan-tam=chuyen_di_trai_nghiem#lien-he"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:border-yellow hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
+          >
+            Để lại thông tin, chúng tôi gọi lại
+          </Link>
           {registration.contactPhone && (
             <span className="text-sm font-medium text-white/60">
               Hotline: <span className="font-bold text-white">{registration.contactPhone}</span>
