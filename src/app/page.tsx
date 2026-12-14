@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="min-h-screen items-center justify-center">
+    <div className="min-h-screen">
       <JsonLd data={organizationSchema()} />
       <HomePage />
-    </main>
+    </div>
   );
 }

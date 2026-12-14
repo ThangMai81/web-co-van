@@ -17,7 +17,7 @@ export default async function Page({
 }) {
   const params = await searchParams;
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <SiteHeader />
       <CoursesPage
         category={params.category}
@@ -25,6 +25,6 @@ export default async function Page({
         search={params.search}
       />
       <SiteFooter />
-    </main>
+    </div>
   );
 }
