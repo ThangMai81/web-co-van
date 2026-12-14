@@ -1,10 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Send } from "@/lib/icons";
 import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
 import { friendlyError } from "@/lib/friendlyError";
+
+// Ngày sớm nhất được chọn (yyyy-mm-dd) theo giờ máy người dùng.
+// Chỉ tính trên trình duyệt: máy chủ Render chạy giờ UTC nên từ 0h–7h sáng giờ Việt Nam sẽ lệch một ngày,
+// và React không sửa lại thuộc tính min khi hydrate.
+function earliestBookingDate(noticeHours: number | null | undefined) {
+  const earliest = new Date(Date.now() + (noticeHours ?? 0) * 60 * 60 * 1000);
+  earliest.setMinutes(earliest.getMinutes() - earliest.getTimezoneOffset());
+  return earliest.toISOString().slice(0, 10);
+}
+const noSubscribe = () => () => {};
 
 const REASSURANCES: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -46,9 +56,11 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
 
   const needsDetail = concern === "khac";
   const needsPreferredSlot = Boolean(coachName && availability?.length);
-  const earliestDate = new Date(Date.now() + (bookingNoticeHours ?? 0) * 60 * 60 * 1000);
-  earliestDate.setMinutes(earliestDate.getMinutes() - earliestDate.getTimezoneOffset());
-  const minDate = earliestDate.toISOString().slice(0, 10);
+  const minDate = useSyncExternalStore(
+    noSubscribe,
+    () => earliestBookingDate(bookingNoticeHours),
+    () => undefined,
+  );
   const canSubmit =
     concern && (!needsDetail || concernDetail.trim().length > 0) && (!needsPreferredSlot || (preferredSlot && preferredDate));
 
