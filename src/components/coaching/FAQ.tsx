@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, MessageCircleQuestion, Phone } from "lucide-react";
 import { Reveal } from "@/components/animation/Reveal";
+import { contactHref } from "@/lib/contactHref";
 
 // Chatbot tư vấn dùng bản sao ở back-end/src/data/faq.json — sửa ở đây thì sửa cả bên đó.
 const FAQS = [
@@ -157,7 +158,7 @@ export function FAQ() {
                 0935 626 186
               </a>
               <Link
-                href="/#lien-he"
+                href={contactHref({ askAbout: "dịch vụ Coaching 1:1" })}
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white transition-colors duration-300 hover:border-yellow hover:text-yellow"
               >
                 Gửi lời nhắn

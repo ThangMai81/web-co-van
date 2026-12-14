@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "./CTA.module.css";
 import { Reveal } from "@/components/animation/Reveal";
 import { HomeHeroBackdrop } from "@/components/home-page/HomeHeroBackdrop";
+import { contactHref } from "@/lib/contactHref";
 
 export function CTA() {
   return (
@@ -49,7 +50,7 @@ export function CTA() {
         </a>
         <p className="mt-5 text-sm text-white/70">
           Chưa chắc nên chọn ai?{" "}
-          <Link href="/#lien-he" className="text-yellow underline underline-offset-4 hover:text-white">
+          <Link href={contactHref({ askAbout: "dịch vụ Coaching 1:1" })} className="text-yellow underline underline-offset-4 hover:text-white">
             Gửi câu hỏi cho chúng tôi
           </Link>
         </p>
