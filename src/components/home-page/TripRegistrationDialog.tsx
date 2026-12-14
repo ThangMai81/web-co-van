@@ -188,6 +188,8 @@ export function TripRegistrationDialog() {
                     type="tel"
                     required
                     maxLength={30}
+                    pattern="[0-9+\(\)\s.\-]{8,30}"
+                    title="Số điện thoại gồm 8–30 chữ số (có thể có +, dấu cách, dấu chấm hoặc gạch ngang)."
                     placeholder="09xx xxx xxx"
                     className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   />

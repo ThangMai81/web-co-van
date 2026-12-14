@@ -188,6 +188,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               type="text"
               placeholder="Nguyễn Văn A"
               autoComplete="name"
+              maxLength={120}
               required
             />
             <Field
@@ -196,6 +197,9 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               type="tel"
               placeholder="09xx xxx xxx"
               autoComplete="tel"
+              maxLength={30}
+              pattern="[0-9+\(\)\s.\-]{8,30}"
+              title="Số điện thoại gồm 8–30 chữ số (có thể có +, dấu cách, dấu chấm hoặc gạch ngang)."
               required
             />
             <Field
@@ -205,6 +209,8 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               placeholder="30"
               inputMode="numeric"
               autoComplete="off"
+              min={1}
+              max={120}
               required
             />
             <Field
@@ -213,6 +219,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               type="email"
               placeholder="ban@email.com"
               autoComplete="email"
+              maxLength={254}
               required
             />
           </div>
@@ -355,6 +362,11 @@ function Field({
   required,
   autoComplete,
   inputMode,
+  maxLength,
+  min,
+  max,
+  pattern,
+  title,
 }: {
   label: string;
   name: string;
@@ -363,6 +375,12 @@ function Field({
   required?: boolean;
   autoComplete?: string;
   inputMode?: "numeric" | "tel" | "email" | "text";
+  maxLength?: number;
+  min?: number;
+  max?: number;
+  pattern?: string;
+  /** Gợi ý trình duyệt hiện khi giá trị không khớp pattern. */
+  title?: string;
 }) {
   return (
     <label className="flex flex-col gap-1.5">
@@ -376,6 +394,11 @@ function Field({
         required={required}
         autoComplete={autoComplete}
         inputMode={inputMode}
+        maxLength={maxLength}
+        min={min}
+        max={max}
+        pattern={pattern}
+        title={title}
         className="rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
       />
     </label>
