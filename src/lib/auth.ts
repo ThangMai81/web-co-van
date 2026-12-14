@@ -67,24 +67,25 @@ export async function hydrateSession(): Promise<StoredUser | null> {
   if (!getStoredUser() && isKnownAnonymous()) return null;
 
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/me`, {
+    // /auth/session luôn trả 200 ({ user: null } khi chưa đăng nhập) nên không ghi lỗi 401 vào console.
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/session`, {
       credentials: "include",
     });
 
-    if (res.status === 401 || res.status === 403 || res.status === 404) {
-      // Cookie hết hạn/không hợp lệ hoặc tài khoản không còn -> dọn sạch localStorage cho khớp trạng thái thật
+    if (!res.ok) {
+      // Backend đang khởi động, lỗi tạm thời (5xx) hoặc chưa có đường này -> giữ nguyên trạng thái hiện có, không đăng xuất oan
+      return getStoredUser();
+    }
+
+    const data: { user: StoredUser | null } = await res.json();
+    if (!data.user) {
+      // Chưa đăng nhập, cookie hết hạn/không hợp lệ hoặc tài khoản không còn -> dọn sạch localStorage cho khớp trạng thái thật
       localStorage.removeItem(USER_KEY);
       setAnonymous(true);
       window.dispatchEvent(new Event("authchange"));
       return null;
     }
 
-    if (!res.ok) {
-      // Backend đang khởi động hoặc lỗi tạm thời (5xx) -> giữ nguyên trạng thái hiện có, không đăng xuất oan
-      return getStoredUser();
-    }
-
-    const data = await res.json();
     localStorage.setItem(USER_KEY, JSON.stringify(data.user));
     setAnonymous(false);
     window.dispatchEvent(new Event("authchange"));
