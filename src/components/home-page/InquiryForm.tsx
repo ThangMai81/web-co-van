@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Send } from "@/lib/icons";
 import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
@@ -15,6 +15,9 @@ function earliestBookingDate(noticeHours: number | null | undefined) {
   return earliest.toISOString().slice(0, 10);
 }
 const noSubscribe = () => () => {};
+
+/** Khối khác trên trang (vd. "Nhận thông báo chuyến tiếp theo") phát sự kiện này để chọn sẵn mối quan tâm. */
+export const PRESET_CONCERN_EVENT = "inquiry:preset-concern";
 
 const REASSURANCES: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -54,6 +57,15 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
   const [concernDetail, setConcernDetail] = useState("");
   const [preferredSlot, setPreferredSlot] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
+
+  useEffect(() => {
+    const onPreset = (event: Event) => {
+      const value = (event as CustomEvent<string>).detail;
+      if (CONCERNS.some((c) => c.value === value)) setConcern(value);
+    };
+    window.addEventListener(PRESET_CONCERN_EVENT, onPreset);
+    return () => window.removeEventListener(PRESET_CONCERN_EVENT, onPreset);
+  }, []);
 
   const needsDetail = concern === "khac";
   const needsPreferredSlot = Boolean(coachName && availability?.length);

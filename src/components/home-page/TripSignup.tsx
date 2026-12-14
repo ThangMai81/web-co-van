@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { DEPARTURE, TripCountdown } from "./TripCountdown";
 import { TripRegistrationDialog } from "./TripRegistrationDialog";
+import { PRESET_CONCERN_EVENT } from "./InquiryForm";
 
 // Kiểm tra lại mỗi phút để khối tự chuyển trạng thái khi tới giờ khởi hành mà không cần tải lại trang.
 function subscribeMinute(onChange: () => void) {
@@ -30,6 +31,10 @@ export function TripSignup() {
         </p>
         <Link
           href="/#lien-he"
+          // Chọn sẵn "Tham gia chuyến đi, trải nghiệm" trong form liên hệ ngay bên dưới.
+          onClick={() =>
+            window.dispatchEvent(new CustomEvent(PRESET_CONCERN_EVENT, { detail: "chuyen_di_trai_nghiem" }))
+          }
           className="block w-full rounded-full bg-yellow px-4 py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
         >
           Nhận thông báo chuyến tiếp theo
