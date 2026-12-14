@@ -26,6 +26,7 @@ import {
   DetailHeroFrame,
   RotatingSeal,
 } from "@/components/detail/DetailHero";
+import { editorialFont } from "@/lib/editorialFont";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -204,7 +205,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
     : null;
 
   return (
-    <div className="min-h-svh bg-cream">
+    <div className={`${editorialFont.variable} min-h-svh bg-cream`}>
       <DetailRouteScrollReset />
       <SiteHeader />
       <ReadingProgress />

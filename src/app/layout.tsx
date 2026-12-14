@@ -4,7 +4,6 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import { BackToTop } from "@/components/navigation/BackToTop";
 import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
-import { editorialFont } from "@/lib/editorialFont";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import "./globals.css";
@@ -44,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${beVietnamPro.variable} ${editorialFont.variable}`} data-scroll-behavior="smooth">
+    <html lang="vi" className={beVietnamPro.variable} data-scroll-behavior="smooth">
       <body>
         <SkipToContent />
         <GoogleOAuthProvider

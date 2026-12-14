@@ -17,6 +17,7 @@ import {
   getProgramCoverImage,
   getProgramGalleryImages,
 } from "@/lib/programImageOverrides";
+import { editorialFont } from "@/lib/editorialFont";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -118,7 +119,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
   ];
 
   return (
-    <div className="min-h-svh bg-cream">
+    <div className={`${editorialFont.variable} min-h-svh bg-cream`}>
       <DetailRouteScrollReset />
       <SiteHeader />
       <ReadingProgress />

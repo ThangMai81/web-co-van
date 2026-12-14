@@ -12,6 +12,7 @@ import { HeroLineMaskReveal } from "@/components/ui/HeroLineMaskReveal";
 import heroMotionStyles from "@/components/ui/HeroSection.module.css";
 import type { CourseListItem } from "@/types/course";
 import { getCachedApiJson } from "@/lib/apiCache";
+import { editorialFont } from "@/lib/editorialFont";
 
 type CatalogListResult<T> =
   | { kind: "loaded"; items: T[] }
@@ -71,7 +72,7 @@ export default async function CoursesPage({
   };
 
   return (
-    <main className="min-h-svh bg-white">
+    <main className={`${editorialFont.variable} min-h-svh bg-white`}>
       {isLoaded && <JsonLd data={jsonLd} />}
 
       {/* === VÙNG 1: GIỚI THIỆU === */}
