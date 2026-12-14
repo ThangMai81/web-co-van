@@ -13,4 +13,8 @@ export const editorialFont = Playfair_Display({
   weight: ["600", "700", "800"],
   style: ["normal", "italic"],
   display: "swap",
+  // Bản build production gộp CSS nên Next liệt kê font này để preload ở MỌI trang (kể cả trang không dùng),
+  // ~96KB tranh băng thông với ảnh đầu trang. Tắt preload: trình duyệt chỉ tải khi trang thật sự dùng
+  // font-editorial; Next tự tạo font dự phòng cùng số đo nên lúc đổi font gần như không xô lệch.
+  preload: false,
 });

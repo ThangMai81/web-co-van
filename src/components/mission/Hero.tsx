@@ -10,6 +10,8 @@ const missionHeadingFont = Playfair_Display({
   variable: "--font-mission-display",
   subsets: ["latin", "vietnamese"],
   display: "swap",
+  // Bản build production gộp CSS khiến font preload này lan sang mọi trang (xem lib/editorialFont.ts).
+  preload: false,
 });
 
 export function Hero() {
