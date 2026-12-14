@@ -13,12 +13,22 @@ function subscribeMinute(onChange: () => void) {
 }
 const hasDeparted = () => Date.now() >= DEPARTURE;
 
+/** true khi chuyến đã khởi hành (tự cập nhật mỗi phút). */
+export function useTripDeparted() {
+  return useSyncExternalStore(subscribeMinute, hasDeparted, hasDeparted);
+}
+
+/** Nhãn nhỏ phía trên tiêu đề khối chuyến đi. */
+export function TripEyebrow() {
+  return <>{useTripDeparted() ? "Chuyến đi gần nhất" : "Chuyến đi tiếp theo"}</>;
+}
+
 /**
  * Phần đăng ký của khối "Chuyến đi tiếp theo".
  * Sau ngày khởi hành không mời "Đăng ký ngay" cho chuyến đã đi nữa, mà mời nhận thông báo chuyến tiếp theo.
  */
 export function TripSignup() {
-  const departed = useSyncExternalStore(subscribeMinute, hasDeparted, hasDeparted);
+  const departed = useTripDeparted();
 
   if (departed) {
     return (

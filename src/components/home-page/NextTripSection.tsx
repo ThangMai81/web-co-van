@@ -1,5 +1,5 @@
 import { Reveal } from "../animation/Reveal";
-import { TripSignup } from "./TripSignup";
+import { TripEyebrow, TripSignup } from "./TripSignup";
 import { CalendarDays, Compass, Flag, Mountain, type LucideIcon } from "lucide-react";
 
 const TRIP_HIGHLIGHTS: { icon: LucideIcon; label: string; desc: string }[] = [
@@ -25,7 +25,7 @@ export function NextTripSection() {
               <div>
                 <div className="mb-3 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-widest text-yellow">
                   <span className="block h-px w-6 bg-yellow" />
-                  Chuyến đi tiếp theo
+                  <TripEyebrow />
                 </div>
                 <h3 className="font-display text-3xl font-bold text-white md:text-4xl">
                   Leo núi #3 — Chinh phục Fansipan
