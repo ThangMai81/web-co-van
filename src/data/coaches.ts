@@ -19,6 +19,8 @@ export type Coach = {
   responseTime: string;
   bookingNoticeHours: number | null;
   detailsNeedConfirmation: boolean;
+  /** Có khi lấy từ API (MongoDB timestamps); dữ liệu dự phòng không có. */
+  updatedAt?: string;
 };
 
 export const demoCoaches: Coach[] = [
