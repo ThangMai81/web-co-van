@@ -42,9 +42,15 @@ export function TripCountdown() {
   const [parts, setParts] = useState<Parts | null | undefined>(undefined);
 
   useEffect(() => {
-    const update = () => setParts(getParts(Date.now()));
+    let id: number | undefined;
+    const update = () => {
+      const next = getParts(Date.now());
+      setParts(next);
+      // Đã tới giờ khởi hành: không còn gì để đếm, dừng hẳn bộ đếm mỗi giây.
+      if (next === null && id !== undefined) window.clearInterval(id);
+    };
     update();
-    const id = window.setInterval(update, 1000);
+    if (getParts(Date.now()) !== null) id = window.setInterval(update, 1000);
     return () => window.clearInterval(id);
   }, []);
 
