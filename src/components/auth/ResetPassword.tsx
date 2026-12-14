@@ -71,12 +71,12 @@ export function ResetPassword({ token }: { token: string }) {
               <span className={`${motion.kickerLine} block h-px w-6 bg-yellow`} />
               Sunshine Center
             </div>
-            <h2
-              className={`${motion.rise} max-w-md font-display text-3xl font-bold leading-tight text-white lg:text-4xl`}
+            <p
+              className={`${motion.rise} max-w-md text-balance font-display text-3xl font-bold leading-tight text-white lg:text-4xl`}
               style={{ "--d": "380ms" } as React.CSSProperties}
             >
               Một mật khẩu mới, một khởi đầu mới.
-            </h2>
+            </p>
           </div>
         </div>
 

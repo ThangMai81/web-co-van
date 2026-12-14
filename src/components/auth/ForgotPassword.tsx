@@ -61,12 +61,12 @@ export function ForgotPassword() {
               <span className={`${motion.kickerLine} block h-px w-6 bg-yellow`} />
               Sunshine Center
             </div>
-            <h2
-              className={`${motion.rise} max-w-md font-display text-3xl font-bold leading-tight text-white lg:text-4xl`}
+            <p
+              className={`${motion.rise} max-w-md text-balance font-display text-3xl font-bold leading-tight text-white lg:text-4xl`}
               style={{ "--d": "380ms" } as React.CSSProperties}
             >
               Đừng lo, mỗi vấp ngã nhỏ đều có cách quay lại.
-            </h2>
+            </p>
             <p
               className={`${motion.rise} mt-4 max-w-sm text-sm text-white/90`}
               style={{ "--d": "620ms" } as React.CSSProperties}

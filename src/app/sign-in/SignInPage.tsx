@@ -161,14 +161,14 @@ export function SignIn() {
               <span className={styles.rule} style={delay(300)} />
               <span className={styles.fadeUp} style={delay(450)}>Sunshine Center</span>
             </div>
-            <h2 className="max-w-md font-display text-3xl font-bold leading-tight text-white lg:text-4xl">
+            <p className="max-w-md text-balance font-display text-3xl font-bold leading-tight text-white lg:text-4xl">
               <span className={styles.line}>
                 <span style={delay(650)}>Đồng hành cùng hàng trăm học viên</span>
               </span>{" "}
               <span className={styles.line}>
                 <span style={delay(820)}>chinh phục những cột mốc mới.</span>
               </span>
-            </h2>
+            </p>
             <p className={`${styles.fadeUp} mt-4 max-w-sm text-sm text-white/90`} style={delay(1150)}>
               Mỗi hành trình đều bắt đầu từ một bước đi đầu tiên.
             </p>
