@@ -59,7 +59,10 @@ export function Breadcrumb({
         );
       })}
       </nav>
-      <BackButton variant={isLight ? "light" : "default"} />
+      <BackButton
+        variant={isLight ? "light" : "default"}
+        fallbackHref={[...items].slice(0, -1).reverse().find((item) => item.href)?.href ?? "/"}
+      />
     </div>
   );
 }
