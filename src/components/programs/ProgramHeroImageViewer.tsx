@@ -325,7 +325,7 @@ function InteractiveProgramHeroImageViewer({
           if (event.target === event.currentTarget) closeViewer();
         }}
       >
-        <header className="flex shrink-0 items-start justify-between gap-3">
+        <div className="flex shrink-0 items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h2 id={titleId} className="break-words text-sm font-bold sm:text-base">
               {alt}
@@ -342,7 +342,7 @@ function InteractiveProgramHeroImageViewer({
           >
             Đóng
           </button>
-        </header>
+        </div>
 
         <div
           ref={viewportRef}

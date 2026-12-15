@@ -165,7 +165,7 @@ export default function ProgramGalleryImageViewer({
     >
       {activeIndex !== null && imageSrc && (
         <div className="flex h-full min-h-0 w-full flex-col gap-3 p-3 sm:gap-4 sm:p-5">
-          <header className="flex shrink-0 items-start justify-between gap-3">
+          <div className="flex shrink-0 items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <h2 id={titleId} className="text-sm font-bold sm:text-base">
                 {programTitle} — {isDemoPlaceholder ? "ảnh minh họa" : "ảnh"} {activeIndex + 1} / {images.length}
@@ -193,7 +193,7 @@ export default function ProgramGalleryImageViewer({
             >
               Đóng
             </button>
-          </header>
+          </div>
 
           <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-white/5">
             {!imageFailed && (
