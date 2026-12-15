@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import { BackToTop } from "@/components/navigation/BackToTop";
 import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
@@ -48,12 +47,10 @@ export default function RootLayout({
       <body>
         <ApiPreconnect />
         <SkipToContent />
-        <GoogleOAuthProvider
-          clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID as string}
-        >
-          <RouteEntryFade>{children}</RouteEntryFade>
-          <BackToTop />
-        </GoogleOAuthProvider>
+        {/* GoogleOAuthProvider chỉ bọc trang /sign-in (xem app/sign-in/page.tsx): đặt ở đây thì mọi trang đều tải
+            script đăng nhập Google (~107 KB nén / 287 KB JS) dù chỉ trang đăng nhập dùng. */}
+        <RouteEntryFade>{children}</RouteEntryFade>
+        <BackToTop />
       </body>
     </html>
   );
