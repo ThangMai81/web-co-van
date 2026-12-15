@@ -13,7 +13,7 @@ export default function CourseFilterBar({
 }) {
   return (
     <div className="flex w-full flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
-      <div className="flex w-full flex-wrap items-center gap-1.5 rounded-2xl border border-blue/10 bg-blue/5 p-1.5 lg:w-auto">
+      <div role="group" aria-label="Lọc theo chủ đề" className="flex w-full flex-wrap items-center gap-1.5 rounded-2xl border border-blue/10 bg-blue/5 p-1.5 lg:w-auto">
         <CourseCategoryFilterLinks
           activeCategory={activeCategory}
           activeSort={activeSort}
