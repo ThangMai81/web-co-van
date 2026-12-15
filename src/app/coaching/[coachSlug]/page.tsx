@@ -22,7 +22,7 @@ import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 const SESSION_BASICS = [
   { icon: UsersRound, title: "Riêng tư, 1 đối 1", desc: "Chỉ có bạn và người đồng hành trong suốt phiên." },
   { icon: Clock3, title: "60–90 phút mỗi phiên", desc: "Độ dài được thống nhất trước theo chủ đề của bạn." },
-  { icon: MapPin, title: "Trực tiếp hoặc online", desc: "Gặp tại Đà Nẵng hoặc qua video call." },
+  { icon: MapPin, title: "Trực tiếp hoặc trực tuyến", desc: "Gặp tại Đà Nẵng hoặc gọi video trực tuyến." },
 ];
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;

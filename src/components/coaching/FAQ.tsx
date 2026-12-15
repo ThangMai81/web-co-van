@@ -21,8 +21,8 @@ const FAQS = [
     a: "Hoàn toàn được. Nhiều học viên bắt đầu với cảm giác mơ hồ, chưa rõ vấn đề. Phiên đầu tiên sẽ giúp làm rõ điều bạn thực sự cần — đó cũng là lý do buổi khám phá đầu tiên hoàn toàn miễn phí.",
   },
   {
-    q: "Hình thức coaching là online hay offline?",
-    a: "Sunshine Center hỗ trợ cả hai hình thức. Bạn có thể gặp trực tiếp tại Đà Nẵng hoặc tham gia qua video call tùy theo điều kiện và mong muốn của bạn.",
+    q: "Coaching diễn ra trực tiếp hay trực tuyến?",
+    a: "Sunshine Center hỗ trợ cả hai hình thức. Bạn có thể gặp trực tiếp tại Đà Nẵng hoặc tham gia trực tuyến qua gọi video, tùy theo điều kiện và mong muốn của bạn.",
   },
   {
     q: "Chi phí của coaching 1:1 là bao nhiêu?",

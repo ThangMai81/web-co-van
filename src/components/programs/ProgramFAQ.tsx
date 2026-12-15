@@ -13,7 +13,7 @@ const FAQS = [
     a: "Bạn có thể lọc theo loại chương trình và trạng thái ở phía trên, hoặc để lại thông tin để đội ngũ lắng nghe mong muốn của bạn và gợi ý hướng đi phù hợp.",
   },
   {
-    q: "Chương trình diễn ra online hay trực tiếp?",
+    q: "Chương trình diễn ra trực tiếp hay trực tuyến?",
     a: "Tùy từng chương trình. Hình thức tham gia được ghi rõ ngay trên thẻ chương trình và trong trang chi tiết, để bạn dễ cân nhắc trước khi đăng ký.",
   },
   {
