@@ -22,6 +22,10 @@ export default function CourseSidebar({
   const raw = contactPhone?.trim() || DEFAULT_PHONE;
   const tel = telDigits(raw);
   const phone = formatPhone(raw);
+  // Phần đầu trang đã có chip cố vấn ngay phía trên; chỉ nhắc "Người tư vấn" khi đó là người khác.
+  const advisor = contactName?.trim();
+  const sameAsInstructor =
+    !!advisor && advisor.toLocaleLowerCase("vi") === detail.instructor?.name?.trim().toLocaleLowerCase("vi");
 
   return (
     <div className="mt-8">
@@ -43,9 +47,9 @@ export default function CourseSidebar({
           Để lại thông tin, chúng tôi gọi lại
         </Link>
       </div>
-      {contactName?.trim() && (
+      {advisor && !sameAsInstructor && (
         <p className="mt-3 text-xs font-medium text-white/55">
-          Người tư vấn: {contactName}
+          Người tư vấn: {advisor}
         </p>
       )}
     </div>
