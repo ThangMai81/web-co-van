@@ -7,6 +7,7 @@ import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { programEventSchema } from "@/lib/programEventSchema";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import { CATEGORY_LABELS } from "@/lib/programLabels";
+import { detailTitle } from "@/lib/pageTitle";
 
 export async function generateMetadata({
   params,
@@ -20,7 +21,7 @@ export async function generateMetadata({
     const description = metaDescription(program.description);
     const image = getProgramCoverImage(program);
     return {
-      title: program.title,
+      title: detailTitle(program.title),
       description,
       alternates: { canonical: `/programs/${slug}` },
       openGraph: {
