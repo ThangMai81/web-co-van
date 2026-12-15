@@ -229,19 +229,6 @@ h1[tabindex="-1"]:focus {
   --font-editorial: var(--font-editorial-raw), Georgia, "Times New Roman", serif;
 }
 
-@keyframes coach-profile-portrait-settle {
-  /* Ảnh lộ dần từ dưới lên và trôi chậm về kích thước thật — một chiều */
-  from {
-    clip-path: inset(100% 0 0 0);
-    transform: scale(1.25);
-  }
-
-  to {
-    clip-path: inset(0 0 0 0);
-    transform: scale(1);
-  }
-}
-
 @keyframes coach-profile-name-word-settle {
   0% {
     transform: translateY(0);
@@ -291,10 +278,6 @@ h1[data-coach-name-kinetic="true"] .coach-profile-name-kinetic__word:nth-of-type
   h1[data-coach-name-kinetic="true"] {
     --coach-profile-name-rise: -5px;
     --coach-profile-name-overshoot: 1px;
-  }
-
-  main > section:first-of-type > div > div.grid > [class~="max-w-md"][class~="rounded-[48%_48%_1.5rem_1.5rem]"] > :is(img, span) {
-    animation: coach-profile-portrait-settle 1800ms cubic-bezier(0.77, 0, 0.18, 1) 150ms both;
   }
 }
 
