@@ -191,7 +191,7 @@ export default async function CoachProfilePage({
               {coach.signatureQuote && coach.signatureQuote !== coach.quote && (
                 <StoryQuoteTrace>
                   “{coach.signatureQuote}”
-                  <footer className="mt-4 font-mono text-xs font-bold not-italic uppercase tracking-wider text-yellow">— {coach.name}</footer>
+                  <p className="mt-4 font-mono text-xs font-bold not-italic uppercase tracking-wider text-yellow">— {coach.name}</p>
                 </StoryQuoteTrace>
               )}
             </div>

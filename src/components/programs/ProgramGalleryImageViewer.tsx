@@ -214,7 +214,7 @@ export default function ProgramGalleryImageViewer({
             )}
           </div>
 
-          <footer
+          <div
             className={`flex shrink-0 items-center gap-3 ${
               images.length > 1 ? "justify-between" : "justify-center"
             }`}
@@ -250,7 +250,7 @@ export default function ProgramGalleryImageViewer({
                 Ảnh tiếp
               </button>
             )}
-          </footer>
+          </div>
         </div>
       )}
     </dialog>

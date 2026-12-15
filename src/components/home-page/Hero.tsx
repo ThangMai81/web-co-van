@@ -234,9 +234,10 @@ export function Hero() {
                 </span>
                 .
               </p>
-              <footer className="mt-5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-yellow/80">
+              {/* <p>, không dùng <footer>: footer trong trang bị máy đọc màn hình hiểu nhầm là chân trang. */}
+              <p className="mt-5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-yellow/80">
                 — Sunshine Center
-              </footer>
+              </p>
             </blockquote>
           </Reveal>
         </div>
