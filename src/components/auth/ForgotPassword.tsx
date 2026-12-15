@@ -101,7 +101,7 @@ export function ForgotPassword() {
                 <div className="font-display text-base font-bold text-blue">
                   SUNSHINE CENTER
                 </div>
-                <div className="text-center font-mono text-[9px] uppercase tracking-widest text-yellow">
+                <div lang="en" className="text-center font-mono text-[9px] uppercase tracking-widest text-yellow">
                   Values Create Brand
                 </div>
               </div>

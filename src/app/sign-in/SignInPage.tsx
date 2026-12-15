@@ -227,7 +227,7 @@ export function SignIn() {
                 <div className="font-display text-base font-bold text-blue">
                   SUNSHINE CENTER
                 </div>
-                <div className="font-mono text-[9px] uppercase tracking-widest text-yellow text-center">
+                <div lang="en" className="font-mono text-[9px] uppercase tracking-widest text-yellow text-center">
                   Values Create Brand
                 </div>
               </div>

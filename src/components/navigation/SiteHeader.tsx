@@ -131,7 +131,7 @@ export function SiteHeader() {
               <div className="whitespace-nowrap font-display text-lg font-bold text-blue-900 max-[359px]:text-base">
                 SUNSHINE CENTER
               </div>
-              <div className="font-mono text-[10px] uppercase tracking-widest text-yellow-400 text-center">
+              <div lang="en" className="font-mono text-[10px] uppercase tracking-widest text-yellow-400 text-center">
                 Values Create Brand
               </div>
             </div>
