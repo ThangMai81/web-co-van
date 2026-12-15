@@ -21,7 +21,7 @@ export default function RelatedCourseCard({
   return (
     <Link
       href={`/courses/${course.slug}`}
-      className={`group ${styles.card} flex h-full flex-col overflow-hidden rounded-xl border border-blue/15 bg-blue/5 shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white`}
+      className={`group ${styles.card} flex h-full flex-col overflow-hidden rounded-xl border border-blue/15 bg-blue/5 shadow-sm hover:shadow-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white`}
     >
       <div
         className="relative aspect-[var(--thumbnail-aspect-ratio)] w-full shrink-0 overflow-hidden bg-blue/5"

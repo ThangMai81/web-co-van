@@ -291,7 +291,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                   max={maxDate}
                   value={preferredDate}
                   onChange={(event) => setPreferredDate(event.target.value)}
-                  className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
+                  className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none focus-visible:outline-hidden transition-colors focus:border-blue"
                 />
                 {bookingNoticeHours != null && bookingNoticeHours > 0 ? (
                   <span className="mt-2 block text-xs leading-5 text-blue/70">Đặt trước tối thiểu {bookingNoticeHours} giờ.</span>
@@ -304,7 +304,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                     required
                     value={preferredSlot}
                     onChange={(event) => setPreferredSlot(event.target.value)}
-                    className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
+                    className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none focus-visible:outline-hidden transition-colors focus:border-blue"
                   >
                     <option value="">Chọn một khung giờ phù hợp</option>
                     {availability?.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
@@ -317,7 +317,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                     value={preferredSlot}
                     onChange={(event) => setPreferredSlot(event.target.value)}
                     placeholder="VD: tối thứ 3, sau 19h"
-                    className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
+                    className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none focus-visible:outline-hidden transition-colors focus:border-blue"
                   />
                 )}
                 <span className="mt-2 block text-xs leading-5 text-blue/70">Thời gian chỉ được xác nhận sau khi coach phản hồi.</span>
@@ -388,7 +388,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                 onChange={(e) => setConcernDetail(e.target.value)}
                 placeholder="Bạn có thể chia sẻ cụ thể hơn ở đây…"
                 rows={3}
-                className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none focus:border-blue"
+                className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none focus-visible:outline-hidden focus:border-blue"
               />
             </div>
           </div>
@@ -494,7 +494,7 @@ function Field({
         max={max}
         pattern={pattern}
         title={title}
-        className="rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none transition-colors focus:border-blue"
+        className="rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none focus-visible:outline-hidden transition-colors focus:border-blue"
       />
     </label>
   );

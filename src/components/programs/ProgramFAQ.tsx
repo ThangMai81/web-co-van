@@ -72,7 +72,7 @@ export function ProgramFAQ() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset"
                   >
                     <span>{faq.q}</span>
                     <span

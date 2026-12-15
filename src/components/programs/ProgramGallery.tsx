@@ -362,7 +362,7 @@ export default function ProgramGallery({
                 : current,
             );
           }}
-          className="absolute inset-1.5 cursor-zoom-in overflow-hidden rounded-[1.05rem] bg-blue/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue"
+          className="absolute inset-1.5 cursor-zoom-in overflow-hidden rounded-[1.05rem] bg-blue/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue"
         >
           <Image
             src={displaySrc}

@@ -32,7 +32,7 @@ export default function CourseSidebar({
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <a
           href={telHref(tel)}
-          className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-yellow px-7 py-3 font-bold text-blue shadow-lg shadow-yellow/20 transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue motion-reduce:transform-none"
+          className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-yellow px-7 py-3 font-bold text-blue shadow-lg shadow-yellow/20 transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue motion-reduce:transform-none"
         >
           <Phone size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:-rotate-12" />
           <span>
@@ -41,7 +41,7 @@ export default function CourseSidebar({
         </a>
         <Link
           href={contactHref({ askAbout: courseAskAbout(courseTitle) })}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-yellow hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-yellow hover:text-yellow focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
         >
           <Send size={15} aria-hidden="true" />
           Để lại thông tin, chúng tôi gọi lại

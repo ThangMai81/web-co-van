@@ -65,7 +65,7 @@ export default function CourseSortSelect({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={open ? "course-sort-options" : undefined}
-        className="flex min-h-11 w-full items-center justify-between gap-2 rounded-full border-2 border-blue bg-blue px-4 py-2.5 text-sm font-bold text-white transition-colors duration-150 hover:bg-blue/90 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:w-auto sm:justify-start"
+        className="flex min-h-11 w-full items-center justify-between gap-2 rounded-full border-2 border-blue bg-blue px-4 py-2.5 text-sm font-bold text-white transition-colors duration-150 hover:bg-blue/90 motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:w-auto sm:justify-start"
       >
         <ArrowUpDown size={15} />
         {/* Máy đọc màn hình: "Sắp xếp: Mới nhất" thay vì chỉ "Mới nhất" (không rõ nút để làm gì). */}
@@ -89,7 +89,7 @@ export default function CourseSortSelect({
                 setOpen(false);
                 router.push(buildHref(opt.value), { scroll: false });
               }}
-              className={`flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-bold transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset ${
+              className={`flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-bold transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset ${
                 current.value === opt.value
                   ? "bg-yellow text-blue"
                   : "text-blue/80 hover:bg-blue/5"

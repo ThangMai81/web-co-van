@@ -94,7 +94,7 @@ export function CourseProgramChoice() {
             <Link
               key={choice.href}
               href={choice.href}
-              className={`${styles.panel} group flex min-h-[24rem] flex-col justify-end rounded-3xl bg-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-[#fffaf2] md:min-h-[32rem]`}
+              className={`${styles.panel} group flex min-h-[24rem] flex-col justify-end rounded-3xl bg-blue focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-[#fffaf2] md:min-h-[32rem]`}
               style={{ "--d": `${i * 180}ms` } as CSSProperties}
             >
               <Image

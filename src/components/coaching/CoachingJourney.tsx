@@ -315,7 +315,7 @@ export function CoachingJourney({ coach }: { coach: Coach }) {
                     onClick={() => activateStep(index)}
                     onFocus={() => activateStep(index)}
                     aria-pressed={isActive}
-                    className="flex w-full items-start gap-4 p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow md:p-4 xl:gap-3 xl:p-2.5"
+                    className="flex w-full items-start gap-4 p-3.5 text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow md:p-4 xl:gap-3 xl:p-2.5"
                   >
                     <span className={["flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold", isActive ? "bg-yellow text-blue" : "bg-blue/5 text-blue/70"].join(" ")}>
                       {step.number}

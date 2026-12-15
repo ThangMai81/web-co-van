@@ -720,7 +720,7 @@ export function Process() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => activateStep(index)}
-                      className="rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                      className="rounded text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                     >
                       {item.title}
                     </button>

@@ -130,7 +130,7 @@ export function ResetPassword({ token }: { token: string }) {
             >
               {success ? (
                 <div className={`${motion.successIn} py-2 text-center`}>
-                  <h1 ref={successHeadingRef} tabIndex={-1} id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue focus:outline-none">
+                  <h1 ref={successHeadingRef} tabIndex={-1} id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue focus:outline-hidden">
                     Thành công!
                   </h1>
                   <p className="text-sm text-blue/70">
@@ -161,14 +161,14 @@ export function ResetPassword({ token }: { token: string }) {
                           required
                           minLength={6}
                           placeholder="••••••••"
-                          className={`${motion.input} w-full min-w-0 rounded-xl border border-blue/15 bg-cream/40 py-2.5 pl-3.5 pr-10 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
+                          className={`${motion.input} w-full min-w-0 rounded-xl border border-blue/15 bg-cream/40 py-2.5 pl-3.5 pr-10 text-sm text-blue outline-none focus-visible:outline-hidden transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
                         />
                         <button
                           type="button"
                           onClick={() => setShowPasswords((v) => !v)}
                           aria-label={showPasswords ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                           aria-pressed={showPasswords}
-                          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+                          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
                         >
                           {showPasswords ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
                         </button>
@@ -188,14 +188,14 @@ export function ResetPassword({ token }: { token: string }) {
                           required
                           minLength={6}
                           placeholder="••••••••"
-                          className={`${motion.input} w-full min-w-0 rounded-xl border border-blue/15 bg-cream/40 py-2.5 pl-3.5 pr-10 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
+                          className={`${motion.input} w-full min-w-0 rounded-xl border border-blue/15 bg-cream/40 py-2.5 pl-3.5 pr-10 text-sm text-blue outline-none focus-visible:outline-hidden transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
                         />
                         <button
                           type="button"
                           onClick={() => setShowPasswords((v) => !v)}
                           aria-label={showPasswords ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                           aria-pressed={showPasswords}
-                          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+                          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
                         >
                           {showPasswords ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
                         </button>

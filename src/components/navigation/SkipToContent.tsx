@@ -31,7 +31,7 @@ export function SkipToContent() {
         target.focus({ preventScroll: true });
         target.scrollIntoView({ block: "start" });
       }}
-      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-yellow focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-blue focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-yellow focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-blue focus:shadow-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue"
     >
       Bỏ qua tới nội dung chính
     </a>

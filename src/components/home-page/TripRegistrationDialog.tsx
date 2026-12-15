@@ -147,7 +147,7 @@ export function TripRegistrationDialog() {
               <div aria-hidden="true" className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-yellow/20 text-2xl font-bold text-blue">
                 ✓
               </div>
-              <h3 ref={successHeadingRef} tabIndex={-1} className="font-display text-xl font-bold text-blue focus:outline-none">
+              <h3 ref={successHeadingRef} tabIndex={-1} className="font-display text-xl font-bold text-blue focus:outline-hidden">
                 Đã nhận thông tin đăng ký
               </h3>
               <p className="mt-2 text-sm leading-6 text-blue/70">
@@ -188,7 +188,7 @@ export function TripRegistrationDialog() {
                     pattern={NAME_PATTERN}
                     title={NAME_TITLE}
                     placeholder="Nguyễn Văn A"
-                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
+                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none focus-visible:outline-hidden transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   />
                 </label>
                 <label className="block">
@@ -204,7 +204,7 @@ export function TripRegistrationDialog() {
                     pattern={PHONE_PATTERN}
                     title={PHONE_TITLE}
                     placeholder="09xx xxx xxx"
-                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
+                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none focus-visible:outline-hidden transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   />
                 </label>
                 <label className="block">
@@ -218,7 +218,7 @@ export function TripRegistrationDialog() {
                     required
                     maxLength={254}
                     placeholder="ban@email.com"
-                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
+                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none focus-visible:outline-hidden transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   />
                 </label>
                 <label className="block">
@@ -233,7 +233,7 @@ export function TripRegistrationDialog() {
                     max={120}
                     required
                     placeholder="30"
-                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
+                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none focus-visible:outline-hidden transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   />
                 </label>
               </div>
@@ -246,7 +246,7 @@ export function TripRegistrationDialog() {
                   <select
                     name="attendeeCount"
                     defaultValue="1"
-                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition focus:border-yellow focus:ring-2 focus:ring-yellow/20"
+                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none focus-visible:outline-hidden transition focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   >
                     {[1, 2, 3, 4, 5].map((count) => (
                       <option key={count} value={count}>
@@ -263,7 +263,7 @@ export function TripRegistrationDialog() {
                     name="note"
                     maxLength={300}
                     placeholder="Điều bạn muốn hỏi trước chuyến đi"
-                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
+                    className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none focus-visible:outline-hidden transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   />
                 </label>
               </div>

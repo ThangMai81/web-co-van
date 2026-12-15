@@ -460,7 +460,7 @@ function Field({
           aria-describedby={error ? errorId : undefined}
           placeholder={placeholder}
           required
-          className={`w-full min-w-0 rounded-xl border bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20 ${
+          className={`w-full min-w-0 rounded-xl border bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none focus-visible:outline-hidden transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20 ${
             isPassword ? "pr-10" : ""
           } ${error ? "border-red-400" : "border-blue/20"}`}
         />
@@ -470,7 +470,7 @@ function Field({
             onClick={() => setVisible((v) => !v)}
             aria-label={visible ? `Ẩn ${label.toLowerCase()}` : `Hiện ${label.toLowerCase()}`}
             aria-pressed={visible}
-            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-blue/60 transition-colors hover:text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
           >
             {visible ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
           </button>

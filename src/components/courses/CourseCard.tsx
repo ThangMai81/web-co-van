@@ -437,7 +437,7 @@ export default function CourseCard({ course }: { course: CourseListItem }) {
         href={`/courses/${course.slug}`}
         onFocusCapture={cancelRevealForFocus}
         onAnimationEnd={finishPageOpening}
-        className={`relative z-10 flex h-full w-full scroll-mt-[22rem] flex-col overflow-hidden rounded-2xl border border-blue/10 bg-white shadow-sm shadow-blue/5 transition-[border-color,box-shadow] duration-200 hover:border-blue/25 hover:shadow-md hover:shadow-blue/10 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white md:scroll-mt-[16rem] lg:scroll-mt-[11rem] ${styles.cardLink}`}
+        className={`relative z-10 flex h-full w-full scroll-mt-[22rem] flex-col overflow-hidden rounded-2xl border border-blue/10 bg-white shadow-sm shadow-blue/5 transition-[border-color,box-shadow] duration-200 hover:border-blue/25 hover:shadow-md hover:shadow-blue/10 motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white md:scroll-mt-[16rem] lg:scroll-mt-[11rem] ${styles.cardLink}`}
       >
         <div
           ref={thumbnailFrameRef}

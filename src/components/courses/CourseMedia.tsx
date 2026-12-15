@@ -46,7 +46,7 @@ export default function CourseMedia({
           target="_blank"
           rel="noreferrer"
           aria-label={`Mở video giới thiệu khóa học ${title} trong thẻ mới`}
-          className="absolute inset-0 flex items-center justify-center bg-blue/30 transition hover:bg-blue/40 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
+          className="absolute inset-0 flex items-center justify-center bg-blue/30 transition hover:bg-blue/40 focus-visible:z-20 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
         >
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yellow text-blue shadow ring-8 ring-yellow/25">
             <Play size={24} fill="currentColor" aria-hidden="true" />

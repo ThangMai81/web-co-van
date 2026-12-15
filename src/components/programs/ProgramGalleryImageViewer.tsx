@@ -181,14 +181,14 @@ export default function ProgramGalleryImageViewer({
               target="_blank"
               rel="noreferrer"
               aria-label={`Mở ảnh gốc ${activeIndex + 1} của chương trình ${programTitle} trong thẻ mới`}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-white/25 px-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-white/25 px-3 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
             >
               Ảnh gốc
             </a>
             <button
               ref={closeButtonRef}
               type="button"
-              className="min-h-11 shrink-0 rounded-lg border border-white/30 px-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+              className="min-h-11 shrink-0 rounded-lg border border-white/30 px-3 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
               onClick={onClose}
             >
               Đóng
@@ -225,7 +225,7 @@ export default function ProgramGalleryImageViewer({
                 disabled={activeIndex === 0}
                 aria-label={activeIndex === 0 ? "Ảnh trước (đang ở ảnh đầu tiên)" : `Ảnh trước: ảnh ${activeIndex} trên ${images.length}`}
                 onClick={() => onSelect(activeIndex - 1)}
-                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45"
+                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45"
               >
                 Ảnh trước
               </button>
@@ -245,7 +245,7 @@ export default function ProgramGalleryImageViewer({
                 disabled={activeIndex === images.length - 1}
                 aria-label={activeIndex === images.length - 1 ? "Ảnh tiếp (đang ở ảnh cuối cùng)" : `Ảnh tiếp: ảnh ${activeIndex + 2} trên ${images.length}`}
                 onClick={() => onSelect(activeIndex + 1)}
-                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45"
+                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45"
               >
                 Ảnh tiếp
               </button>

@@ -84,7 +84,7 @@ export function DetailSectionNav({
                 href={`#${item.id}`}
                 data-nav-id={item.id}
                 aria-current={active ? "location" : undefined}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
+                className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-all duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
                   active
                     ? "border-yellow bg-yellow text-blue shadow-md shadow-yellow/30"
                     : "border-blue/15 bg-white text-blue hover:border-yellow hover:bg-yellow/10"

@@ -135,7 +135,7 @@ export function ForgotPassword() {
                       />
                     </svg>
                   </div>
-                  <h1 ref={sentHeadingRef} tabIndex={-1} id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue focus:outline-none">
+                  <h1 ref={sentHeadingRef} tabIndex={-1} id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue focus:outline-hidden">
                     Kiểm tra email của bạn
                   </h1>
                   <p className="text-sm text-blue/70">
@@ -154,7 +154,7 @@ export function ForgotPassword() {
                       focusAfterSwap.current = true;
                       setSent(false);
                     }}
-                    className="mt-4 text-sm font-bold text-blue underline underline-offset-2 hover:text-[#8a6300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+                    className="mt-4 text-sm font-bold text-blue underline underline-offset-2 hover:text-[#8a6300] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
                   >
                     Nhập sai email? Dùng email khác
                   </button>
@@ -183,7 +183,7 @@ export function ForgotPassword() {
                         onChange={(e) => setEmail(e.target.value)}
                         required
                         placeholder="ban@email.com"
-                        className={`${motion.input} rounded-xl border border-blue/15 bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
+                        className={`${motion.input} rounded-xl border border-blue/15 bg-cream/40 px-3.5 py-2.5 text-sm text-blue outline-none focus-visible:outline-hidden transition focus:border-yellow focus:bg-white focus:ring-4 focus:ring-yellow/20`}
                       />
                     </label>
 

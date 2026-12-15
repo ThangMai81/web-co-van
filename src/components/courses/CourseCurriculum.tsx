@@ -295,7 +295,7 @@ export default function CourseCurriculum({
                 type="button"
                 aria-pressed={formatFilter === option.value}
                 onClick={() => setFormatFilter(option.value)}
-                className={`min-h-10 rounded-full border px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${formatFilter === option.value ? "border-blue bg-blue text-white" : "border-blue/20 bg-white text-blue hover:border-yellow hover:bg-yellow/10"}`}
+                className={`min-h-10 rounded-full border px-4 py-2 text-sm font-bold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${formatFilter === option.value ? "border-blue bg-blue text-white" : "border-blue/20 bg-white text-blue hover:border-yellow hover:bg-yellow/10"}`}
               >
                 {option.label} ({option.count})
               </button>

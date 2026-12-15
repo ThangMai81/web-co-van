@@ -134,7 +134,7 @@ export default function CourseReviews({
               id={`course-review-rating-${courseId}`}
               value={rating}
               onChange={(e) => setRating(Number(e.target.value))}
-              className="rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-2 text-sm font-bold text-blue outline-none focus:border-blue"
+              className="rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-2 text-sm font-bold text-blue outline-none focus-visible:outline-hidden focus:border-blue"
             >
               {[5, 4, 3, 2, 1].map((n) => (
                 // aria-label: trình đọc màn hình đọc "5 sao, Xuất sắc" thay vì "ngôi sao đen" 5 lần.
@@ -151,7 +151,7 @@ export default function CourseReviews({
             aria-label="Nội dung đánh giá"
             placeholder="Chia sẻ cảm nhận của bạn về khóa học này…"
             rows={3}
-            className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 p-3 text-sm font-medium text-blue outline-none focus:border-blue"
+            className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 p-3 text-sm font-medium text-blue outline-none focus-visible:outline-hidden focus:border-blue"
           />
           {error && (
             <p role="alert" className="mt-2 text-sm font-bold text-red-700">{error}</p>

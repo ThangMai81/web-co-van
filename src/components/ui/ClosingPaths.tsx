@@ -79,7 +79,7 @@ export function ClosingPaths({
                 </span>
               </>
             );
-            const cls = `${styles.card} group flex h-full items-start gap-4 rounded-2xl border border-blue/10 bg-white p-5 shadow-sm shadow-blue/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2`;
+            const cls = `${styles.card} group flex h-full items-start gap-4 rounded-2xl border border-blue/10 bg-white p-5 shadow-sm shadow-blue/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2`;
             return (
               <li key={item.title} className="h-full">
                 <Reveal direction="up" delay={120 + i * 90}>

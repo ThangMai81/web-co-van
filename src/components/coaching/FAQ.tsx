@@ -95,7 +95,7 @@ export function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : i)}
-                    className="flex w-full items-center gap-4 px-5 py-5 text-left font-bold text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue sm:px-6"
+                    className="flex w-full items-center gap-4 px-5 py-5 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue sm:px-6"
                   >
                     <span
                       aria-hidden="true"

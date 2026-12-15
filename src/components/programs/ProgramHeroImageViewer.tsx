@@ -33,7 +33,7 @@ const MAX_SCALE = 8;
 const PAN_STEP = 72;
 
 const controlClassName =
-  "flex h-11 w-11 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-lg font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45";
+  "flex h-11 w-11 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-lg font-bold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45";
 
 function InteractiveProgramHeroImageViewer({
   src,
@@ -337,7 +337,7 @@ function InteractiveProgramHeroImageViewer({
           <button
             ref={closeButtonRef}
             type="button"
-            className="min-h-11 shrink-0 rounded-lg border border-white/30 px-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+            className="min-h-11 shrink-0 rounded-lg border border-white/30 px-3 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
             onClick={closeViewer}
           >
             Đóng
@@ -430,7 +430,7 @@ function InteractiveProgramHeroImageViewer({
         }
         title={viewerUnavailable ? "Trình xem ảnh hiện không khả dụng" : "Phóng to ảnh"}
         disabled={viewerUnavailable}
-        className="absolute inset-0 h-full w-full cursor-zoom-in rounded-2xl focus-visible:z-20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-yellow disabled:cursor-default"
+        className="absolute inset-0 h-full w-full cursor-zoom-in rounded-2xl focus-visible:z-20 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-yellow disabled:cursor-default"
         onClick={() => {
           setImageLoaded(false);
           setImageFailed(false);

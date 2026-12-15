@@ -59,7 +59,7 @@ export function JourneyInside() {
               </p>
               <Link
                 href="/programs/kinabalu-gap-go-chinh-minh"
-                className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/60 px-4 py-2 text-sm font-bold text-white transition-colors hover:border-yellow hover:bg-yellow hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow md:mt-6"
+                className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/60 px-4 py-2 text-sm font-bold text-white transition-colors hover:border-yellow hover:bg-yellow hover:text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow md:mt-6"
               >
                 Xem hành trình
                 <ArrowRight size={16} aria-hidden="true" />

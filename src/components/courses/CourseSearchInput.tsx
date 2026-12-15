@@ -54,7 +54,7 @@ export default function CourseSearchInput({
           if (!e.target.value && search) handleSearch("");
         }}
         placeholder="Tìm khóa học…"
-        className="min-w-0 flex-1 self-stretch bg-transparent text-sm font-medium text-blue outline-none placeholder:text-blue/40 sm:w-auto sm:flex-1 lg:w-52 lg:flex-none"
+        className="min-w-0 flex-1 self-stretch bg-transparent text-sm font-medium text-blue outline-none focus-visible:outline-hidden placeholder:text-blue/40 sm:w-auto sm:flex-1 lg:w-52 lg:flex-none"
       />
     </form>
   );

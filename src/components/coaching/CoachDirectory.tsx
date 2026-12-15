@@ -581,7 +581,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         <label htmlFor="coach-directory-search" className="sr-only">Tìm người đồng hành theo tên hoặc lĩnh vực</label>
         <div className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white px-4 text-blue shadow-sm transition focus-within:border-yellow focus-within:ring-2 focus-within:ring-yellow/40">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-blue/70" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
-          <input id="coach-directory-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Tìm theo tên, lĩnh vực hoặc điều bạn đang quan tâm" className="min-w-0 flex-1 py-3 bg-transparent text-sm outline-none placeholder:text-blue/45" />
+          <input id="coach-directory-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Tìm theo tên, lĩnh vực hoặc điều bạn đang quan tâm" className="min-w-0 flex-1 py-3 bg-transparent text-sm outline-none focus-visible:outline-hidden placeholder:text-blue/45" />
           {searchQuery && <button type="button" onClick={() => setSearchQuery("")} className="min-h-8 shrink-0 rounded-full px-3 py-1 text-xs font-semibold text-blue/70 transition hover:bg-blue/5 hover:text-blue">Xóa</button>}
         </div>
       </div>

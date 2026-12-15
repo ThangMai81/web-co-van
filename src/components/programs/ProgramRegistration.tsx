@@ -124,7 +124,7 @@ export default function ProgramRegistration({
           {registration.contactPhone ? (
             <a
               href={telHref(registration.contactPhone)}
-              className="inline-flex min-h-11 items-center rounded-full bg-yellow px-8 py-3 font-bold text-blue transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
+              className="inline-flex min-h-11 items-center rounded-full bg-yellow px-8 py-3 font-bold text-blue transition hover:brightness-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
             >
               {isClosed ? "Gọi hỏi đợt tiếp theo" : "Gọi để đăng ký"}
             </a>
@@ -136,7 +136,7 @@ export default function ProgramRegistration({
           {/* Cách không cần gọi điện (máy tính, hoặc khách ngại gọi): để lại thông tin ở form liên hệ trang chủ. */}
           <Link
             href={contactHref({ concern: "chuyen_di_trai_nghiem", askAbout: `chương trình ${title}` })}
-            className="inline-flex min-h-11 items-center justify-center text-balance rounded-full border border-white/30 px-6 py-3 text-center text-sm font-bold text-white transition hover:border-yellow hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
+            className="inline-flex min-h-11 items-center justify-center text-balance rounded-full border border-white/30 px-6 py-3 text-center text-sm font-bold text-white transition hover:border-yellow hover:text-yellow focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
           >
             {isClosed ? "Nhận thông báo đợt tiếp theo" : "Để lại thông tin, chúng tôi gọi lại"}
           </Link>

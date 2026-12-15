@@ -106,14 +106,14 @@ export default function ProgramHero({
               {program.registration?.isOpen && (
                 <a
                   href="#program-registration"
-                  className="inline-flex min-h-12 items-center rounded-full bg-yellow px-7 py-3 font-bold text-blue shadow-lg shadow-yellow/20 transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue motion-reduce:transform-none"
+                  className="inline-flex min-h-12 items-center rounded-full bg-yellow px-7 py-3 font-bold text-blue shadow-lg shadow-yellow/20 transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue motion-reduce:transform-none"
                 >
                   Đăng ký tham gia
                 </a>
               )}
               <a
                 href={nextTone === "cream" ? "#program-content" : "#program-highlights"}
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-yellow hover:text-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-yellow hover:text-yellow focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
               >
                 Khám phá chương trình
                 <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" aria-hidden="true" />

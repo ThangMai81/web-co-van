@@ -81,7 +81,7 @@ export default function CourseGallery({
             type="button"
             onClick={() => open(i)}
             aria-label={`Xem lớn: ${item.alt}`}
-            className={`group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 ${
+            className={`group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue/15 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 ${
               item.kind === "poster" ? "border-yellow/60 bg-blue p-2" : "border-blue/10 bg-blue/5"
             }`}
           >

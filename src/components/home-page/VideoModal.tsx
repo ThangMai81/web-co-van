@@ -216,7 +216,7 @@ export default function VideoModal({
         type="button"
         onClick={closeDialog}
         aria-label="Đóng video"
-        className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+        className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
       >
         <X size={20} />
       </button>

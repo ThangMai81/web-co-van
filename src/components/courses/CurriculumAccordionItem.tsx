@@ -107,7 +107,7 @@ export default function CurriculumAccordionItem({
         aria-expanded={isOpen}
         aria-controls={regionId}
         onClick={onToggle}
-        className="relative flex w-full cursor-pointer items-center justify-between bg-blue/5 py-3 pl-5 pr-12 text-left font-bold text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue"
+        className="relative flex w-full cursor-pointer items-center justify-between bg-blue/5 py-3 pl-5 pr-12 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue"
       >
         {summary}
         <span
