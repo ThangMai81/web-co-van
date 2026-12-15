@@ -215,11 +215,12 @@ export function WhySection() {
 
           <h2
             id="why-sunshine-heading"
-            className={`${styles.rise} font-display text-4xl font-bold leading-[1.1] text-white md:text-5xl`}
+            className={`${styles.rise} font-display text-[min(2.25rem,9.6vw)] font-bold leading-[1.1] text-white md:text-5xl`}
             style={{ "--d": "120ms" } as CSSProperties}
           >
             Vì sao chọn{" "}
-            <span className={styles.highlight}>Sunshine Center</span>?
+            {/* \u2060 (nối từ): dấu "?" luôn đi liền chữ, không rơi xuống dòng riêng. */}
+            <span className={styles.highlight}>Sunshine Center</span>{"\u2060?"}
           </h2>
 
           <p

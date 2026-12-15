@@ -70,11 +70,13 @@
   transform: none;
 }
 
-/* Chữ vàng trong tiêu đề: gạch chân vẽ ra */
+/* Chữ vàng trong tiêu đề: gạch chân vẽ ra.
+   inline-block: vẫn giữ "Sunshine Center" liền một dòng khi đủ chỗ, nhưng tự xuống dòng bên trong
+   khi màn quá hẹp (320px) hoặc người dùng tăng khoảng cách chữ — trước đây nowrap đẩy cả cột tràn ra ngoài. */
 .highlight {
   position: relative;
+  display: inline-block;
   color: var(--color-yellow);
-  white-space: nowrap;
 }
 
 .highlight::after {
