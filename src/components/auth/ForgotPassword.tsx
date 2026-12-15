@@ -124,7 +124,7 @@ export function ForgotPassword() {
                       />
                     </svg>
                   </div>
-                  <h1 className="mb-2 font-display text-xl font-bold text-blue">
+                  <h1 id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue">
                     Kiểm tra email của bạn
                   </h1>
                   <p className="text-sm text-blue/70">
@@ -148,7 +148,7 @@ export function ForgotPassword() {
                 </div>
               ) : (
                 <>
-                  <h1 className="mb-2 font-display text-xl font-bold text-blue">
+                  <h1 id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue">
                     Quên mật khẩu?
                   </h1>
                   <p className="mb-5 text-sm text-blue/70">

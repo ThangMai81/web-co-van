@@ -268,7 +268,7 @@ export function SignIn() {
                 </button>
               </div>
 
-              <h1 key={mode} className={`${styles.heading} mb-3 font-display text-xl font-bold text-blue`}>
+              <h1 id="noi-dung" key={mode} className={`${styles.heading} mb-3 font-display text-xl font-bold text-blue`}>
                 {mode === "login" ? "Chào mừng trở lại" : "Tạo tài khoản mới"}
               </h1>
 

@@ -124,7 +124,7 @@ export function ResetPassword({ token }: { token: string }) {
             >
               {success ? (
                 <div className={`${motion.successIn} py-2 text-center`}>
-                  <h1 className="mb-2 font-display text-xl font-bold text-blue">
+                  <h1 id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue">
                     Thành công!
                   </h1>
                   <p className="text-sm text-blue/70">
@@ -134,7 +134,7 @@ export function ResetPassword({ token }: { token: string }) {
                 </div>
               ) : (
                 <>
-                  <h1 className="mb-2 font-display text-xl font-bold text-blue">
+                  <h1 id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue">
                     Đặt mật khẩu mới
                   </h1>
                   <p className="mb-5 text-sm text-blue/70">
