@@ -201,7 +201,7 @@ export default async function CoachProfilePage({
           <div data-cd-reveal className={`${m.reveal} mb-10 max-w-3xl`}>
             <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Thông tin phiên khai vấn</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-blue md:text-5xl">Một phiên cùng {coach.name.split(" ").slice(-1)[0]}</h2>
-            <p className="mt-4 leading-7 text-blue/70">Phí và thời gian được hiển thị trước để bạn chủ động sắp xếp. Các hồ sơ minh hoạ cần được Sunshine Center xác nhận trước khi nhận đăng ký thật.</p>
+            <p className="mt-4 leading-7 text-blue/70">{coach.isDemo || coach.detailsNeedConfirmation ? "Phí và thời gian được hiển thị trước để bạn chủ động sắp xếp. Các hồ sơ minh hoạ cần được Sunshine Center xác nhận trước khi nhận đăng ký thật." : "Phí và khung giờ dưới đây giúp bạn chủ động sắp xếp. Sau khi bạn gửi yêu cầu, Sunshine Center sẽ gọi lại để chốt lịch phù hợp."}</p>
           </div>
 
           <div className="grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
