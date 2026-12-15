@@ -243,7 +243,7 @@ export default async function CoachProfilePage({
               </div>
               <div className="mt-7 grid gap-4 border-t border-blue/10 pt-6 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-blue/70">Kiểm tra email & xác nhận</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-blue/70">Phản hồi & xác nhận lịch</p>
                   <p className="mt-2 font-semibold text-blue">{coach.responseTime}</p>
                 </div>
                 <div>
