@@ -62,8 +62,9 @@ function wait(ms: number) {
 
 // Back-end vừa hỏng hẳn (đã hết lượt thử ~40–55 giây): trong ít giây sau, các lượt gọi cùng đường dẫn báo lỗi ngay
 // thay vì thử lại từ đầu. Một request gọi lần lượt generateMetadata rồi nội dung trang, nên trước đây khách chờ
-// hai vòng (~80 giây) mới thấy trang lỗi; nay một vòng.
-const RECENT_FAILURE_MS = 15_000;
+// hai vòng (~80 giây) mới thấy trang lỗi; nay một vòng. Chỉ nhớ 5 giây: đủ cho các lượt gọi trong cùng request,
+// và đã hết hạn khi trang lỗi tự thử lại (sớm nhất sau 6 giây, xem DetailRouteUnavailable).
+const RECENT_FAILURE_MS = 5_000;
 const recentFailures = new Map<string, { at: number; error: unknown }>();
 
 function rememberFailure(endpoint: string, error: unknown) {
