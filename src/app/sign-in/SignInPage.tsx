@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
-import { saveSession } from "@/lib/auth";
+import { COOKIE_BLOCKED_MESSAGE, confirmLogin } from "@/lib/auth";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import styles from "./SignIn.module.css";
 import { friendlyError } from "@/lib/friendlyError";
@@ -63,11 +63,15 @@ export function SignIn() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Đăng nhập Google thất bại");
 
-      saveSession(data.user);
+      await confirmLogin(data.user);
       setSuccess(true);
       setTimeout(() => router.push(returnPath()), 1200);
     } catch (err) {
-      setFormError("Không thể đăng nhập bằng Google. Vui lòng thử lại.");
+      setFormError(
+        err instanceof Error && err.message === COOKIE_BLOCKED_MESSAGE
+          ? COOKIE_BLOCKED_MESSAGE
+          : "Không thể đăng nhập bằng Google. Vui lòng thử lại.",
+      );
     } finally {
       setLoading(false);
     }
@@ -111,13 +115,14 @@ export function SignIn() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Đăng ký thất bại");
 
-        saveSession(data.user);
+        await confirmLogin(data.user);
         setSuccess(true);
         setTimeout(() => router.push(returnPath()), 1200);
       } catch (err) {
         const message = friendlyError(err, "Đăng ký thất bại");
         // Lỗi về mật khẩu hiện dưới ô mật khẩu; còn lại (email trùng, mất mạng…) dưới ô email.
-        setFieldErrors(/mật khẩu/i.test(message) ? { password: message } : { email: message });
+        if (message === COOKIE_BLOCKED_MESSAGE) setFormError(message);
+        else setFieldErrors(/mật khẩu/i.test(message) ? { password: message } : { email: message });
       } finally {
         setLoading(false);
       }
@@ -137,13 +142,13 @@ export function SignIn() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Đăng nhập thất bại");
 
-        saveSession(data.user);
+        await confirmLogin(data.user);
         setSuccess(true);
         setTimeout(() => router.push(returnPath()), 1200);
       } catch (err) {
-        setFieldErrors({
-          password: friendlyError(err, "Đăng nhập thất bại"),
-        });
+        const message = friendlyError(err, "Đăng nhập thất bại");
+        if (message === COOKIE_BLOCKED_MESSAGE) setFormError(message);
+        else setFieldErrors({ password: message });
       } finally {
         setLoading(false);
       }

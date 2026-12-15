@@ -33,6 +33,31 @@ export function saveSession(user: StoredUser) {
   window.dispatchEvent(new Event("authchange"));
 }
 
+// FE và BE đang ở hai tên miền con của onrender.com (thuộc Public Suffix List) → cookie đăng nhập là cookie
+// "bên thứ ba"; Safari/iPhone và trình duyệt chặn cookie bên thứ ba sẽ bỏ nó → vừa đăng nhập xong đã bị đăng xuất
+// âm thầm. Sau khi đăng nhập, hỏi lại backend: nếu phiên không được giữ thì báo rõ cho khách thay vì chuyển trang.
+export const COOKIE_BLOCKED_MESSAGE =
+  "Đăng nhập đúng nhưng trình duyệt đang chặn cookie nên không giữ được phiên (thường gặp trên Safari/iPhone). Hãy thử trình duyệt khác như Chrome, hoặc tắt chặn theo dõi chéo trang trong cài đặt Safari. Cần hỗ trợ: 0935 626 186.";
+
+export async function confirmLogin(user: StoredUser) {
+  saveSession(user);
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/session`, {
+      credentials: "include",
+      cache: "no-store",
+    });
+    // Không chắc chắn (backend lỗi tạm thời) → coi như ổn, không chặn khách.
+    if (!res.ok) return;
+    const data: { user: StoredUser | null } = await res.json();
+    if (data.user) return;
+  } catch {
+    return;
+  }
+  localStorage.removeItem(USER_KEY);
+  window.dispatchEvent(new Event("authchange"));
+  throw new Error(COOKIE_BLOCKED_MESSAGE);
+}
+
 export function getStoredUser(): StoredUser | null {
   if (typeof window === "undefined") return null;
   const raw = localStorage.getItem(USER_KEY);
