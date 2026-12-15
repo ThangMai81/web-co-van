@@ -25,7 +25,7 @@ export function SiteHeader() {
   const user = useStoredUser();
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const menuCloseRef = useRef<HTMLButtonElement>(null);
-  const menuPanelRef = useRef<HTMLElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -217,7 +217,7 @@ export function SiteHeader() {
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <nav
+        <div
           ref={menuPanelRef}
           id="mobile-navigation"
           role="dialog"
@@ -295,7 +295,7 @@ export function SiteHeader() {
               </Link>
             )}
           </div>
-        </nav>
+        </div>
       </div>
     </>
   );
