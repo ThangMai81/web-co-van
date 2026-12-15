@@ -111,6 +111,20 @@
   clip-path: inset(100% 0 0 0 round 1rem);
 }
 
+/* sddefault.jpg của YouTube là 4:3 với viền đen 12,5% trên và 12,5% dưới quanh khung hình 16:9.
+   Khung ảnh cao 4/3 thẻ và lùi lên 1/6: phần nhìn thấy luôn là khung hình thật, phủ kín thẻ ở mọi tỉ lệ
+   (thẻ 16:9 hiển thị y như cũ; thẻ nổi bật gần 4:3 không còn dải đen). */
+.letterboxCrop {
+  position: absolute;
+  inset: -16.6667% 0;
+}
+
+/* Ảnh HD maxresdefault đã là 16:9 không viền: khung bằng đúng thẻ */
+.thumbFrame {
+  position: absolute;
+  inset: 0;
+}
+
 .thumbImg {
   transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
   transform: scale(1.18);

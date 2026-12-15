@@ -41,6 +41,8 @@ export function VideoGallery() {
   const videos = loadedVideos ?? [];
   const [activeVideo, setActiveVideo] = useState<Video | null>(null);
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
+  // Video không có ảnh HD (maxresdefault trả 404) → thẻ nổi bật quay về sddefault.
+  const [missingHdThumbs, setMissingHdThumbs] = useState<ReadonlySet<string>>(() => new Set());
   const activeTriggerRef = useRef<HTMLButtonElement | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const closeVideo = useCallback(() => setActiveVideo(null), []);
@@ -118,6 +120,8 @@ export function VideoGallery() {
             const featured = index === 0;
             const span = lgSpan(index, videos.length);
             const tall = featured && videos.length >= 5;
+            // Thẻ nổi bật rộng ~620px: dùng ảnh HD 1280×720 (16:9, không viền đen) cho nét; sddefault chỉ 640px.
+            const hdThumb = featured && !missingHdThumbs.has(v.youtubeId);
             return (
               <button
                 key={v._id}
@@ -135,15 +139,28 @@ export function VideoGallery() {
                 style={{ "--d": `${200 + index * 120}ms`, "--lg-span": span } as CSSProperties}
               >
                 <div data-video-thumbnail className={styles.thumb}>
-                  {/* Ảnh thumbnail YouTube có sẵn miễn phí theo đúng video ID, không cần tự upload riêng */}
-                  <Image
-                    src={`https://i.ytimg.com/vi/${v.youtubeId}/sddefault.jpg`}
-                    // Tên video đã là chữ trong nút: alt rỗng để máy đọc màn hình không đọc tên 2 lần.
-                    alt=""
-                    fill
-                    sizes={featured ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
-                    className={`${styles.thumbImg} object-cover`}
-                  />
+                  {/* Ảnh thumbnail YouTube có sẵn miễn phí theo đúng video ID, không cần tự upload riêng.
+                      sddefault là ảnh 4:3 có viền đen trên/dưới (video 16:9): khung bọc cao thêm 1/3 để viền đen
+                      luôn nằm ngoài vùng hiển thị — thẻ nổi bật cao hơn 16:9 nên trước đây lộ dải đen phía trên. */}
+                  <span aria-hidden="true" className={hdThumb ? styles.thumbFrame : styles.letterboxCrop}>
+                    <Image
+                      src={`https://i.ytimg.com/vi/${v.youtubeId}/${hdThumb ? "maxresdefault" : "sddefault"}.jpg`}
+                      onError={hdThumb ? () => setMissingHdThumbs((prev) => new Set(prev).add(v.youtubeId)) : undefined}
+                      // Tên video đã là chữ trong nút: alt rỗng để máy đọc màn hình không đọc tên 2 lần.
+                      alt=""
+                      fill
+                      // Khớp bố cục thật: điện thoại 2 cột (chỉ thẻ nổi bật và thẻ toàn hàng trải hết bề ngang),
+                      // 640–1023px mỗi thẻ 1/2, từ 1024px thẻ nổi bật 1/2, thẻ toàn hàng 4/4, còn lại 1/4.
+                      sizes={
+                        featured
+                          ? "(min-width: 640px) 50vw, 100vw"
+                          : span === 4
+                            ? "(min-width: 1024px) 100vw, (min-width: 640px) 50vw, 100vw"
+                            : "(min-width: 1024px) 25vw, 50vw"
+                      }
+                      className={`${styles.thumbImg} object-cover`}
+                    />
+                  </span>
                   <span aria-hidden="true" className={styles.shade} />
                   {v.durationLabel && (
                     <span className={styles.duration}>{v.durationLabel}</span>
