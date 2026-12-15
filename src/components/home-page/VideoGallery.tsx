@@ -43,7 +43,8 @@ export function VideoGallery() {
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
   // Video không có ảnh HD (maxresdefault trả 404) → thẻ nổi bật quay về sddefault.
   const [missingHdThumbs, setMissingHdThumbs] = useState<ReadonlySet<string>>(() => new Set());
-  const activeTriggerRef = useRef<HTMLButtonElement | null>(null);
+  // Thẻ đã mở video — giữ trong state (không đọc ref lúc render) để trả focus khi đóng.
+  const [activeTrigger, setActiveTrigger] = useState<HTMLButtonElement | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const closeVideo = useCallback(() => setActiveVideo(null), []);
 
@@ -130,7 +131,7 @@ export function VideoGallery() {
                 // Đọc theo thứ tự tự nhiên (tên → nơi → thời lượng) thay vì thứ tự hiển thị "00:25 Nổi bật Trại hè 2026…".
                 aria-label={`Phát video: ${v.title}${v.place ? `, ${v.place}` : ""}${v.durationLabel ? `, dài ${v.durationLabel}` : ""}`}
                 onClick={(event) => {
-                  activeTriggerRef.current = event.currentTarget;
+                  setActiveTrigger(event.currentTarget);
                   const thumbnail = event.currentTarget.querySelector<HTMLElement>("[data-video-thumbnail]");
                   setOriginRect(thumbnail?.getBoundingClientRect() ?? null);
                   setActiveVideo(v);
@@ -204,7 +205,7 @@ export function VideoGallery() {
         <VideoModal
           video={activeVideo}
           originRect={originRect}
-          returnFocusElement={activeTriggerRef.current}
+          returnFocusElement={activeTrigger}
           onClose={closeVideo}
         />
       )}

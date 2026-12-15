@@ -22,7 +22,12 @@ export default function CurriculumAccordionItem({
   const panelRef = useRef<HTMLDivElement>(null);
   const animFrameRef = useRef<number | null>(null);
   const isOpenRef = useRef(isOpen);
-  isOpenRef.current = isOpen;
+
+  // Callback rAF/transitionend của effect dưới đọc trạng thái mở mới nhất. Gán sau commit,
+  // đặt TRƯỚC effect chính để trong cùng lần commit giá trị đã mới khi effect chính chạy.
+  useLayoutEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
 
   useLayoutEffect(() => {
     const panel = panelRef.current;
