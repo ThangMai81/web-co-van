@@ -154,7 +154,7 @@ export default function CourseReviews({
             className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 p-3 text-sm font-medium text-blue outline-none focus:border-blue"
           />
           {error && (
-            <p role="alert" className="mt-2 text-sm font-bold text-red-500">{error}</p>
+            <p role="alert" className="mt-2 text-sm font-bold text-red-700">{error}</p>
           )}
           <button
             type="submit"

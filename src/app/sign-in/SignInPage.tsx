@@ -292,7 +292,7 @@ export function SignIn() {
               )}
 
               {formError && (
-                <p role="alert" className="mb-3 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs text-red-600">
+                <p role="alert" className="mb-3 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs text-red-700">
                   {formError}
                 </p>
               )}
@@ -477,7 +477,7 @@ function Field({
         )}
       </span>
       {error && (
-        <span id={errorId} className="flex items-center gap-1 text-[11px] text-red-500">
+        <span id={errorId} className="flex items-center gap-1 text-[11px] text-red-700">
           <span className="flex h-3.5 w-3.5 flex-shrink-0 items-center justify-center rounded-full bg-red-500/10">
             <svg width="7" height="7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
