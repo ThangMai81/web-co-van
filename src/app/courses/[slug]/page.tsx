@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { siteUrl } from "@/lib/siteUrl";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
+import { shareImage } from "@/lib/shareImage";
 
 export async function generateMetadata({
   params,
@@ -20,7 +21,7 @@ export async function generateMetadata({
     const description = metaDescription(
       course.description || course.slogan || detail?.descriptionBullets.join(" "),
     );
-    const image = getCourseDisplayImage({ slug, title: course.title, thumbnail: detail?.thumbnail });
+    const image = shareImage(getCourseDisplayImage({ slug, title: course.title, thumbnail: detail?.thumbnail }));
     return {
       title: course.title,
       description,
