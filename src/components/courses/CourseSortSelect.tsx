@@ -68,6 +68,8 @@ export default function CourseSortSelect({
         className="flex min-h-11 w-full items-center justify-between gap-2 rounded-full border-2 border-blue bg-blue px-4 py-2.5 text-sm font-bold text-white transition-colors duration-150 hover:bg-blue/90 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:w-auto sm:justify-start"
       >
         <ArrowUpDown size={15} />
+        {/* Máy đọc màn hình: "Sắp xếp: Mới nhất" thay vì chỉ "Mới nhất" (không rõ nút để làm gì). */}
+        <span className="sr-only">Sắp xếp: </span>
         {current.label}
         <ChevronDown size={15} />
       </button>
@@ -81,6 +83,8 @@ export default function CourseSortSelect({
             <button
               key={opt.value}
               type="button"
+              // Lựa chọn đang áp dụng chỉ khác màu nền: aria-current để máy đọc màn hình báo "hiện tại".
+              aria-current={current.value === opt.value ? "true" : undefined}
               onClick={() => {
                 setOpen(false);
                 router.push(buildHref(opt.value), { scroll: false });

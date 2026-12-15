@@ -68,6 +68,8 @@ export default function ProgramSortSelect({
         className="flex items-center gap-2 rounded-full border-2 border-blue bg-blue px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
       >
         <ArrowUpDown size={15} />
+        {/* Máy đọc màn hình: "Sắp xếp: Mới nhất" thay vì chỉ "Mới nhất" (không rõ nút để làm gì). */}
+        <span className="sr-only">Sắp xếp: </span>
         {current.label}
         <ChevronDown
           size={15}
@@ -81,6 +83,8 @@ export default function ProgramSortSelect({
             <button
               key={opt.value}
               type="button"
+              // Lựa chọn đang áp dụng chỉ khác màu nền: aria-current để máy đọc màn hình báo "hiện tại".
+              aria-current={current.value === opt.value ? "true" : undefined}
               onClick={() => {
                 setOpen(false);
                 router.push(buildHref(opt.value), { scroll: false });
