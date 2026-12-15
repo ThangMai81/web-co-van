@@ -1,5 +1,4 @@
 import { siteUrl } from "@/lib/siteUrl";
-import type { ProgramRegistration } from "@/types/program";
 
 type ProgramEventFields = {
   slug: string;
@@ -9,26 +8,7 @@ type ProgramEventFields = {
   location?: string;
   format?: string;
   status?: string;
-  registration?: ProgramRegistration;
 };
-
-/**
- * schema.org Offer khi đang mở đăng ký và có giá (0 = miễn phí): Google hiển thị giá vé trong kết quả sự kiện.
- * Hết chỗ → SoldOut; hạn đăng ký → validThrough.
- */
-function registrationOffer(registration: ProgramRegistration | undefined, url: string) {
-  if (!registration?.isOpen || typeof registration.price !== "number") return null;
-  const { seatsTotal, seatsTaken = 0, deadline } = registration;
-  const soldOut = typeof seatsTotal === "number" && seatsTotal > 0 && seatsTaken >= seatsTotal;
-  return {
-    "@type": "Offer",
-    url,
-    price: registration.price,
-    priceCurrency: "VND",
-    availability: soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-    ...(deadline ? { validThrough: deadline } : {}),
-  };
-}
 
 /** "Khu du lịch sinh thái Ba Vì, Hà Nội" -> PostalAddress { addressLocality: "Hà Nội", addressCountry: "VN" }. */
 function postalAddress(location: string) {
@@ -60,7 +40,6 @@ export function programEventSchema(program: ProgramEventFields, image: string) {
   const base = siteUrl();
   const url = `${base}/programs/${program.slug}`;
   const online = program.format === "online";
-  const offer = registrationOffer(program.registration, url);
   return {
     "@context": "https://schema.org",
     "@type": "Event",
@@ -78,6 +57,5 @@ export function programEventSchema(program: ProgramEventFields, image: string) {
     image: [image.startsWith("http") ? image : `${base}${image}`],
     url,
     organizer: { "@type": "Organization", "@id": `${base}/#organization`, name: "Sunshine Center", url: base },
-    ...(offer ? { offers: offer } : {}),
   };
 }
