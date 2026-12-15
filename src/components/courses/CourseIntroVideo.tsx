@@ -59,7 +59,7 @@ export default function CourseIntroVideo({
                   type="button"
                   onClick={() => void videoRef.current?.play()}
                   aria-label="Phát video giới thiệu khóa học tại Sunshine Center"
-                  className="absolute inset-0 grid place-items-center bg-gradient-to-t from-blue/80 via-blue/20 to-transparent focus-visible:outline-none"
+                  className="absolute inset-0 grid place-items-center bg-gradient-to-t from-blue/80 via-blue/20 to-transparent focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-yellow"
                 >
                   <span className="relative grid h-20 w-20 place-items-center rounded-full bg-yellow text-blue shadow-2xl transition-transform duration-500 group-hover:scale-110">
                     <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-yellow/40 motion-reduce:animate-none" />
