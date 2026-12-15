@@ -133,9 +133,17 @@ export function ForgotPassword() {
                     khẩu. Liên kết có hiệu lực trong 15 phút.
                   </p>
                   <p className="mt-3 text-xs text-blue/70">
-                    Không thấy email? Kiểm tra thêm mục Spam/Quảng cáo trong hộp
-                    thư.
+                    Thư gửi từ &ldquo;Sunshine Center&rdquo;. Không thấy email? Kiểm tra
+                    thêm mục Spam/Quảng cáo trong hộp thư.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="mt-4 text-sm font-bold text-blue underline underline-offset-2 hover:text-[#8a6300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+                  >
+                    Nhập sai email? Dùng email khác
+                  </button>
+                  <p className="mt-1 text-xs text-blue/60">Mỗi email chỉ gửi lại được sau 1 phút.</p>
                 </div>
               ) : (
                 <>
