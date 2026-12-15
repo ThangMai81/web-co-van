@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 
 /** Ngày khởi hành chuyến leo núi #3 (giờ Việt Nam) — trùng với ngày đang hiển thị trên site. */
 export const DEPARTURE = new Date("2026-12-03T00:00:00+07:00").getTime();
+/** Hết ngày về của chuyến (3 Th12 — 8 Th12, 2026): sau mốc này chuyến đã kết thúc, không còn "đang đi". */
+export const RETURN_END = new Date("2026-12-08T23:59:59+07:00").getTime();
 
 type Parts = { days: number; hours: number; minutes: number; seconds: number };
 
@@ -40,12 +42,15 @@ function Unit({ value, label }: { value: number; label: string }) {
 
 export function TripCountdown() {
   const [parts, setParts] = useState<Parts | null | undefined>(undefined);
+  const [returned, setReturned] = useState(false);
 
   useEffect(() => {
     let id: number | undefined;
     const update = () => {
-      const next = getParts(Date.now());
+      const now = Date.now();
+      const next = getParts(now);
       setParts(next);
+      setReturned(now > RETURN_END);
       // Đã tới giờ khởi hành: không còn gì để đếm, dừng hẳn bộ đếm mỗi giây.
       if (next === null && id !== undefined) window.clearInterval(id);
     };
@@ -62,7 +67,9 @@ export function TripCountdown() {
   if (parts === null) {
     return (
       <p className="rounded-xl border border-yellow/30 bg-white/5 px-4 py-3 text-sm font-bold text-yellow">
-        Hành trình đã khởi hành — hẹn bạn ở chuyến tiếp theo!
+        {returned
+          ? "Hành trình đã kết thúc — hẹn bạn ở chuyến tiếp theo!"
+          : "Đoàn đang trên hành trình — hẹn bạn ở chuyến tiếp theo!"}
       </p>
     );
   }
