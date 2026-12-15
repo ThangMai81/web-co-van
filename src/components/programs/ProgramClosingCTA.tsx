@@ -1,6 +1,7 @@
 import { Compass, MessageCircle, Phone } from "lucide-react";
 import { ClosingPaths } from "@/components/ui/ClosingPaths";
 import { contactHref } from "@/lib/contactHref";
+import { telHref } from "@/lib/phone";
 
 export function ProgramClosingCTA({ programTitle }: { programTitle?: string } = {}) {
   return (
@@ -26,7 +27,7 @@ export function ProgramClosingCTA({ programTitle }: { programTitle?: string } = 
           icon: Phone,
           title: "Gọi 0935 626 186",
           desc: "Trao đổi trực tiếp về lịch trình, chỗ còn trống và cách đăng ký.",
-          href: "tel:0935626186",
+          href: telHref("0935626186"),
           external: true,
         },
       ]}

@@ -1,6 +1,7 @@
 import { GraduationCap, MessageCircle, Phone } from "lucide-react";
 import { ClosingPaths } from "@/components/ui/ClosingPaths";
 import { contactHref, courseAskAbout } from "@/lib/contactHref";
+import { telHref } from "@/lib/phone";
 
 export function CourseClosingCTA({ courseTitle }: { courseTitle?: string } = {}) {
   return (
@@ -26,7 +27,7 @@ export function CourseClosingCTA({ courseTitle }: { courseTitle?: string } = {})
           icon: Phone,
           title: "Gọi 0935 626 186",
           desc: "Hỏi trực tiếp về lịch học, hình thức và cách đăng ký.",
-          href: "tel:0935626186",
+          href: telHref("0935626186"),
           external: true,
         },
       ]}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, MessageCircleQuestion, Phone } from "lucide-react";
 import { Reveal } from "@/components/animation/Reveal";
 import { contactHref } from "@/lib/contactHref";
+import { telHref } from "@/lib/phone";
 
 // Chatbot tư vấn dùng bản sao ở back-end/src/data/faq.json — sửa ở đây thì sửa cả bên đó.
 const FAQS = [
@@ -151,7 +152,7 @@ export function FAQ() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a
-                href="tel:0935626186"
+                href={telHref("0935626186")}
                 className="inline-flex items-center gap-2 rounded-full bg-yellow px-4 py-2 text-sm font-bold text-blue transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <Phone size={15} aria-hidden="true" />

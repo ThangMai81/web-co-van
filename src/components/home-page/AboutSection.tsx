@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import styles from "./AboutSection.module.css";
+import { telHref } from "@/lib/phone";
 
 const STATUS = "Đang hoạt động";
 const FOUNDED = "20/05/2025";
@@ -32,7 +33,7 @@ const COMPANY_INFO: {
   { icon: Hash, label: "Mã số thuế", value: "0402276590" },
   { icon: UserRound, label: "Người đại diện", value: "LÊ THỊ KIM YẾN" },
   { icon: MapPin, label: "Địa chỉ trụ sở & địa chỉ thuế", value: ADDRESS, wide: true },
-  { icon: Phone, label: "Điện thoại", value: "0935 626 186", href: "tel:0935626186" },
+  { icon: Phone, label: "Điện thoại", value: "0935 626 186", href: telHref("0935626186") },
   { icon: CalendarCheck, label: "Ngày hoạt động", value: FOUNDED },
   { icon: Landmark, label: "Quản lý bởi", value: "Thuế cơ sở 2 thành phố Đà Nẵng" },
   {

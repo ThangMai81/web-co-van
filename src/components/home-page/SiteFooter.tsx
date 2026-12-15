@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "@/lib/icons";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FACEBOOK_URL, YOUTUBE_URL } from "@/lib/social";
+import { telHref } from "@/lib/phone";
 
 const FOOT_LINKS = [
   { href: "/programs", label: "Chương trình" },
@@ -66,7 +67,7 @@ export function SiteFooter() {
           </p>
           <ul className="mt-6 space-y-3 text-sm text-white/80">
             <li>
-              <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="group inline-flex items-center gap-3 hover:text-yellow">
+              <a href={telHref(PHONE)} className="group inline-flex items-center gap-3 hover:text-yellow">
                 <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-yellow transition-colors group-hover:bg-yellow group-hover:text-blue">
                   <Phone size={15} aria-hidden="true" />
                 </span>

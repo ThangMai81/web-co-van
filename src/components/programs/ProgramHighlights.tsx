@@ -4,7 +4,7 @@ import ProgramStats from "./ProgramStats";
 import styles from "./ProgramHighlights.module.css";
 import revealStyles from "./ProgramHighlightsReveal.module.css";
 import ProgramHighlightsRevealWrapper from "./ProgramHighlightsRevealWrapper";
-import { formatPhone } from "@/lib/phone";
+import { formatPhone, telHref } from "@/lib/phone";
 
 const preparationSteps = [
   "Xác định điều bạn muốn ưu tiên khi cân nhắc chương trình.",
@@ -131,7 +131,7 @@ export default function ProgramHighlights({
           {validContactPhone && (
             <p className="mt-6 border-t border-white/20 pt-5 text-base leading-relaxed text-white/90">
               <a
-                href={`tel:${validContactPhone}`}
+                href={telHref(validContactPhone)}
                 className="underline decoration-yellow underline-offset-4 hover:text-yellow focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Còn câu hỏi? Gọi Sunshine Center: <span className="whitespace-nowrap font-bold">{formatPhone(validContactPhone)}</span>

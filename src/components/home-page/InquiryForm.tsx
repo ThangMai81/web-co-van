@@ -9,6 +9,7 @@ import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
 import { NAME_PATTERN, NAME_TITLE, PHONE_PATTERN, PHONE_TITLE } from "@/lib/formPatterns";
 import { viValidationProps } from "@/lib/viValidation";
+import { telHref } from "@/lib/phone";
 
 // Ngày sớm nhất được chọn (yyyy-mm-dd) theo giờ máy người dùng.
 // Chỉ tính trên trình duyệt: máy chủ Render chạy giờ UTC nên từ 0h–7h sáng giờ Việt Nam sẽ lệch một ngày,
@@ -217,7 +218,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
             ))}
           </ul>
           <a
-            href="tel:0935626186"
+            href={telHref("0935626186")}
             className="mt-6 inline-flex items-center gap-3 rounded-full border-2 border-blue/15 bg-white px-5 py-3 font-bold text-blue transition-colors hover:border-yellow"
           >
             <Phone size={16} aria-hidden="true" className="text-yellow" />

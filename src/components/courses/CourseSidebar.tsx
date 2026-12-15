@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Phone, Send } from "lucide-react";
 import type { CourseDetail } from "@/types/course";
 import { contactHref, courseAskAbout } from "@/lib/contactHref";
-import { formatPhone, telDigits } from "@/lib/phone";
+import { formatPhone, telDigits, telHref } from "@/lib/phone";
 
 const DEFAULT_PHONE = "0935 626 186";
 
@@ -31,7 +31,7 @@ export default function CourseSidebar({
     <div className="mt-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <a
-          href={`tel:${tel}`}
+          href={telHref(tel)}
           className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-yellow px-7 py-3 font-bold text-blue shadow-lg shadow-yellow/20 transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue motion-reduce:transform-none"
         >
           <Phone size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:-rotate-12" />
