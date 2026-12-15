@@ -21,8 +21,13 @@ export function Breadcrumb({
       <nav aria-label="Breadcrumb" className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-xs sm:flex-wrap sm:gap-2 sm:text-sm">
       {items.map((item, i) => {
         const isLast = i === items.length - 1;
+        // Màn hẹp (<640px) chỉ giữ cấp cha gần nhất + trang hiện tại, để tên trang không bị cắt còn "L…".
+        const hideOnNarrow = i < items.length - 2;
         return (
-          <span key={item.label} className={`flex items-center gap-1.5 sm:gap-2 ${isLast ? "min-w-0" : "shrink-0"}`}>
+          <span
+            key={item.label}
+            className={`${hideOnNarrow ? "hidden sm:flex" : "flex"} items-center gap-1.5 sm:gap-2 ${isLast ? "min-w-0" : "shrink-0"}`}
+          >
             {item.href && !isLast ? (
               <Link
                 href={item.href}
