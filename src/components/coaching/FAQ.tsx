@@ -58,7 +58,7 @@ export function FAQ() {
               id="faq-heading"
               className="font-display text-3xl font-bold leading-tight text-blue md:text-4xl"
             >
-              Những điều bạn <span className="text-yellow">muốn biết</span>
+              Những điều bạn <span className="text-[#8a6300]">muốn biết</span>
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-blue/70">
               Trước khi bắt đầu, ai cũng có vài điều băn khoăn. Đây là những câu hỏi học viên hay

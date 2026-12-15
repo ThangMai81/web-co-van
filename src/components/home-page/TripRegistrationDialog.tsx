@@ -171,7 +171,7 @@ export function TripRegistrationDialog() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-2 block text-sm font-bold text-blue">
-                    Họ và tên <span className="text-yellow">*</span>
+                    Họ và tên <span className="text-[#8a6300]" aria-hidden="true">*</span>
                   </span>
                   <input
                     autoFocus
@@ -187,7 +187,7 @@ export function TripRegistrationDialog() {
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-sm font-bold text-blue">
-                    Số điện thoại <span className="text-yellow">*</span>
+                    Số điện thoại <span className="text-[#8a6300]" aria-hidden="true">*</span>
                   </span>
                   <input
                     autoComplete="tel"
@@ -203,7 +203,7 @@ export function TripRegistrationDialog() {
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-sm font-bold text-blue">
-                    Email <span className="text-yellow">*</span>
+                    Email <span className="text-[#8a6300]" aria-hidden="true">*</span>
                   </span>
                   <input
                     autoComplete="email"
@@ -217,7 +217,7 @@ export function TripRegistrationDialog() {
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-sm font-bold text-blue">
-                    Độ tuổi <span className="text-yellow">*</span>
+                    Độ tuổi <span className="text-[#8a6300]" aria-hidden="true">*</span>
                   </span>
                   <input
                     autoComplete="off"
