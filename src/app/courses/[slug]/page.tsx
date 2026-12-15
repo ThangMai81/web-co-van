@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { siteUrl } from "@/lib/siteUrl";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
-import { shareImage } from "@/lib/shareImage";
+import { shareImage, shareImageMeta } from "@/lib/shareImage";
 import { detailTitle } from "@/lib/pageTitle";
 
 // Mô tả khóa học trong dữ liệu thường rất ngắn (60–80 ký tự): thêm hình thức + lịch học để kết quả tìm kiếm đủ ý.
@@ -51,7 +51,12 @@ export async function generateMetadata({
       course.format,
       course.schedule,
     );
-    const image = shareImage(getCourseDisplayImage({ slug, title: course.title, thumbnail: detail?.thumbnail }));
+    // Phần lớn tên khóa đã mở đầu bằng "Khóa…": tránh alt lặp kiểu "Ảnh khóa học Khóa Học…".
+    const titleStartsWithKhoa = /^kh(óa|oá)\s/.test(course.title.normalize("NFC").toLowerCase());
+    const image = shareImageMeta(
+      getCourseDisplayImage({ slug, title: course.title, thumbnail: detail?.thumbnail }),
+      titleStartsWithKhoa ? `Ảnh ${course.title}` : `Ảnh khóa học ${course.title}`,
+    );
     return {
       title: detailTitle(course.title),
       description,
@@ -61,7 +66,7 @@ export async function generateMetadata({
         url: `/courses/${slug}`,
         title: course.title,
         description,
-        ...(image ? { images: [{ url: image }] } : {}),
+        ...(image ? { images: [image] } : {}),
       },
     };
   } catch {
