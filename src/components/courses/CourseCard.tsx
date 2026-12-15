@@ -19,6 +19,7 @@ import type { CourseListItem } from "@/types/course";
 import type { CSSProperties } from "react";
 import styles from "./CourseCardLayeredReveal.module.css";
 import CourseCoverIllustration from "./CourseCoverIllustration";
+import { formatLabel } from "@/lib/formatLabel";
 import {
   COURSE_COVER_ASPECT_RATIO,
   getCourseDisplayAlt,
@@ -474,7 +475,7 @@ export default function CourseCard({ course }: { course: CourseListItem }) {
               </span>
             )}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow px-3 py-1 text-xs font-bold text-blue">
-              {course.format}
+              {formatLabel(course.format)}
             </span>
           </div>
 

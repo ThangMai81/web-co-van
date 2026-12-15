@@ -27,6 +27,7 @@ import {
   RotatingSeal,
 } from "@/components/detail/DetailHero";
 import { editorialFont } from "@/lib/editorialFont";
+import { formatLabel } from "@/lib/formatLabel";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -238,7 +239,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                 <DetailHeroFrame className="mr-3 sm:mr-5">
                   <CourseMedia detail={detail} title={course.title} slug={slug} />
                   <RotatingSeal
-                    text={`Khóa học • ${course.format.trim() || "Sunshine Center"}`}
+                    text={`Khóa học • ${formatLabel(course.format) || "Sunshine Center"}`}
                     icon={<CourseCategoryIcon category={detail.category ?? "coach"} size={22} />}
                     className="-bottom-8 -left-5 sm:-bottom-10 sm:-left-10"
                   />

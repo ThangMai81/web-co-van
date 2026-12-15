@@ -7,6 +7,7 @@ import { COURSE_CATEGORY_LABELS } from "@/lib/courseLabels";
 import CourseCategoryIcon from "./CourseCategoryIcon";
 import type { Course, CourseDetail } from "@/types/course";
 import enter from "./CourseHeaderEntrance.module.css";
+import { formatLabel } from "@/lib/formatLabel";
 
 export default function CourseHeader({
   course,
@@ -18,7 +19,7 @@ export default function CourseHeader({
   const category = detail?.category;
   const meta: MetaItem[] = [
     ...(course.format.trim()
-      ? [{ icon: <Radio size={16} />, label: "Hình thức", value: course.format.trim() }]
+      ? [{ icon: <Radio size={16} />, label: "Hình thức", value: formatLabel(course.format) }]
       : []),
     ...(detail?.durationLabel?.trim()
       ? [{ icon: <Clock size={16} />, label: "Thời lượng", value: detail.durationLabel.trim() }]
