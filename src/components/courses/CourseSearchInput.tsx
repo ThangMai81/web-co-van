@@ -39,7 +39,7 @@ export default function CourseSearchInput({
         e.preventDefault();
         handleSearch();
       }}
-      className="flex min-h-11 min-w-0 w-full items-center gap-2 rounded-full border-2 border-blue/20 bg-white px-4 py-2 focus-within:border-blue focus-within:ring-2 focus-within:ring-yellow focus-within:ring-offset-2 focus-within:ring-offset-white lg:w-auto"
+      className="flex min-h-11 min-w-0 w-full items-center gap-2 rounded-full border-2 border-blue/20 bg-white px-4 focus-within:border-blue focus-within:ring-2 focus-within:ring-yellow focus-within:ring-offset-2 focus-within:ring-offset-white lg:w-auto"
     >
       <Search size={16} className="shrink-0 text-blue/70" />
       <input
@@ -54,7 +54,7 @@ export default function CourseSearchInput({
           if (!e.target.value && search) handleSearch("");
         }}
         placeholder="Tìm khóa học..."
-        className="min-w-0 flex-1 bg-transparent text-sm font-medium text-blue outline-none placeholder:text-blue/40 sm:w-auto sm:flex-1 lg:w-52 lg:flex-none"
+        className="min-w-0 flex-1 self-stretch bg-transparent text-sm font-medium text-blue outline-none placeholder:text-blue/40 sm:w-auto sm:flex-1 lg:w-52 lg:flex-none"
       />
     </form>
   );
