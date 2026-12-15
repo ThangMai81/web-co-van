@@ -24,7 +24,9 @@ export default function ProgramCard({ program }: { program: Program }) {
         {coverImage && (
           <ProgramCardThumbnail
             src={coverImage}
-            alt={program.title}
+            // Ảnh minh họa trong link thẻ: tên chương trình đã là tiêu đề thẻ ngay bên dưới,
+            // alt trùng tên khiến máy đọc màn hình đọc tên 2 lần ("Trại Hè… Trại hè Sắp diễn ra Trại Hè…").
+            alt=""
             category={program.category}
             isPast={isPast}
           />

@@ -123,6 +123,8 @@ export function VideoGallery() {
                 key={v._id}
                 type="button"
                 aria-haspopup="dialog"
+                // Đọc theo thứ tự tự nhiên (tên → nơi → thời lượng) thay vì thứ tự hiển thị "00:25 Nổi bật Trại hè 2026…".
+                aria-label={`Phát video: ${v.title}${v.place ? `, ${v.place}` : ""}${v.durationLabel ? `, dài ${v.durationLabel}` : ""}`}
                 onClick={(event) => {
                   activeTriggerRef.current = event.currentTarget;
                   const thumbnail = event.currentTarget.querySelector<HTMLElement>("[data-video-thumbnail]");
@@ -136,7 +138,8 @@ export function VideoGallery() {
                   {/* Ảnh thumbnail YouTube có sẵn miễn phí theo đúng video ID, không cần tự upload riêng */}
                   <Image
                     src={`https://i.ytimg.com/vi/${v.youtubeId}/sddefault.jpg`}
-                    alt={v.title}
+                    // Tên video đã là chữ trong nút: alt rỗng để máy đọc màn hình không đọc tên 2 lần.
+                    alt=""
                     fill
                     sizes={featured ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
                     className={`${styles.thumbImg} object-cover`}
