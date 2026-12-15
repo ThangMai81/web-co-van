@@ -60,6 +60,20 @@ function wait(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
 
+// Back-end vừa hỏng hẳn (đã hết lượt thử ~40–55 giây): trong ít giây sau, các lượt gọi cùng đường dẫn báo lỗi ngay
+// thay vì thử lại từ đầu. Một request gọi lần lượt generateMetadata rồi nội dung trang, nên trước đây khách chờ
+// hai vòng (~80 giây) mới thấy trang lỗi; nay một vòng.
+const RECENT_FAILURE_MS = 15_000;
+const recentFailures = new Map<string, { at: number; error: unknown }>();
+
+function rememberFailure(endpoint: string, error: unknown) {
+  const now = Date.now();
+  for (const [key, failure] of recentFailures) {
+    if (now - failure.at >= RECENT_FAILURE_MS) recentFailures.delete(key);
+  }
+  recentFailures.set(endpoint, { at: now, error });
+}
+
 /**
  * Lấy dữ liệu trang chi tiết qua bộ nhớ đệm phía server: lần xem sau trả ngay,
  * và khi back-end đang khởi động/lỗi thì dùng bản đã lưu thay vì hiện trang lỗi.
@@ -68,9 +82,16 @@ export async function fetchDetailRouteData<T>(
   endpoint: string,
   isExpectedData: DetailDataGuard<T>,
 ): Promise<T | null> {
-  return swrCached(`detail:${endpoint}`, () =>
-    fetchDetailRouteDataUncached(endpoint, isExpectedData),
-  );
+  const failure = recentFailures.get(endpoint);
+  if (failure && Date.now() - failure.at < RECENT_FAILURE_MS) throw failure.error;
+  try {
+    return await swrCached(`detail:${endpoint}`, () =>
+      fetchDetailRouteDataUncached(endpoint, isExpectedData),
+    );
+  } catch (error) {
+    rememberFailure(endpoint, error);
+    throw error;
+  }
 }
 
 async function fetchDetailRouteDataUncached<T>(
