@@ -137,7 +137,8 @@ export default function CourseReviews({
               className="rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-2 text-sm font-bold text-blue outline-none focus:border-blue"
             >
               {[5, 4, 3, 2, 1].map((n) => (
-                <option key={n} value={n}>
+                // aria-label: trình đọc màn hình đọc "5 sao, Xuất sắc" thay vì "ngôi sao đen" 5 lần.
+                <option key={n} value={n} aria-label={`${n} sao, ${["Xuất sắc", "Tốt", "Khá", "Trung bình", "Kém"][5 - n]}`}>
                   {"★".repeat(n)} — {["Xuất sắc", "Tốt", "Khá", "Trung bình", "Kém"][5 - n]}
                 </option>
               ))}
