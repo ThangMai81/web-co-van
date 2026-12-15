@@ -12,6 +12,7 @@ import { signInHref } from "@/lib/signInHref";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
 import { nameInitial } from "@/lib/nameInitial";
+import { viValidationProps } from "@/lib/viValidation";
 
 export default function CourseReviews({
   courseId,
@@ -116,6 +117,7 @@ export default function CourseReviews({
         </p>
       ) : user ? (
         <form
+          {...viValidationProps}
           onSubmit={handleSubmit}
           onFocus={warmUpApi}
           className="mt-5 rounded-xl border border-blue/15 bg-white p-5"

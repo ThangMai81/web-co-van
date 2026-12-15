@@ -5,6 +5,7 @@ import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
 import { NAME_PATTERN, NAME_TITLE, PHONE_PATTERN, PHONE_TITLE } from "@/lib/formPatterns";
+import { viValidationProps } from "@/lib/viValidation";
 
 const TRIP_TITLE = "Leo núi #3 - Chinh phục nóc nhà Đông Dương Tháng 12";
 const TRIP_SCHEDULE = "3 Th12 - 8 Th12, 2026";
@@ -158,6 +159,7 @@ export function TripRegistrationDialog() {
           ) : (
             <form
               ref={formRef}
+              {...viValidationProps}
               onSubmit={handleSubmit} onFocus={warmUpApi}
               className="relative space-y-5 px-6 py-6 sm:px-9 sm:py-8"
             >

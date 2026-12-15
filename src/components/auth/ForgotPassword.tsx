@@ -8,6 +8,7 @@ import motion from "@/components/auth/AuthMotion.module.css";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
+import { viValidationProps } from "@/lib/viValidation";
 
 export function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -155,7 +156,7 @@ export function ForgotPassword() {
                     lại mật khẩu.
                   </p>
 
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+                  <form {...viValidationProps} onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <label className="flex flex-col gap-1">
                       <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
                         Email

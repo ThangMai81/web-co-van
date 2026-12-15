@@ -14,6 +14,7 @@ import { friendlyError } from "@/lib/friendlyError";
 import { safeNextPath } from "@/lib/signInHref";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
+import { viValidationProps } from "@/lib/viValidation";
 
 // Trang cần quay lại sau khi đăng nhập (?next=/courses/...), chỉ nhận đường dẫn nội bộ.
 function returnPath() {
@@ -303,6 +304,7 @@ export function SignIn() {
               </div>
 
               <form
+                {...viValidationProps}
                 onSubmit={handleFormSubmit} onFocus={warmUpApi}
                 className="flex flex-col gap-2.5"
               >

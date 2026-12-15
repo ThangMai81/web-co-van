@@ -10,6 +10,7 @@ import { StatusBanner } from "@/components/ui/StatusBanner";
 import { friendlyError } from "@/lib/friendlyError";
 import { Eye, EyeOff } from "lucide-react";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
+import { viValidationProps } from "@/lib/viValidation";
 
 export function ResetPassword({ token }: { token: string }) {
   const [password, setPassword] = useState("");
@@ -140,7 +141,7 @@ export function ResetPassword({ token }: { token: string }) {
                     Nhập mật khẩu mới cho tài khoản của bạn.
                   </p>
 
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+                  <form {...viValidationProps} onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <label className="flex flex-col gap-1">
                       <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
                         Mật khẩu mới
