@@ -10,6 +10,19 @@ type ProgramEventFields = {
   status?: string;
 };
 
+/** "Khu du lịch sinh thái Ba Vì, Hà Nội" -> PostalAddress { addressLocality: "Hà Nội", addressCountry: "VN" }. */
+function postalAddress(location: string) {
+  const parts = location.split(",").map((part) => part.trim()).filter(Boolean);
+  const malaysia = /malaysia/i.test(location);
+  const locality = parts.length > 1 ? parts[parts.length - 1] : undefined;
+  return {
+    "@type": "PostalAddress",
+    streetAddress: location,
+    ...(locality && !/^(việt nam|malaysia)$/i.test(locality) ? { addressLocality: locality } : {}),
+    addressCountry: malaysia ? "MY" : "VN",
+  };
+}
+
 function isoDate(day: string, month: string, year: string): string {
   return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 }
@@ -40,7 +53,7 @@ export function programEventSchema(program: ProgramEventFields, image: string) {
       : "https://schema.org/OfflineEventAttendanceMode",
     location: online
       ? { "@type": "VirtualLocation", url }
-      : { "@type": "Place", name: program.location || "Việt Nam", address: program.location || "Việt Nam" },
+      : { "@type": "Place", name: program.location || "Việt Nam", address: postalAddress(program.location || "Việt Nam") },
     image: [image.startsWith("http") ? image : `${base}${image}`],
     url,
     organizer: { "@type": "Organization", "@id": `${base}/#organization`, name: "Sunshine Center", url: base },
