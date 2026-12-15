@@ -20,5 +20,7 @@ export function toYoutubeEmbedUrl(url: string): string | null {
   const watchMatch = url.match(/youtube\.com\/watch\?v=([\w-]+)/);
   const shortMatch = url.match(/youtu\.be\/([\w-]+)/);
   const id = watchMatch?.[1] || shortMatch?.[1];
-  return id ? `https://www.youtube.com/embed/${id}` : null;
+  // youtube-nocookie (chế độ bảo mật nâng cao của YouTube): iframe tải sẵn (loading="lazy") khi khách cuộn tới
+  // không gắn cookie theo dõi của YouTube trước khi khách bấm xem — site không có thông báo cookie.
+  return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
 }

@@ -228,7 +228,8 @@ export default function VideoModal({
         {/* Chỉ iframe này mới thật sự load lúc bấm play, không load sẵn cho cả 6 video cùng lúc */}
         {playerMounted && (
           <iframe
-            src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+            // youtube-nocookie: chế độ bảo mật nâng cao của YouTube (giống trình phát thường, ít cookie theo dõi hơn).
+            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
             title={video.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
