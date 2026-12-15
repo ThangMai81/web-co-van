@@ -7,7 +7,7 @@ export type StoredUser = {
 
 export const USER_KEY = "user";
 // Đánh dấu trong tab này: backend đã xác nhận "chưa đăng nhập" -> không hỏi lại ở mỗi trang.
-// sessionStorage tự xoá khi đóng tab; đăng nhập (saveSession) cũng xoá dấu này.
+// sessionStorage tự xóa khi đóng tab; đăng nhập (saveSession) cũng xóa dấu này.
 const ANON_KEY = "auth:anon";
 
 function setAnonymous(value: boolean) {

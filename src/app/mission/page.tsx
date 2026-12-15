@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/mission" },
   title: "Sứ mệnh",
   description:
-    "Sứ mệnh của Sunshine Center: khai tâm mở lối, giúp mỗi người tìm lại chính mình và lan toả ánh sáng bên trong.",
+    "Sứ mệnh của Sunshine Center: khai tâm mở lối, giúp mỗi người tìm lại chính mình và lan tỏa ánh sáng bên trong.",
 };
 
 export default function Page() {

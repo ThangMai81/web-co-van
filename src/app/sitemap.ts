@@ -49,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    // Bỏ các hồ sơ minh hoạ (isDemo hoặc slug kết thúc bằng "-demo").
+    // Bỏ các hồ sơ minh họa (isDemo hoặc slug kết thúc bằng "-demo").
     ...coaches
       .filter((coach) => !coach.isDemo && !coach.slug.endsWith("-demo"))
       .map((coach) => ({

@@ -5,7 +5,7 @@ import styles from "./Stories.module.css";
 const cssVar = (name: string, value: string | number) =>
   ({ [name]: value }) as unknown as CSSProperties;
 
-const HEADLINE = "Những câu chuyện chuyển hoá từ cộng đồng Sunshine";
+const HEADLINE = "Những câu chuyện chuyển hóa từ cộng đồng Sunshine";
 
 export function StoriesHero({ count }: { count: number }) {
   const words = HEADLINE.split(" ");

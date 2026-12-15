@@ -16,7 +16,7 @@ const STATS: { amount: number; suffix: string; label: string }[] = [
   { amount: 5000, suffix: "+", label: "Giờ khai vấn" },
   { amount: 3000, suffix: "+", label: "Giờ đào tạo" },
   { amount: 4, suffix: "", label: "Loại hình chương trình" },
-  { amount: 1, suffix: ":1", label: "Đồng hành cá nhân hoá" },
+  { amount: 1, suffix: ":1", label: "Đồng hành cá nhân hóa" },
 ];
 
 type Chapter = {
@@ -50,7 +50,7 @@ const CHAPTERS: Chapter[] = [
   },
   {
     title: "Đồng hành thực chất",
-    desc: "Quy mô nhỏ có chủ ý. Mỗi người được lắng nghe, không bị hoà tan trong đám đông — Coach Yến Lê trực tiếp đồng hành xuyên suốt hành trình.",
+    desc: "Quy mô nhỏ có chủ ý. Mỗi người được lắng nghe, không bị hòa tan trong đám đông — Coach Yến Lê trực tiếp đồng hành xuyên suốt hành trình.",
     icon: (d) => (
       <svg viewBox="0 0 24 24" className="h-8 w-8 text-yellow" aria-hidden="true" style={d}>
         <circle className={styles.iconPath} {...iconProps} cx="8" cy="6.5" r="2.5" />
@@ -62,7 +62,7 @@ const CHAPTERS: Chapter[] = [
     ),
   },
   {
-    title: "Trải nghiệm chuyển hoá",
+    title: "Trải nghiệm chuyển hóa",
     desc: "Từ trại hè, leo núi đến workshop khai phóng nội tâm — mỗi chương trình được thiết kế để tạo ra bước ngoặt thật, không phải một buổi học rồi quên.",
     icon: (d) => (
       <svg viewBox="0 0 24 24" className="h-8 w-8 text-yellow" aria-hidden="true" style={d}>

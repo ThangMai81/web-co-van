@@ -24,7 +24,7 @@ export async function About() {
         <CoachDirectory coaches={coaches} />
         {/* Chỉ ghi chú khi thật sự có hồ sơ demo — tránh làm khách nghi ngờ khi đội ngũ toàn người thật. */}
         {coaches.some((coach) => coach.isDemo) && (
-          <p className="mt-8 text-xs leading-5 text-white/55">Các hồ sơ gắn nhãn “Hồ sơ demo” là danh tính minh hoạ, chưa đại diện cho nhân sự thật của Sunshine Center.</p>
+          <p className="mt-8 text-xs leading-5 text-white/55">Các hồ sơ gắn nhãn “Hồ sơ demo” là danh tính minh họa, chưa đại diện cho nhân sự thật của Sunshine Center.</p>
         )}
       </div>
     </section>

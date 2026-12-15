@@ -19,7 +19,7 @@ export function CultureAndValues() {
       <div className="relative mx-auto max-w-[var(--page-w)]">
         <Reveal direction="up" showOnObserverSetupError>
           <div className="mb-10 max-w-2xl">
-            <ChapterMark number="04" label="Văn hoá & giá trị" tone="dark" />
+            <ChapterMark number="04" label="Văn hóa & giá trị" tone="dark" />
             <h2 className="font-display text-3xl font-bold leading-tight text-white md:text-4xl">
               Mỗi người là một <span className="text-yellow">mặt trời</span>
             </h2>
@@ -34,7 +34,7 @@ export function CultureAndValues() {
               </span>
               <div className="mb-4 flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-yellow">
                 <span className="block h-px w-6 bg-yellow" />
-                Văn hoá
+                Văn hóa
               </div>
               <p className="mb-8 text-lg font-medium text-white/90">
                 Sunshine phụng sự bằng trái tim có trí tuệ, mỗi thành viên đều
@@ -73,7 +73,7 @@ export function CultureAndValues() {
               </div>
               <p className="mb-4 font-medium text-white/90">
                 Với nhận thức mỗi người là thiên tài của một lĩnh vực nào đó,
-                mỗi người là một mặt trời và có khả năng tự toả sáng theo cách
+                mỗi người là một mặt trời và có khả năng tự tỏa sáng theo cách
                 của chính họ. Sunshine tạo ra một môi trường an toàn nơi mọi
                 người có thể tự tin mở cửa trái tim mình để tìm về với chính
                 phiên bản sáng nhất bên trong.

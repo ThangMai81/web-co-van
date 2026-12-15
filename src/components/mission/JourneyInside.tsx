@@ -22,7 +22,7 @@ export function JourneyInside() {
         <Reveal direction="right">
           <p className="border-l-4 border-yellow pl-5 text-lg font-medium leading-8 text-blue/75">
             Là nơi giúp bạn trở thành ngọn hải đăng, trở thành hình mẫu, thành
-            tấm gương, thành người truyền cảm hứng, người đi lan toả ánh sáng
+            tấm gương, thành người truyền cảm hứng, người đi lan tỏa ánh sáng
             cho đời.
           </p>
         </Reveal>

@@ -5,15 +5,15 @@ import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/stories" },
-  title: "Câu chuyện chuyển hoá",
+  title: "Câu chuyện chuyển hóa",
   description:
-    "Những câu chuyện chuyển hoá từ cộng đồng Sunshine: hành trình chữa lành, tìm lại chính mình và kiến tạo cuộc đời.",
+    "Những câu chuyện chuyển hóa từ cộng đồng Sunshine: hành trình chữa lành, tìm lại chính mình và kiến tạo cuộc đời.",
 };
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Câu chuyện chuyển hoá", path: "/stories" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Câu chuyện chuyển hóa", path: "/stories" }])} />
       <StoriesPage />
     </>
   );

@@ -9,7 +9,7 @@ import type { Coach } from "@/data/coaches";
 import { ArrowLeft, ArrowRight } from "@/lib/icons";
 import styles from "./CoachDirectory.module.css";
 
-const FILTERS = ["Tất cả", "Bình an nội tâm", "Sự nghiệp", "Gia đình & quan hệ", "Chuyển hoá", "Giá trị bản thân"];
+const FILTERS = ["Tất cả", "Bình an nội tâm", "Sự nghiệp", "Gia đình & quan hệ", "Chuyển hóa", "Giá trị bản thân"];
 const ARC_SLOTS = Array.from({ length: 11 }, (_, index) => index - 5);
 const MANUAL_STEP_MS = 140;
 const AUTO_CHANGE_INTERVAL_MS = 7500;

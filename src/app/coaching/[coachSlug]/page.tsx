@@ -92,7 +92,7 @@ export default async function CoachProfilePage({
               <div className={`${m.portrait} relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[48%_48%_1.5rem_1.5rem] border-4 border-yellow/70 shadow-2xl shadow-black/20`}>
                 <Image
                   src={coach.image}
-                  alt={coach.isDemo ? `Ảnh minh hoạ hồ sơ demo của ${coach.name}` : coach.name}
+                  alt={coach.isDemo ? `Ảnh minh họa hồ sơ demo của ${coach.name}` : coach.name}
                   fill
                   priority
                   sizes="(min-width: 1024px) 40vw, 100vw"
@@ -138,7 +138,7 @@ export default async function CoachProfilePage({
               </p>
               {coach.isDemo && (
                 <div className="mt-7 inline-flex rounded-full border border-yellow/50 bg-white/5 px-4 py-2 text-xs font-semibold text-yellow">
-                  Hồ sơ demo · danh tính minh hoạ
+                  Hồ sơ demo · danh tính minh họa
                 </div>
               )}
               <div
@@ -173,12 +173,12 @@ export default async function CoachProfilePage({
             </h2>
             {coach.detailsNeedConfirmation && (
               <p className="mt-5 inline-flex rounded-full border border-yellow/70 bg-yellow/15 px-4 py-2 text-xs font-semibold text-blue">
-                Bản nháp minh hoạ · chờ coach xác nhận trước khi công bố
+                Bản nháp minh họa · chờ coach xác nhận trước khi công bố
               </p>
             )}
             {coach.isDemo && (
               <p className="mt-5 inline-flex rounded-full border border-yellow/70 bg-yellow/15 px-4 py-2 text-xs font-semibold text-blue">
-                Hồ sơ demo · thông tin và hình ảnh minh hoạ
+                Hồ sơ demo · thông tin và hình ảnh minh họa
               </p>
             )}
           </div>
@@ -204,7 +204,7 @@ export default async function CoachProfilePage({
           <div data-cd-reveal className={`${m.reveal} mb-10 max-w-3xl`}>
             <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Thông tin phiên khai vấn</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-blue md:text-5xl">Một phiên cùng {coach.name.split(" ").slice(-1)[0]}</h2>
-            <p className="mt-4 leading-7 text-blue/70">{coach.isDemo || coach.detailsNeedConfirmation ? "Phí và thời gian được hiển thị trước để bạn chủ động sắp xếp. Các hồ sơ minh hoạ cần được Sunshine Center xác nhận trước khi nhận đăng ký thật." : "Phí và khung giờ dưới đây giúp bạn chủ động sắp xếp. Sau khi bạn gửi yêu cầu, Sunshine Center sẽ gọi lại để chốt lịch phù hợp."}</p>
+            <p className="mt-4 leading-7 text-blue/70">{coach.isDemo || coach.detailsNeedConfirmation ? "Phí và thời gian được hiển thị trước để bạn chủ động sắp xếp. Các hồ sơ minh họa cần được Sunshine Center xác nhận trước khi nhận đăng ký thật." : "Phí và khung giờ dưới đây giúp bạn chủ động sắp xếp. Sau khi bạn gửi yêu cầu, Sunshine Center sẽ gọi lại để chốt lịch phù hợp."}</p>
           </div>
 
           <div className="grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
@@ -217,7 +217,7 @@ export default async function CoachProfilePage({
                     <div><p className="text-3xl font-extrabold text-yellow"><span className={m.statGlow}>{coach.experienceYears ?? "—"}</span></p><p className="mt-1 text-sm text-white/65">năm cùng Sunshine</p></div>
                     <div><p className="text-3xl font-extrabold text-yellow"><span className={m.statGlow}>{coach.coachingHours ? coach.coachingHours.toLocaleString("vi-VN") : "—"}</span></p><p className="mt-1 text-sm text-white/65">giờ khai vấn</p></div>
                   </div>
-                  <p className="mt-6 text-xs leading-5 text-white/55">{coach.isDemo ? "Số liệu minh hoạ cho giao diện demo." : "Kinh nghiệm và số giờ đang được Sunshine Center xác nhận."}</p>
+                  <p className="mt-6 text-xs leading-5 text-white/55">{coach.isDemo ? "Số liệu minh họa cho giao diện demo." : "Kinh nghiệm và số giờ đang được Sunshine Center xác nhận."}</p>
                 </>
               ) : (
                 <ul className="mt-8 space-y-4 border-t border-white/15 pt-6">

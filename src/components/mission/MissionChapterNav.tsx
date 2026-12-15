@@ -7,7 +7,7 @@ const CHAPTERS = [
   ["sunshine-overview", "Sunshine Center"],
   ["inside-journey", "Hành trình"],
   ["mission", "Sứ mệnh"],
-  ["culture-values", "Văn hoá & giá trị"],
+  ["culture-values", "Văn hóa & giá trị"],
   ["founder", "Nhà sáng lập"],
 ] as const;
 

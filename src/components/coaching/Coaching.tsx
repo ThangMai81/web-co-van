@@ -25,7 +25,7 @@ const PROCESS = [
   },
   {
     step: "02",
-    title: "Xây dựng lộ trình cá nhân hoá",
+    title: "Xây dựng lộ trình cá nhân hóa",
     body: "Không có khuôn mẫu chung — lộ trình được thiết kế riêng dựa trên mục tiêu, tính cách và hoàn cảnh cụ thể của từng học viên.",
     image: "/images/first_banner.jpg",
   },

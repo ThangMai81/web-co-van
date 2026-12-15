@@ -12,7 +12,7 @@ export type ClosingPath = {
   external?: boolean;
 };
 
-/** Khối kết trang nền kem: tiêu đề + 3 lối đi tiếp. Dùng chung cho trang Chương trình và Khoá học. */
+/** Khối kết trang nền kem: tiêu đề + 3 lối đi tiếp. Dùng chung cho trang Chương trình và Khóa học. */
 export function ClosingPaths({
   id,
   icon: BadgeIcon,
