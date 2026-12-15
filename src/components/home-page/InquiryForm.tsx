@@ -59,6 +59,17 @@ const CONCERNS = [
 
 type Status = "idle" | "loading" | "success" | "error";
 
+// "2026-12-20" → "Chủ nhật, 20/12/2026" cho email trung tâm dễ đọc (ngày lịch, không lệch múi giờ).
+function formatPreferredDate(value: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return value;
+  const [, y, m, d] = match;
+  const weekday = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"][
+    new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).getUTCDay()
+  ];
+  return `${weekday}, ${d}/${m}/${y}`;
+}
+
 export function InquiryForm({ coachName, availability, bookingNoticeHours }: { coachName?: string; availability?: string[]; bookingNoticeHours?: number | null } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -124,7 +135,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
             concernDetail: [
               programOfInterest ? `Hỏi về: ${programOfInterest}` : "",
               needsDetail ? concernDetail : "",
-              preferredDate ? `Ngày mong muốn: ${preferredDate}` : "",
+              preferredDate ? `Ngày mong muốn: ${formatPreferredDate(preferredDate)}` : "",
               preferredSlot ? `Khung giờ mong muốn: ${preferredSlot}` : "",
             ].filter(Boolean).join("\n"),
             coachName: coachName ?? "",
