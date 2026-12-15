@@ -310,3 +310,27 @@ h1[data-coach-name-kinetic="true"] .coach-profile-name-kinetic__word:nth-of-type
 .font-editorial {
   font-variant-numeric: lining-nums proportional-nums;
 }
+
+/* Bản in (Ctrl+P): chữ đen trên giấy trắng, bỏ phần trang trí và thanh cố định, in cả khối chưa cuộn tới. */
+@media print {
+  html { background: #fff !important; }
+  html { font-size: 80%; }
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  /* Máy in bỏ màu nền tối → chữ trắng/vàng sẽ biến mất: in chữ đen trên nền trắng. */
+  body, body *:not(img):not(svg):not(svg *):not(video) {
+    color: #000 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  body *::before, body *::after { background: none !important; filter: none !important; }
+  /* Thanh đầu trang, menu, nút nổi, video nền: không cần trên giấy. */
+  .fixed, video, iframe, [role="dialog"], dialog:not([open]) { display: none !important; }
+  /* Lớp ảnh nền trang trí (ảnh mờ phía sau tiêu đề...): tốn mực, không mang nội dung. */
+  [aria-hidden="true"]:has(img) { display: none !important; }
+  .sticky { position: static !important; }
+  /* Khối "hiện dần khi cuộn tới" chưa được cuộn tới vẫn phải in ra. */
+  [data-visible], [data-visible] > * { opacity: 1 !important; transform: none !important; }
+  .min-h-screen, .min-h-dvh, .min-h-svh { min-height: 0 !important; }
+  img { max-width: 100% !important; break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}
