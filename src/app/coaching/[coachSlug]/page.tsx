@@ -186,10 +186,13 @@ export default async function CoachProfilePage({
             {coach.story.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
-            <StoryQuoteTrace>
-              “{coach.quote}”
-              <footer className="mt-4 font-mono text-xs font-bold not-italic uppercase tracking-wider text-yellow">— {coach.name}</footer>
-            </StoryQuoteTrace>
+            {/* Câu riêng cho thẻ này; không dùng lại coach.quote vì câu đó đã hiện ngay dưới tên ở đầu trang. */}
+            {coach.signatureQuote && coach.signatureQuote !== coach.quote && (
+              <StoryQuoteTrace>
+                “{coach.signatureQuote}”
+                <footer className="mt-4 font-mono text-xs font-bold not-italic uppercase tracking-wider text-yellow">— {coach.name}</footer>
+              </StoryQuoteTrace>
+            )}
           </div>
         </div>
       </section>

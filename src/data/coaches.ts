@@ -6,6 +6,7 @@ export type Coach = {
   initials: string;
   accent: string;
   quote: string;
+  signatureQuote?: string;
   bio: string;
   approach: string;
   focusAreas: string[];
@@ -28,6 +29,7 @@ export const demoCoaches: Coach[] = [
     slug: "le-thi-kim-yen", name: "Lê Thị Kim Yến", title: "Shining Coach · Sunshine Center",
     image: "/images/Yến.jpg", initials: "KY", accent: "#ffcc00",
     quote: "Lắng nghe để bạn nhìn rõ điều mình mong muốn và chọn bước đi phù hợp với hoàn cảnh riêng.",
+    signatureQuote: "Khi được lắng nghe đủ lâu và đủ an toàn, mỗi người đều tự tìm ra bước đi của riêng mình.",
     bio: "Cô Yến cùng bạn gọi tên điều đang vướng, làm rõ điều bạn thật sự mong muốn và chọn một bước đi phù hợp với hoàn cảnh riêng. Buổi trò chuyện bắt đầu bằng lắng nghe, không phán xét và không áp đặt một khuôn mẫu chung.",
     approach: "Trong mỗi buổi trò chuyện, cô Yến cùng bạn nhìn lại điều đang diễn ra và chọn một bước tiếp theo có thể thực hiện được.",
     focusAreas: ["Bình an nội tâm", "Giá trị bản thân", "Chuyển hoá"], isDemo: false,
