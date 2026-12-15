@@ -2,11 +2,24 @@ import type { Metadata } from "next";
 import CourseDetailPage, { getCourseDetail } from "@/components/courses/CourseDetailPage";
 import { getCourseDisplayImage } from "@/components/courses/courseThumbnails";
 import { metaDescription } from "@/lib/metaText";
+import { formatLabel } from "@/lib/formatLabel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteUrl } from "@/lib/siteUrl";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import { shareImage } from "@/lib/shareImage";
+
+// Mô tả khóa học trong dữ liệu thường rất ngắn (60–80 ký tự): thêm hình thức + lịch học để kết quả tìm kiếm đủ ý.
+function courseMetaDescription(text: string | undefined, format?: string | null, schedule?: string | null) {
+  const base = (text ?? "").replace(/\s+/g, " ").trim();
+  if (base.length >= 110) return metaDescription(base);
+  const label = formatLabel(format);
+  const kind = label ? `Khóa học ${label.toLowerCase()}` : "Khóa học";
+  const sentence = base ? `${base.replace(/[.!…\s]+$/, "")}. ` : "";
+  const withSchedule = `${sentence}${kind}, ${schedule?.trim()} cùng Sunshine Center.`;
+  // Lịch dài (nhiều buổi) thì bỏ, tránh bị cắt giữa chừng kiểu "Thứ 7 & Chủ…".
+  return metaDescription(schedule?.trim() && withSchedule.length <= 160 ? withSchedule : `${sentence}${kind} cùng Sunshine Center.`);
+}
 
 export async function generateMetadata({
   params,
@@ -18,8 +31,10 @@ export async function generateMetadata({
     const data = await getCourseDetail(slug);
     if (!data) return { title: "Khóa học" };
     const { course, detail } = data;
-    const description = metaDescription(
+    const description = courseMetaDescription(
       course.description || course.slogan || detail?.descriptionBullets.join(" "),
+      course.format,
+      course.schedule,
     );
     const image = shareImage(getCourseDisplayImage({ slug, title: course.title, thumbnail: detail?.thumbnail }));
     return {
