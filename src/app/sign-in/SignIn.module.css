@@ -1,10 +1,6 @@
 /* ===== Sign-in route — motion language: "bình minh mở cửa" =====
-   Ảnh trôi chậm như máy quay, chữ trồi từ mặt nạ, form nổi lên sau.
+   Chữ trồi từ mặt nạ, form nổi lên sau.
    Chỉ chạy trên desktop; mobile và reduced-motion giữ nguyên trạng thái tĩnh. */
-
-.photo {
-  transform-origin: 60% 40%;
-}
 
 .glowOrb {
   position: absolute;
@@ -79,12 +75,6 @@
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .photo {
-    animation:
-      signin-photo-settle 2600ms cubic-bezier(0.22, 1, 0.36, 1) both,
-      signin-photo-drift 22s ease-in-out 2600ms infinite alternate;
-  }
-
   .glowOrb {
     animation: signin-orb-float 9s ease-in-out infinite alternate;
   }
@@ -134,16 +124,6 @@
   .tabPill {
     transition: none;
   }
-}
-
-@keyframes signin-photo-settle {
-  from { transform: scale(1.18); filter: brightness(0.7) saturate(0.8); }
-  to { transform: scale(1.04); filter: brightness(1) saturate(1); }
-}
-
-@keyframes signin-photo-drift {
-  from { transform: scale(1.04) translate3d(0, 0, 0); }
-  to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
 }
 
 @keyframes signin-orb-float {

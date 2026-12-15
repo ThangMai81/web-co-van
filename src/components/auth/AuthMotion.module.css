@@ -1,20 +1,5 @@
 /* Hiệu ứng chung cho trang Quên mật khẩu / Đặt lại mật khẩu */
 
-/* Ảnh nền cột trái: zoom chậm kiểu Ken Burns */
-.photo {
-  animation: kenBurns 24s ease-in-out infinite alternate;
-  transform-origin: 30% 60%;
-}
-
-@keyframes kenBurns {
-  from {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.14) translate3d(-2%, -1.5%, 0);
-  }
-}
-
 /* Vệt nắng vàng quét chéo qua ảnh một lần khi vào trang */
 .sunSweep {
   position: absolute;
@@ -166,7 +151,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo,
   .sunSweep,
   .rise,
   .kickerLine,

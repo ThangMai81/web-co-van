@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Chapter, Lesson } from "@/types/course";
-import styles from "./CourseCurriculum.module.css";
 import CurriculumAccordionItem from "./CurriculumAccordionItem";
 
 function formatDate(dateStr?: string) {
