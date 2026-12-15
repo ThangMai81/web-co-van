@@ -149,7 +149,7 @@ export default function CourseReviews({
             onChange={(e) => setComment(e.target.value)}
             maxLength={2000}
             aria-label="Nội dung đánh giá"
-            placeholder="Chia sẻ cảm nhận của bạn về khóa học này..."
+            placeholder="Chia sẻ cảm nhận của bạn về khóa học này…"
             rows={3}
             className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 p-3 text-sm font-medium text-blue outline-none focus:border-blue"
           />
@@ -161,7 +161,7 @@ export default function CourseReviews({
             disabled={submitting}
             className="mt-3 rounded-full bg-yellow px-6 py-2.5 text-sm font-bold text-blue transition hover:brightness-95 disabled:opacity-50"
           >
-            {submitting ? "Đang gửi..." : "Gửi đánh giá"}
+            {submitting ? "Đang gửi…" : "Gửi đánh giá"}
           </button>
           {submitting && <SlowServerHint className="mt-2" />}
         </form>

@@ -386,7 +386,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
                 value={concernDetail}
                 maxLength={1500}
                 onChange={(e) => setConcernDetail(e.target.value)}
-                placeholder="Bạn có thể chia sẻ cụ thể hơn ở đây..."
+                placeholder="Bạn có thể chia sẻ cụ thể hơn ở đây…"
                 rows={3}
                 className="w-full rounded-xl border-2 border-blue/15 bg-blue/5 px-4 py-3 text-sm font-medium text-blue outline-none focus:border-blue"
               />

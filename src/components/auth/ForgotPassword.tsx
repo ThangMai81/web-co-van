@@ -177,7 +177,7 @@ export function ForgotPassword() {
                       disabled={loading}
                       className={`${motion.submit} mt-2 rounded-full bg-yellow py-3 font-bold shadow-md shadow-yellow/30 font-mono text-xs uppercase tracking-wider text-blue transition-colors hover:brightness-95 disabled:opacity-60`}
                     >
-                      {loading ? "Đang gửi..." : "Gửi liên kết đặt lại"}
+                      {loading ? "Đang gửi…" : "Gửi liên kết đặt lại"}
                     </button>
                     {loading && <SlowServerHint className="text-center" />}
                   </form>
