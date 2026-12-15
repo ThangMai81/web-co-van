@@ -29,7 +29,7 @@ export function TestimonialCard({
       } hover:bg-white/8`}
     >
       <div className="mb-3 flex items-start justify-between">
-        <span className={`${styles.cardQuote} block font-display text-5xl leading-none text-yellow`}>“</span>
+        <span aria-hidden="true" className={`${styles.cardQuote} block font-display text-5xl leading-none text-yellow`}>“</span>
         <span aria-hidden="true" className="font-mono text-xs font-bold tracking-widest text-white/25">
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -56,7 +56,9 @@ export function TestimonialCard({
           aria-expanded={expanded}
           className="-mt-2 mb-3 self-start py-2 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
         >
-          {expanded ? "Thu gọn" : "Đọc thêm →"}
+          {expanded ? "Thu gọn" : "Đọc thêm"}
+          <span className="sr-only">{` câu chuyện của ${testimonial.name}`}</span>
+          {!expanded && <span aria-hidden="true"> →</span>}
         </button>
       )}
 

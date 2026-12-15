@@ -83,6 +83,7 @@ export function VoiceCard({
             className="-mb-2 mt-2 inline-flex items-center gap-1.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
           >
             {expanded ? "Thu gọn" : "Đọc thêm"}
+            <span className="sr-only">{` câu chuyện của ${who.split(" - ")[0]}`}</span>
             <ChevronDown
               size={14}
               className={`transition-transform duration-200 ${
