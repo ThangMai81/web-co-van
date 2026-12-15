@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { nameInitial } from "@/lib/nameInitial";
+import { instructorAvatar } from "@/lib/instructorAvatar";
 import { CalendarDays, Clock, Radio, Target } from "lucide-react";
 import StarRating from "@/components/ui/StarRating";
 import { MetaStrip, type MetaItem } from "@/components/detail/DetailHero";
@@ -32,6 +33,7 @@ export default function CourseHeader({
       : []),
   ];
   const instructorInitial = nameInitial(detail?.instructor?.name);
+  const instructorPhoto = instructorAvatar(detail?.instructor?.name, detail?.instructor?.avatar);
 
   return (
     <div className="text-white">
@@ -64,10 +66,10 @@ export default function CourseHeader({
         <div
           className={`mt-6 inline-flex flex-wrap items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-1.5 pr-5 ${enter.enterItem} ${enter.enterInstructor}`}
         >
-          {detail.instructor.avatar ? (
+          {instructorPhoto ? (
             <Image
-              src={detail.instructor.avatar}
-              alt={detail.instructor.name}
+              src={instructorPhoto}
+              alt=""
               width={40}
               height={40}
               className="h-10 w-10 rounded-full border border-yellow/60 object-cover"
