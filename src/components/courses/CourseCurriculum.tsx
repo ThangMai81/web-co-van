@@ -57,10 +57,12 @@ export default function CourseCurriculum({
       ? [{ chapter, chapterIndex, lessons }]
       : [];
   });
-  const firstVisibleChapterIndexRef = useRef<number | null>(
-    visibleChapters[0]?.chapterIndex ?? null,
-  );
-  firstVisibleChapterIndexRef.current = visibleChapters[0]?.chapterIndex ?? null;
+  const firstChapterIndex = visibleChapters[0]?.chapterIndex ?? null;
+  const firstVisibleChapterIndexRef = useRef<number | null>(firstChapterIndex);
+  // Chỉ trình nghe điều hướng (gắn một lần) đọc ref này: gán sau khi commit thay vì trong lúc render.
+  useLayoutEffect(() => {
+    firstVisibleChapterIndexRef.current = firstChapterIndex;
+  }, [firstChapterIndex]);
   const visibleLessonCount = visibleChapters.reduce(
     (sum, chapter) => sum + chapter.lessons.length,
     0,
