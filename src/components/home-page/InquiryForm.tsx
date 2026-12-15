@@ -7,6 +7,7 @@ import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "luci
 import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
+import { NAME_PATTERN, NAME_TITLE, PHONE_PATTERN, PHONE_TITLE } from "@/lib/formPatterns";
 
 // Ngày sớm nhất được chọn (yyyy-mm-dd) theo giờ máy người dùng.
 // Chỉ tính trên trình duyệt: máy chủ Render chạy giờ UTC nên từ 0h–7h sáng giờ Việt Nam sẽ lệch một ngày,
@@ -229,6 +230,8 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               placeholder="Nguyễn Văn A"
               autoComplete="name"
               maxLength={120}
+              pattern={NAME_PATTERN}
+              title={NAME_TITLE}
               required
             />
             <Field
@@ -238,8 +241,8 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               placeholder="09xx xxx xxx"
               autoComplete="tel"
               maxLength={30}
-              pattern="[0-9+\(\)\s.\-]{8,30}"
-              title="Số điện thoại gồm 8–30 chữ số (có thể có +, dấu cách, dấu chấm hoặc gạch ngang)."
+              pattern={PHONE_PATTERN}
+              title={PHONE_TITLE}
               required
             />
             <Field

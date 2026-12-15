@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
+import { NAME_PATTERN, NAME_TITLE, PHONE_PATTERN, PHONE_TITLE } from "@/lib/formPatterns";
 
 const TRIP_TITLE = "Leo núi #3 - Chinh phục nóc nhà Đông Dương Tháng 12";
 const TRIP_SCHEDULE = "3 Th12 - 8 Th12, 2026";
@@ -176,6 +177,8 @@ export function TripRegistrationDialog() {
                     name="name"
                     required
                     maxLength={120}
+                    pattern={NAME_PATTERN}
+                    title={NAME_TITLE}
                     placeholder="Nguyễn Văn A"
                     className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   />
@@ -190,8 +193,8 @@ export function TripRegistrationDialog() {
                     type="tel"
                     required
                     maxLength={30}
-                    pattern="[0-9+\(\)\s.\-]{8,30}"
-                    title="Số điện thoại gồm 8–30 chữ số (có thể có +, dấu cách, dấu chấm hoặc gạch ngang)."
+                    pattern={PHONE_PATTERN}
+                    title={PHONE_TITLE}
                     placeholder="09xx xxx xxx"
                     className="w-full rounded-xl border border-blue/15 bg-white px-4 py-3 text-sm text-blue outline-none transition placeholder:text-blue/40 focus:border-yellow focus:ring-2 focus:ring-yellow/20"
                   />
