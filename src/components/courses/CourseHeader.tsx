@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { nameInitial } from "@/lib/nameInitial";
 import { CalendarDays, Clock, Radio, Target } from "lucide-react";
 import StarRating from "@/components/ui/StarRating";
 import { MetaStrip, type MetaItem } from "@/components/detail/DetailHero";
@@ -29,7 +30,7 @@ export default function CourseHeader({
       ? [{ icon: <Target size={16} />, label: "Đối tượng", value: course.targetAudience.trim(), wide: true }]
       : []),
   ];
-  const instructorInitial = detail?.instructor?.name?.trim().split(/\s+/).pop()?.charAt(0);
+  const instructorInitial = nameInitial(detail?.instructor?.name);
 
   return (
     <div className="text-white">
