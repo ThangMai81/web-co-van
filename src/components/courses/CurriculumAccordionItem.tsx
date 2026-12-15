@@ -60,14 +60,26 @@ export default function CurriculumAccordionItem({
         panel.style.height = "auto";
         const h = panel.scrollHeight;
         panel.style.height = `${startHeight}px`;
+        // Chốt chiều cao bắt đầu (px). Thiếu bước này transition tính từ "auto" (lúc đo) nên
+        // không chạy, transitionend không tới và panel kẹt ở chiều cao px + overflow hidden.
+        void panel.offsetHeight;
         return h;
       })();
+
+      if (targetHeight === startHeight) {
+        // Đã đủ cao (vd. vừa xong hiệu ứng vào trang): không có gì để animate → trạng thái mở cuối.
+        panel.style.height = "auto";
+        panel.style.overflow = "visible";
+        panel.style.transition = "";
+        return;
+      }
 
       animFrameRef.current = requestAnimationFrame(() => {
         animFrameRef.current = null;
         panel.style.transition = "height 280ms cubic-bezier(0.22, 1, 0.36, 1)";
         panel.style.height = `${targetHeight}px`;
-        const onEnd = () => {
+        const onEnd = (event: TransitionEvent) => {
+          if (event.target !== panel || event.propertyName !== "height") return;
           panel.removeEventListener("transitionend", onEnd);
           if (isOpenRef.current) {
             panel.style.height = "auto";
@@ -82,13 +94,15 @@ export default function CurriculumAccordionItem({
       panel.style.overflow = "hidden";
       panel.style.height = `${currentHeight}px`;
       panel.style.transition = "";
+      void panel.offsetHeight; // chốt chiều cao px trước khi animate về 0 (khi đang mở ở "auto")
 
       animFrameRef.current = requestAnimationFrame(() => {
         animFrameRef.current = null;
         panel.style.transition = "height 220ms cubic-bezier(0.4, 0, 0.2, 1), visibility 220ms";
         panel.style.height = "0px";
         panel.style.visibility = "hidden";
-        const onEnd = () => {
+        const onEnd = (event: TransitionEvent) => {
+          if (event.target !== panel || event.propertyName !== "height") return;
           panel.removeEventListener("transitionend", onEnd);
           if (!isOpenRef.current) panel.style.transition = "";
         };
