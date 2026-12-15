@@ -32,7 +32,7 @@ export default function VideoModal({
   const backdropAnimationRef = useRef<Animation | null>(null);
   const onCloseRef = useRef(onClose);
   const closingRef = useRef(false);
-  onCloseRef.current = onClose;
+  const closeDialogRef = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -66,8 +66,6 @@ export default function VideoModal({
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
-
-  const closeDialogRef = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
     closeButtonRef.current?.focus({ preventScroll: true });
@@ -162,7 +160,13 @@ export default function VideoModal({
     void Promise.all(animations.map((animation) => animation.finished.catch(() => undefined)))
       .then(finishClose);
   };
-  closeDialogRef.current = closeDialog;
+
+  // Listener Escape (gắn một lần) và finishClose luôn gọi bản mới nhất của closeDialog/onClose.
+  // Gán sau khi commit thay vì trong lúc render; hai layout effect phía trên không gọi các ref này khi mount.
+  useLayoutEffect(() => {
+    onCloseRef.current = onClose;
+    closeDialogRef.current = closeDialog;
+  });
 
   const handleDialogKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== "Tab") return;
