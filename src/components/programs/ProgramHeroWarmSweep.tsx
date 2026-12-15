@@ -73,6 +73,9 @@ export default function ProgramHeroWarmSweep({
     let started = false;
     let isVisible = false;
     let isReady = false;
+    // Giữ `let` khai báo ở đây: nhánh catch bên dưới gọi failOpen() đồng bộ, đọc biến này TRƯỚC dòng gán
+    // `readyTimeout = setTimeout(...)` — đổi thành const ở chỗ gán sẽ ném ReferenceError (TDZ).
+    // eslint-disable-next-line prefer-const -- đọc trước khi gán, xem chú thích trên
     let readyTimeout: number | undefined;
     let animationTimeout: number | undefined;
     let observer: IntersectionObserver | null = null;
