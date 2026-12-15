@@ -221,7 +221,7 @@ export function SignIn() {
                 src="/images/Sunshine_brand_without_slogan.png"
                 alt="Sunshine Center"
                 width={34}
-                height={34}
+                height={33}
               />
               <div className="text-left leading-tight">
                 <div className="font-display text-base font-bold text-blue">

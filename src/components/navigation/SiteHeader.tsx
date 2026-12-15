@@ -124,7 +124,7 @@ export function SiteHeader() {
               src="/images/Sunshine_brand_without_slogan.png"
               alt="Sunshine Center"
               width={42}
-              height={42}
+              height={40}
               loading="eager"
             />
             <div className="leading-tight">
