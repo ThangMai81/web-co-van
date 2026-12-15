@@ -118,6 +118,7 @@ export function ProgramFlowTimeline() {
               className={`${styles.cta} inline-flex items-center gap-2 rounded-full bg-yellow px-6 py-3 text-sm font-bold text-blue`}
             >
               Hỏi tư vấn qua Facebook
+              <span className="sr-only"> (mở trong thẻ mới)</span>
               <span aria-hidden="true" className={styles.ctaArrow}>
                 →
               </span>

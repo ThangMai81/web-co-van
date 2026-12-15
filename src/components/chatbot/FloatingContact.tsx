@@ -7,7 +7,7 @@ export function FloatingContact({ motionActive }: { motionActive: boolean }) {
         href={FACEBOOK_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Facebook Sunshine Center"
+        aria-label="Facebook Sunshine Center (mở trong thẻ mới)"
         className="group relative flex h-14 w-14 items-center justify-center"
       >
         <span className="absolute inset-0 rounded-full bg-[#1877F2]/60 [animation:ping_2.5s_ease-out_infinite]" style={{ animationPlayState: motionActive ? "running" : "paused" }} />
@@ -21,7 +21,7 @@ export function FloatingContact({ motionActive }: { motionActive: boolean }) {
         href={YOUTUBE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Kênh YouTube Sunshine Center"
+        aria-label="Kênh YouTube Sunshine Center (mở trong thẻ mới)"
         className="group relative flex h-14 w-14 items-center justify-center"
       >
         <span className="absolute inset-0 rounded-full bg-[#FF0000]/50 [animation:ping_2.5s_ease-out_infinite]" style={{ animationPlayState: motionActive ? "running" : "paused" }} />

@@ -32,7 +32,8 @@ export default function ProgramVideo({
           rel="noreferrer"
           className="flex aspect-video w-full items-center justify-center bg-blue/5 font-bold text-blue hover:bg-blue/10"
         >
-          Xem video chương trình →
+          Xem video chương trình <span aria-hidden="true">→</span>
+          <span className="sr-only"> (mở trong thẻ mới)</span>
         </a>
       ) : local ? (
         <video
