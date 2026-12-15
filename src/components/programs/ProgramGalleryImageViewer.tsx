@@ -223,26 +223,27 @@ export default function ProgramGalleryImageViewer({
               <button
                 type="button"
                 disabled={activeIndex === 0}
-                aria-label={`Ảnh trước của ${programTitle}, vị trí ${activeIndex}`}
+                aria-label={activeIndex === 0 ? "Ảnh trước (đang ở ảnh đầu tiên)" : `Ảnh trước: ảnh ${activeIndex} trên ${images.length}`}
                 onClick={() => onSelect(activeIndex - 1)}
                 className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45"
               >
                 Ảnh trước
               </button>
             )}
-            <span
-              aria-live="polite"
-              aria-atomic="true"
-              aria-label={`${programTitle}, ảnh ${activeIndex + 1} trên ${images.length}`}
-              className="text-sm font-semibold text-white/75"
-            >
-              {activeIndex + 1} / {images.length}
+            {/* aria-label trên span thường không được máy đọc màn hình đọc khi vùng live đổi: đọc chữ ẩn thay vào. */}
+            <span aria-live="polite" aria-atomic="true" className="text-sm font-semibold text-white/75">
+              <span aria-hidden="true">
+                {activeIndex + 1} / {images.length}
+              </span>
+              <span className="sr-only">
+                Ảnh {activeIndex + 1} trên {images.length}
+              </span>
             </span>
             {images.length > 1 && (
               <button
                 type="button"
                 disabled={activeIndex === images.length - 1}
-                aria-label={`Ảnh tiếp theo của ${programTitle}, vị trí ${activeIndex + 2}`}
+                aria-label={activeIndex === images.length - 1 ? "Ảnh tiếp (đang ở ảnh cuối cùng)" : `Ảnh tiếp: ảnh ${activeIndex + 2} trên ${images.length}`}
                 onClick={() => onSelect(activeIndex + 1)}
                 className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45"
               >

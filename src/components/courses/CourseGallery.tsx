@@ -124,8 +124,13 @@ export default function CourseGallery({
               sizes="96vw"
               className="h-auto max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
-            <figcaption className="mt-3 max-w-2xl text-center text-sm text-white/85">
-              {current.alt} · {active! + 1}/{items.length}
+            {/* aria-live: bấm Ảnh trước/sau thì máy đọc màn hình đọc chú thích ảnh mới. */}
+            <figcaption aria-live="polite" className="mt-3 max-w-2xl text-center text-sm text-white/85">
+              {current.alt} · <span className="sr-only">ảnh </span>
+              {active! + 1}
+              <span aria-hidden="true">/</span>
+              <span className="sr-only"> trên </span>
+              {items.length}
             </figcaption>
             <button
               type="button"
