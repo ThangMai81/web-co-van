@@ -211,8 +211,10 @@ function ProgramGroup({
   items: Program[];
   journeyBridgeTarget?: boolean;
 }) {
+  // id không được có dấu cách: "Sắp diễn ra" -> "group-sap-dien-ra".
+  const headingId = `group-${title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
   return (
-    <section aria-labelledby={`group-${title}`}>
+    <section aria-labelledby={headingId}>
       <div className="mb-6 flex items-center gap-4">
         <span className="relative flex h-3 w-3">
           {dotClassName === "bg-yellow" && (
@@ -220,7 +222,7 @@ function ProgramGroup({
           )}
           <span className={`relative inline-flex h-3 w-3 rounded-full ${dotClassName}`} />
         </span>
-        <h2 id={`group-${title}`} className="font-display text-2xl font-bold text-blue md:text-3xl">
+        <h2 id={headingId} className="font-display text-2xl font-bold text-blue md:text-3xl">
           {title}
         </h2>
         <span className="rounded-full bg-blue px-3 py-1 text-xs font-bold text-yellow">

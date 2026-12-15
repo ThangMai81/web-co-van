@@ -64,7 +64,7 @@ export default function CourseSortSelect({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-controls="course-sort-options"
+        aria-controls={open ? "course-sort-options" : undefined}
         className="flex min-h-11 w-full items-center justify-between gap-2 rounded-full border-2 border-blue bg-blue px-4 py-2.5 text-sm font-bold text-white transition-colors duration-150 hover:bg-blue/90 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:w-auto sm:justify-start"
       >
         <ArrowUpDown size={15} />
