@@ -122,7 +122,8 @@ export function MissionChapterNav() {
     const link = list?.querySelector<HTMLElement>(`a[href="#${activeId}"]`);
     if (!list || !link || list.scrollWidth <= list.clientWidth) return;
     const target = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
-    list.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? "auto" : "smooth" });
   }, [activeId]);
 
   return (
