@@ -63,7 +63,7 @@ export default function CourseCategoryFilterLinks({
         window.matchMedia("(prefers-reduced-motion: no-preference)"),
       ];
     } catch {
-      setSpringingCategory(null);
+      // Effect chỉ chạy một lần khi mount, lúc springingCategory vẫn là null: không có gì để đặt lại.
       return;
     }
 
