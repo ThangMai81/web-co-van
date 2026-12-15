@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import styles from "./Stories.module.css";
+import { nameInitial } from "@/lib/nameInitial";
 
 type Testimonial = {
   _id: string;
@@ -61,7 +62,7 @@ export function TestimonialCard({
 
       <div className="mt-auto flex items-center gap-3 border-t border-white/10 pt-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow font-mono text-sm font-bold text-blue">
-          {testimonial.name.charAt(0).toUpperCase()}
+          {nameInitial(testimonial.name)}
         </div>
         <div>
           <div className="text-sm font-bold text-white">{testimonial.name}</div>
