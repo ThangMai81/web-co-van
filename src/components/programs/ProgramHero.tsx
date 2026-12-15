@@ -43,8 +43,10 @@ export default function ProgramHero({
       : []),
   ];
 
+  // Nền xanh đậm ngay trên section (trùng màu lớp nền DetailHeroBackdrop, nằm dưới lớp đó nên không đổi giao diện):
+  // công cụ kiểm tra (axe/Lighthouse) đọc đúng nền sau chữ trắng thay vì nền kem của trang, và là nền dự phòng.
   return (
-    <section className="relative isolate overflow-hidden text-white">
+    <section className="relative isolate overflow-hidden bg-[#0f2142] text-white">
       <DetailHeroBackdrop image={coverImage} />
       <div className="mx-auto max-w-[var(--page-w)] px-6 pb-20 pt-[88px] md:pb-24 md:pt-[128px] lg:pt-[96px]">
         <Breadcrumb
