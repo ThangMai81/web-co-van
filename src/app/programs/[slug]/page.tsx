@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { programEventSchema } from "@/lib/programEventSchema";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
+import { CATEGORY_LABELS } from "@/lib/programLabels";
 
 export async function generateMetadata({
   params,
@@ -43,10 +44,15 @@ export default async function Page({
 }) {
   const { slug } = await params;
   let title: string | null = null;
+  let category: { name: string; path: string } | null = null;
   let eventData: ReturnType<typeof programEventSchema> = null;
   try {
     const program = await getProgram(slug);
     title = program?.title ?? null;
+    const categoryLabel = program ? CATEGORY_LABELS[program.category] : undefined;
+    if (program && categoryLabel) {
+      category = { name: categoryLabel, path: `/programs?category=${program.category}` };
+    }
     if (program) eventData = programEventSchema(program, getProgramCoverImage(program));
   } catch {
     // Back-end đang khởi động: bỏ qua dữ liệu có cấu trúc, phần trang tự xử lý lỗi.
@@ -57,6 +63,7 @@ export default async function Page({
         <JsonLd
           data={breadcrumbSchema([
             { name: "Chương trình", path: "/programs" },
+            ...(category ? [category] : []),
             { name: title, path: `/programs/${slug}` },
           ])}
         />
