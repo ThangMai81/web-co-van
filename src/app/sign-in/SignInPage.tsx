@@ -234,7 +234,7 @@ export function SignIn() {
             </Link>
 
             <div className={`${styles.card} rounded-2xl border border-blue/10 bg-white/95 p-6 shadow-2xl shadow-blue/10 backdrop-blur`}>
-              <div className={`${styles.tabs} mb-4 flex rounded-full bg-blue/10 p-1`}>
+              <div role="group" aria-label="Chọn đăng nhập hoặc đăng ký" className={`${styles.tabs} mb-4 flex rounded-full bg-blue/10 p-1`}>
                 <span aria-hidden="true" className={styles.tabPill} data-mode={mode} />
                 <button
                   type="button"
@@ -242,6 +242,7 @@ export function SignIn() {
                     setMode("login");
                     setFormError(null);
                   }}
+                  aria-pressed={mode === "login"}
                   className={`flex-1 rounded-full py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
                     mode === "login"
                       ? "text-blue"
@@ -256,6 +257,7 @@ export function SignIn() {
                     setMode("register");
                     setFormError(null);
                   }}
+                  aria-pressed={mode === "register"}
                   className={`flex-1 rounded-full py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
                     mode === "register"
                       ? "text-blue"
