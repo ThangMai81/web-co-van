@@ -140,7 +140,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
 
               <div className="mx-auto max-w-4xl">
                 {hasVideo && (
-                  <div id="program-video" className="scroll-mt-28 md:scroll-mt-32">
+                  <div id="program-video" className="scroll-mt-40">
                     <ProgramVideo url={videoUrl} local={localVideo} programTitle={program.title} />
                   </div>
                 )}
@@ -148,7 +148,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                 {hasRegistration && program.registration && (
                   <div
                     id="program-registration"
-                    className="scroll-mt-28 md:scroll-mt-32"
+                    className="scroll-mt-40"
                   >
                     <ProgramRegistration
                       registration={program.registration}
@@ -163,7 +163,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                   <section
                     id="program-description"
                     aria-labelledby="program-description-heading"
-                    className="mt-8 scroll-mt-28 md:scroll-mt-32"
+                    className="mt-8 scroll-mt-40"
                   >
                     <div className="relative overflow-hidden rounded-[2rem] bg-white px-7 py-9 shadow-[0_30px_60px_-40px_rgb(20_40_80/0.45)] ring-1 ring-blue/5 md:px-12 md:py-12">
                       <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-yellow/15 blur-2xl" />
@@ -228,7 +228,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
               )}
               <div
                 id="program-gallery"
-                className="mx-auto max-w-4xl scroll-mt-28 md:scroll-mt-32"
+                className="mx-auto max-w-4xl scroll-mt-40"
               >
                 <ProgramGallery
                   key={slug}

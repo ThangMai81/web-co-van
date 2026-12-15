@@ -262,7 +262,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                 {hasOverview && (
                   <div
                     id="course-overview"
-                    className="scroll-mt-28 md:scroll-mt-32"
+                    className="scroll-mt-40"
                   >
                     <CourseDescription course={course} detail={detail} />
                   </div>
@@ -270,7 +270,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                 {hasCurriculum && detail && (
                   <div
                     id="course-curriculum"
-                    className="scroll-mt-28 md:scroll-mt-32"
+                    className="scroll-mt-40"
                   >
                     <CourseCurriculum
                       curriculum={detail.curriculum}
@@ -279,7 +279,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                   </div>
                 )}
                 {showVideo && detail && (
-                  <div id="course-video" className="scroll-mt-28 md:scroll-mt-32">
+                  <div id="course-video" className="scroll-mt-40">
                     <CourseIntroVideo
                       videoUrl={detail.videoUrl}
                       instructorName={detail.instructor?.name}
@@ -288,7 +288,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                   </div>
                 )}
                 {gallery.length > 0 && (
-                  <div id="course-gallery" className="scroll-mt-28 md:scroll-mt-32">
+                  <div id="course-gallery" className="scroll-mt-40">
                     <CourseGallery title={course.title} items={gallery} />
                   </div>
                 )}
@@ -317,7 +317,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
             >
               <div
                 id="course-reviews"
-                className="scroll-mt-28 md:scroll-mt-32 rounded-[1.75rem] bg-white p-6 shadow-2xl shadow-black/20 sm:p-8"
+                className="scroll-mt-40 rounded-[1.75rem] bg-white p-6 shadow-2xl shadow-black/20 sm:p-8"
               >
                 <CourseReviews
                   courseId={course._id}
@@ -331,7 +331,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
               {relatedCourses.length > 0 && (
                 <div
                   id="related-courses"
-                  className="scroll-mt-28 md:scroll-mt-32 rounded-[1.75rem] bg-white p-6 shadow-2xl shadow-black/20 sm:p-8"
+                  className="scroll-mt-40 rounded-[1.75rem] bg-white p-6 shadow-2xl shadow-black/20 sm:p-8"
                 >
                   <RelatedCourses courses={relatedCourses} />
                 </div>

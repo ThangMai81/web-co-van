@@ -35,7 +35,7 @@ export default function ProgramHighlights({
       as="section"
       id="program-highlights"
       aria-labelledby="program-highlights-heading"
-      className="min-w-0 scroll-mt-28 md:scroll-mt-32"
+      className="min-w-0 scroll-mt-40"
     >
       <h2
         id="program-highlights-heading"
@@ -73,7 +73,7 @@ export default function ProgramHighlights({
     <section
       id="program-stats"
       aria-labelledby="program-stats-heading"
-      className="min-w-0 scroll-mt-28 md:scroll-mt-32"
+      className="min-w-0 scroll-mt-40"
     >
       <h2
         id="program-stats-heading"
