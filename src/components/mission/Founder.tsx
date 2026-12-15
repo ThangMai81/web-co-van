@@ -20,8 +20,8 @@ const FOUNDER_VALUES = [
 ];
 
 const FOUNDER_STATS = [
-  { key: "first", icon: Clock3, value: "5000+", label: "Giờ khai vấn" },
-  { key: "second", icon: GraduationCap, value: "3000+", label: "Giờ đào tạo" },
+  { key: "first", icon: Clock3, value: "5.000+", label: "Giờ khai vấn" },
+  { key: "second", icon: GraduationCap, value: "3.000+", label: "Giờ đào tạo" },
 ];
 
 export function Founder() {
