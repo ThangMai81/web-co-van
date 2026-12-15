@@ -18,6 +18,12 @@ export function TripRegistrationDialog() {
   const [errorMessage, setErrorMessage] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  // Gửi xong, form (và nút "Gửi" đang được focus) được thay bằng khối "Đã nhận thông tin": chuyển focus tới tiêu đề
+  // khối đó để máy đọc màn hình đọc kết quả, thay vì focus rơi mất trong hộp thoại.
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (status === "success") successHeadingRef.current?.focus();
+  }, [status]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -138,10 +144,10 @@ export function TripRegistrationDialog() {
 
           {status === "success" ? (
             <div className="relative px-6 py-8 sm:px-9 sm:py-10">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-yellow/20 text-2xl font-bold text-blue">
+              <div aria-hidden="true" className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-yellow/20 text-2xl font-bold text-blue">
                 ✓
               </div>
-              <h3 className="font-display text-xl font-bold text-blue">
+              <h3 ref={successHeadingRef} tabIndex={-1} className="font-display text-xl font-bold text-blue focus:outline-none">
                 Đã nhận thông tin đăng ký
               </h3>
               <p className="mt-2 text-sm leading-6 text-blue/70">
@@ -151,7 +157,7 @@ export function TripRegistrationDialog() {
               <button
                 type="button"
                 onClick={closeDialog}
-                className="mt-6 rounded-full bg-yellow px-7 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95"
+                className="mt-6 rounded-full bg-yellow px-7 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
               >
                 Đã hiểu
               </button>
@@ -278,7 +284,7 @@ export function TripRegistrationDialog() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="rounded-full bg-yellow px-8 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow disabled:cursor-wait disabled:opacity-60"
+                  className="rounded-full bg-yellow px-8 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue disabled:cursor-wait disabled:opacity-60"
                 >
                   {status === "loading" ? "Đang gửi…" : "Gửi đăng ký"}
                 </button>
