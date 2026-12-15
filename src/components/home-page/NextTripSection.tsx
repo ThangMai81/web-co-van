@@ -1,6 +1,7 @@
 import { Reveal } from "../animation/Reveal";
 import { TripEyebrow, TripSignup, TripSignupTitle } from "./TripSignup";
 import { CalendarDays, Compass, Flag, Mountain, type LucideIcon } from "lucide-react";
+import { telHref } from "@/lib/phone";
 
 const TRIP_HIGHLIGHTS: { icon: LucideIcon; label: string; desc: string }[] = [
   { icon: Mountain, label: "3.143m", desc: "Độ cao đỉnh Fansipan" },
@@ -69,7 +70,14 @@ export function NextTripSection() {
                 </div>
                 <TripSignup />
                 <p className="mt-4 text-xs font-medium text-white/60">
-                  Liên hệ: 0935 626 186 (Yến Lê)
+                  Liên hệ:{" "}
+                  <a
+                    href={telHref("0935626186")}
+                    className="whitespace-nowrap rounded-sm font-bold text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-yellow hover:decoration-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+                  >
+                    0935 626 186
+                  </a>{" "}
+                  (Yến Lê)
                 </p>
               </div>
             </Reveal>

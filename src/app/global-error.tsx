@@ -28,7 +28,12 @@ export default function GlobalError({ unstable_retry }: ErrorInfo) {
           </p>
           <h1 style={{ fontSize: 28, lineHeight: 1.25, margin: "12px 0 0" }}>Trang tạm thời chưa hiển thị được</h1>
           <p style={{ fontSize: 16, lineHeight: 1.75, margin: "16px 0 0", opacity: 0.8 }}>
-            Bạn vui lòng thử lại sau giây lát. Nếu cần hỗ trợ ngay, hãy gọi 0935 626 186.
+            Bạn vui lòng thử lại sau giây lát. Nếu cần hỗ trợ ngay, hãy gọi{" "}
+            {/* Bấm để gọi trên điện thoại (dạng +84 gọi được cả từ sim nước ngoài). */}
+            <a href="tel:+84935626186" style={{ color: "inherit", fontWeight: 700, whiteSpace: "nowrap", textUnderlineOffset: 3 }}>
+              0935 626 186
+            </a>
+            .
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 28 }}>
             <button
