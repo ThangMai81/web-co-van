@@ -98,7 +98,7 @@ export function Hero() {
               src="/images/coaching/hero-co-yen-ke-sach-4x3.jpg"
               alt="Coach Yến Lê mỉm cười bên kệ sách, tay cầm một cuốn sách"
               fill
-              priority
+              preload
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />

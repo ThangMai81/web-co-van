@@ -80,7 +80,7 @@ export function Coaching() {
                 src="/images/collaborate_team.jpg"
                 alt="Coaching 1:1"
                 fill
-                priority
+                preload
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />

@@ -441,7 +441,7 @@ function InteractiveProgramHeroImageViewer({
           src={src}
           alt={alt}
           fill
-          priority={priority}
+          preload={priority}
           sizes={sizes}
           className="object-contain object-center"
         />
@@ -464,7 +464,7 @@ export default function ProgramHeroImageViewer({
         src={src}
         alt={alt}
         fill
-        priority={priority}
+        preload={priority}
         sizes={sizes}
         className="object-contain object-center"
       />

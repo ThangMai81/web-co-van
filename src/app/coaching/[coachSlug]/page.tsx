@@ -95,7 +95,7 @@ export default async function CoachProfilePage({
                     src={coach.image}
                     alt={coach.isDemo ? `Ảnh minh họa hồ sơ demo của ${coach.name}` : coach.name}
                     fill
-                    priority
+                    preload
                     sizes="(min-width: 1024px) 40vw, 100vw"
                     className={`${m.portraitImg} object-cover`}
                   />
