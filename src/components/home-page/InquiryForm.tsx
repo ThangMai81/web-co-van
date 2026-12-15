@@ -114,6 +114,14 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
   const maxDate = useSyncExternalStore(noSubscribe, latestBookingDate, () => undefined);
   const canSubmit =
     concern && (!needsDetail || concernDetail.trim().length > 0) && (!needsPreferredSlot || (preferredSlot && preferredDate));
+  // Nút gửi bị mờ khi còn thiếu lựa chọn: nói rõ thiếu gì, thay vì để khách đoán.
+  const missingHint = !concern
+    ? "Chọn một điều bạn đang quan tâm ở trên để gửi."
+    : needsDetail && !concernDetail.trim()
+      ? "Ghi ngắn điều bạn muốn chia sẻ ở ô bên trên để gửi."
+      : needsPreferredSlot && !(preferredSlot && preferredDate)
+        ? "Chọn ngày và khung giờ mong muốn để gửi."
+        : "";
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -332,10 +340,10 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
           ) : null}
 
           <div>
-            <span className="mb-3 block font-mono text-xs font-bold uppercase tracking-wider text-blue">
+            <span id="inquiry-concern-label" className="mb-3 block font-mono text-xs font-bold uppercase tracking-wider text-blue">
               Điều bạn đang quan tâm hoặc vướng bận nhất lúc này
             </span>
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            <div role="group" aria-labelledby="inquiry-concern-label" className="grid grid-cols-2 gap-2 sm:gap-3">
               {CONCERNS.map((c) => (
                 <button
                   key={c.value}
@@ -387,6 +395,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
           <button
             type="submit"
             disabled={status === "loading" || !canSubmit}
+            aria-describedby={missingHint && !sentAt ? "inquiry-missing-hint" : undefined}
             className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-yellow py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {status === "loading" ? (
@@ -420,6 +429,11 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               </>
             )}
           </button>
+          {missingHint && status !== "loading" && !sentAt && (
+            <p id="inquiry-missing-hint" className="mt-3 text-center text-sm font-medium text-blue/70">
+              {missingHint}
+            </p>
+          )}
           {status === "loading" && <SlowServerHint className="mt-3 text-center" />}
           {sentAt && status !== "loading" && (
             <p className="mt-3 text-center text-sm font-medium text-blue/80">
