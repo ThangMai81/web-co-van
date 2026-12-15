@@ -50,7 +50,8 @@ export default async function Page({
   try {
     const data = await getCourseDetail(slug);
     if (data) {
-      const { course } = data;
+      const { course, detail } = data;
+      const image = shareImage(getCourseDisplayImage({ slug, title: course.title, thumbnail: detail?.thumbnail }));
       schema = {
         "@context": "https://schema.org",
         "@type": "Course",
@@ -58,7 +59,8 @@ export default async function Page({
         description: metaDescription(course.description || course.slogan, 300) ?? course.title,
         url: `${siteUrl()}/courses/${slug}`,
         inLanguage: "vi",
-        provider: { "@type": "EducationalOrganization", name: "Sunshine Center", url: siteUrl() },
+        ...(image ? { image: image.startsWith("/") ? `${siteUrl()}${image}` : image } : {}),
+        provider: { "@type": "EducationalOrganization", "@id": `${siteUrl()}/#organization`, name: "Sunshine Center", url: siteUrl() },
       };
       crumbs = breadcrumbSchema([
         { name: "Khóa học", path: "/courses" },
