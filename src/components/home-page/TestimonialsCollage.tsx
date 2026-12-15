@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/animation/Reveal";
 import { Quote } from "@/lib/icons";
 import { getCachedApiJson } from "@/lib/apiCache";
+import { nameInitial } from "@/lib/nameInitial";
 
 type Testimonial = {
   _id: string;
@@ -58,7 +59,7 @@ export async function TestimonialsCollage() {
                 </p>
                 <div className="flex items-center gap-3 border-t border-blue/10 pt-5">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-yellow font-mono text-sm font-bold text-blue">
-                    {t.name.charAt(0).toUpperCase()}
+                    {nameInitial(t.name)}
                   </div>
                   <div>
                     <div className="text-sm font-bold text-blue">{t.name}</div>

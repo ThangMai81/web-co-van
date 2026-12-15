@@ -11,6 +11,7 @@ import { friendlyError } from "@/lib/friendlyError";
 import { signInHref } from "@/lib/signInHref";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
+import { nameInitial } from "@/lib/nameInitial";
 
 export default function CourseReviews({
   courseId,
@@ -187,7 +188,7 @@ export default function CourseReviews({
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-yellow font-mono text-sm font-bold text-blue">
-                    {review.user.name.charAt(0).toUpperCase()}
+                    {nameInitial(review.user.name)}
                   </div>
                   <div>
                     <span className="font-bold text-blue">{review.user.name}</span>
