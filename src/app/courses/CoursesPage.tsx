@@ -170,6 +170,14 @@ export default async function CoursesPage({
         <div className="mx-auto max-w-[var(--page-w)] px-6">
           {/* Tiêu đề ẩn cho máy đọc màn hình: thẻ khóa học (h3) nằm dưới một h2, không nhảy cóc cấp. */}
           <h2 id="danh-sach-khoa-hoc-heading" className="sr-only">Danh sách khóa học</h2>
+          {/* Tìm/lọc giữ con trỏ ở ô tìm hoặc nút lọc: báo số kết quả cho máy đọc màn hình (vùng luôn có sẵn để đọc khi chữ đổi). */}
+          <p role="status" className="sr-only">
+            {isLoaded && (search || category)
+              ? courses.length === 0
+                ? search ? `Không tìm thấy khóa học nào khớp với “${search}”.` : "Không có khóa học phù hợp."
+                : `${courses.length} khóa học${search ? ` khớp với “${search}”` : ""}.`
+              : ""}
+          </p>
           {!isLoaded ? (
             <CatalogListUnavailable />
           ) : courses.length === 0 ? (

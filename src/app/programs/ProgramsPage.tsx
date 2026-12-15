@@ -162,6 +162,14 @@ export default async function ProgramsPage({
 
       <section aria-label="Danh sách chương trình" className="bg-blue/[0.025] py-10 md:py-14">
         <div className="mx-auto max-w-[var(--page-w)] px-6">
+          {/* Bấm lọc giữ con trỏ ở nút lọc: báo số chương trình cho máy đọc màn hình. */}
+          <p role="status" className="sr-only">
+            {isLoaded && (category || status)
+              ? programs.length === 0
+                ? "Chưa có chương trình nào phù hợp với bộ lọc."
+                : `${programs.length} chương trình phù hợp.`
+              : ""}
+          </p>
           {!isLoaded ? (
             <CatalogListUnavailable />
           ) : programs.length === 0 ? (
