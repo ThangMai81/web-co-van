@@ -4,10 +4,12 @@ import { StoriesList } from "@/components/stories/StoriesList";
 
 export function StoriesPage() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <SiteHeader />
-      <StoriesList />
+      <main>
+        <StoriesList />
+      </main>
       <SiteFooter />
-    </main>
+    </div>
   );
 }

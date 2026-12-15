@@ -137,7 +137,7 @@ export function SiteHeader() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-10 text-sm font-medium text-ink lg:flex">
+          <nav aria-label="Điều hướng trang" className="hidden items-center gap-10 text-sm font-medium text-ink lg:flex">
             {NAV_LINKS.map((link) =>
               (() => {
                 const isActive =

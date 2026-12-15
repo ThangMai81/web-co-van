@@ -12,18 +12,20 @@ import { InquiryForm } from "./home-page/InquiryForm";
 
 export function HomePage() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <SiteHeader />
-      <Hero />
-      <CourseProgramChoice />
-      <WhySection />
-      <TestimonialsCollage />
-      <VideoGallery />
-      <AboutSection />
-      <VoicesSection />
-      <InquiryForm />
-      <NextTripSection />
+      <main>
+        <Hero />
+        <CourseProgramChoice />
+        <WhySection />
+        <TestimonialsCollage />
+        <VideoGallery />
+        <AboutSection />
+        <VoicesSection />
+        <InquiryForm />
+        <NextTripSection />
+      </main>
       <SiteFooter />
-    </main>
+    </div>
   );
 }

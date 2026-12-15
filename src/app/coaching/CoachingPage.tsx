@@ -11,17 +11,19 @@ import { FAQ } from "@/components/coaching/FAQ";
 
 export function CoachingPage() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <SiteHeader />
-      <Hero />
-      <Audience />
-      <VideoDemo />
-      <Process />
-      <ProcessVideo />
-      <About />
-      <FAQ />
-      <CTA />
+      <main>
+        <Hero />
+        <Audience />
+        <VideoDemo />
+        <Process />
+        <ProcessVideo />
+        <About />
+        <FAQ />
+        <CTA />
+      </main>
       <SiteFooter />
-    </main>
+    </div>
   );
 }

@@ -11,19 +11,21 @@ import { MissionChapterNav } from "@/components/mission/MissionChapterNav";
 
 export function MissionPage() {
   return (
-    <main className="min-h-screen overflow-x-clip">
+    <div className="min-h-screen overflow-x-clip">
       <SiteHeader />
-      <Hero />
-      <div>
-        <MissionChapterNav />
-        <WhatIsSunshine />
-        <JourneyInside />
-        <Mission />
-        <CultureAndValues />
-        <Founder />
-      </div>
-      <MissionClosing />
+      <main>
+        <Hero />
+        <div>
+          <MissionChapterNav />
+          <WhatIsSunshine />
+          <JourneyInside />
+          <Mission />
+          <CultureAndValues />
+          <Founder />
+        </div>
+        <MissionClosing />
+      </main>
       <SiteFooter />
-    </main>
+    </div>
   );
 }

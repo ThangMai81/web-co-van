@@ -18,8 +18,8 @@ export function MissionChapterNav() {
 
   useEffect(() => {
     const nav = navRef.current;
-    const main = nav?.closest("main");
-    const header = main?.querySelector<HTMLElement>("header");
+    // Thanh menu của trang (SiteHeader) nằm ngoài <main> — là thẻ <header> đầu tiên của trang.
+    const header = document.querySelector<HTMLElement>("header");
     if (!nav || !header) return;
 
     const sections = CHAPTERS.flatMap(([id]) => {
