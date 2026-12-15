@@ -96,6 +96,12 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
     return Boolean(element.closest("button") || railRef.current?.contains(element));
   }, []);
 
+  // Chỉ hiện lĩnh vực có ít nhất một coach — nút lọc dẫn tới "0 hồ sơ" chỉ làm khách cụt đường.
+  const availableFilters = useMemo(
+    () => FILTERS.filter((filter) => filter === "Tất cả" || coaches.some((coach) => coach.focusAreas.includes(filter))),
+    [coaches],
+  );
+
   const visibleCoaches = useMemo(() => {
     const query = normalizeSearchText(searchQuery.trim());
     return coaches.filter((coach) => {
@@ -580,7 +586,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         </div>
       </div>
       <div className="mb-5 flex flex-wrap gap-3" aria-label="Lọc theo lĩnh vực đồng hành">
-        {FILTERS.map((filter) => <button key={filter} type="button" onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter} className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition ${activeFilter === filter ? "border-yellow bg-yellow text-blue" : "border-white/30 text-white hover:border-yellow hover:text-yellow"}`}>{filter}</button>)}
+        {availableFilters.map((filter) => <button key={filter} type="button" onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter} className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition ${activeFilter === filter ? "border-yellow bg-yellow text-blue" : "border-white/30 text-white hover:border-yellow hover:text-yellow"}`}>{filter}</button>)}
       </div>
       <div className={styles.resultsHeader}><p className="text-sm text-white/65" aria-live="polite">{visibleCoaches.length} hồ sơ phù hợp{activeFilter !== "Tất cả" ? " · " + activeFilter : ""}{searchQuery.trim() ? " · “" + searchQuery.trim() + "”" : ""}</p></div>
 
