@@ -21,6 +21,20 @@ function courseMetaDescription(text: string | undefined, format?: string | null,
   return metaDescription(schedule?.trim() && withSchedule.length <= 160 ? withSchedule : `${sentence}${kind} cùng Sunshine Center.`);
 }
 
+// Hình thức + lịch học (đúng như trên trang) cho Google; không ghi giá vì trang không hiển thị giá.
+function courseInstance(format?: string | null, schedule?: string | null) {
+  const label = formatLabel(format);
+  const courseMode = label === "Trực tuyến" ? "Online" : label === "Trực tiếp" ? "Onsite" : null;
+  if (!courseMode) return {};
+  return {
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode,
+      ...(schedule?.trim() ? { description: `Lịch học: ${schedule.trim()}` } : {}),
+    },
+  };
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -76,6 +90,7 @@ export default async function Page({
         inLanguage: "vi",
         ...(image ? { image: image.startsWith("/") ? `${siteUrl()}${image}` : image } : {}),
         provider: { "@type": "EducationalOrganization", "@id": `${siteUrl()}/#organization`, name: "Sunshine Center", url: siteUrl() },
+        ...courseInstance(course.format, course.schedule),
       };
       crumbs = breadcrumbSchema([
         { name: "Khóa học", path: "/courses" },
