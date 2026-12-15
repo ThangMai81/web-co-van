@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import AuthScene from "@/components/auth/AuthScene";
 import Link from "next/link";
@@ -14,6 +14,16 @@ export function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  // Khi form đổi sang khối "Kiểm tra email" (hoặc ngược lại), nút đang được focus biến mất và focus rơi về đầu trang:
+  // chuyển focus tới tiêu đề mới / ô email để người dùng bàn phím và máy đọc màn hình biết chuyện gì vừa xảy ra.
+  const focusAfterSwap = useRef(false);
+  const sentHeadingRef = useRef<HTMLHeadingElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!focusAfterSwap.current) return;
+    focusAfterSwap.current = false;
+    (sent ? sentHeadingRef.current : emailInputRef.current)?.focus();
+  }, [sent]);
   const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
@@ -34,6 +44,7 @@ export function ForgotPassword() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Có lỗi xảy ra");
 
+      focusAfterSwap.current = true;
       setSent(true);
     } catch (err) {
       setError(friendlyError(err, "Có lỗi xảy ra"));
@@ -124,7 +135,7 @@ export function ForgotPassword() {
                       />
                     </svg>
                   </div>
-                  <h1 id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue">
+                  <h1 ref={sentHeadingRef} tabIndex={-1} id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue focus:outline-none">
                     Kiểm tra email của bạn
                   </h1>
                   <p className="text-sm text-blue/70">
@@ -139,7 +150,10 @@ export function ForgotPassword() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSent(false)}
+                    onClick={() => {
+                      focusAfterSwap.current = true;
+                      setSent(false);
+                    }}
                     className="mt-4 text-sm font-bold text-blue underline underline-offset-2 hover:text-[#8a6300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
                   >
                     Nhập sai email? Dùng email khác
@@ -162,6 +176,7 @@ export function ForgotPassword() {
                         Email
                       </span>
                       <input
+                        ref={emailInputRef}
                         type="email"
                         autoComplete="email"
                         value={email}

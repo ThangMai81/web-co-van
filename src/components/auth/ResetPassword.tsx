@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import AuthScene from "@/components/auth/AuthScene";
 import Link from "next/link";
@@ -20,6 +20,12 @@ export function ResetPassword({ token }: { token: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  // Form (và nút đang được focus) được thay bằng khối "Thành công!": chuyển focus tới tiêu đề đó để máy đọc màn hình
+  // đọc kết quả, thay vì focus rơi về đầu trang trong lúc chờ chuyển sang trang đăng nhập.
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (success) successHeadingRef.current?.focus();
+  }, [success]);
   // Liên kết hết hạn/không hợp lệ: gõ lại mật khẩu cũng vô ích → chỉ đường xin liên kết mới.
   const [linkExpired, setLinkExpired] = useState(false);
   const router = useRouter();
@@ -124,12 +130,12 @@ export function ResetPassword({ token }: { token: string }) {
             >
               {success ? (
                 <div className={`${motion.successIn} py-2 text-center`}>
-                  <h1 id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue">
+                  <h1 ref={successHeadingRef} tabIndex={-1} id="noi-dung" className="mb-2 font-display text-xl font-bold text-blue focus:outline-none">
                     Thành công!
                   </h1>
                   <p className="text-sm text-blue/70">
                     Mật khẩu đã được đặt lại. Đang chuyển bạn tới trang đăng
-                    nhập...
+                    nhập…
                   </p>
                 </div>
               ) : (
