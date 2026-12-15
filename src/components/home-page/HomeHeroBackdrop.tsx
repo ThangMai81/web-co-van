@@ -8,6 +8,10 @@ const VIDEO_SOURCE = "/videos/home-fansipan-0147-loop.mp4";
 // Bản 540p nhẹ hơn (~1,5 MB thay vì 2 MB) cho màn hình điện thoại.
 const MOBILE_VIDEO_SOURCE = "/videos/home-fansipan-0147-loop-540.mp4";
 const SMALL_SCREEN_QUERY = "(max-width: 767px)";
+// Điện thoại cầm dọc chỉ thấy một dải dọc của video ngang (object-position 80%): dùng bản đã cắt sẵn dải đó
+// (x 444–849 của khung 960×540, vừa mọi tỉ lệ dọc tới 3:4) — 0,64MB thay vì 1,4MB, cùng cảnh quay.
+const MOBILE_PORTRAIT_VIDEO_SOURCE = "/videos/home-fansipan-0147-loop-540-portrait.mp4";
+const PORTRAIT_SMALL_SCREEN_QUERY = "(max-width: 767px) and (max-aspect-ratio: 3/4)";
 const POSTER_SOURCE = "/images/home-fansipan-0147-poster.jpg";
 const SECTION_CONTROL_SIZE_REM = 2.75;
 const SECTION_CONTROL_INSET_REM = 1;
@@ -147,6 +151,14 @@ function getServerSmallScreen() {
   return false;
 }
 
+function subscribeToPortraitSmallScreen(listener: () => void) {
+  return subscribeToPreference(window.matchMedia?.(PORTRAIT_SMALL_SCREEN_QUERY), listener);
+}
+
+function getPortraitSmallScreen() {
+  return window.matchMedia?.(PORTRAIT_SMALL_SCREEN_QUERY).matches ?? false;
+}
+
 export function HomeHeroBackdrop({
   variant = "home",
   videoSource: desktopVideoSource = VIDEO_SOURCE,
@@ -165,9 +177,18 @@ export function HomeHeroBackdrop({
     getSmallScreen,
     getServerSmallScreen,
   );
+  const portraitSmallScreen = useSyncExternalStore(
+    subscribeToPortraitSmallScreen,
+    getPortraitSmallScreen,
+    getServerSmallScreen,
+  );
   const smallScreenSource =
     mobileVideoSource ??
-    (desktopVideoSource === VIDEO_SOURCE ? MOBILE_VIDEO_SOURCE : undefined);
+    (desktopVideoSource === VIDEO_SOURCE
+      ? portraitSmallScreen
+        ? MOBILE_PORTRAIT_VIDEO_SOURCE
+        : MOBILE_VIDEO_SOURCE
+      : undefined);
   const videoSource =
     smallScreen && smallScreenSource ? smallScreenSource : desktopVideoSource;
   const stageRef = useRef<HTMLDivElement>(null);
