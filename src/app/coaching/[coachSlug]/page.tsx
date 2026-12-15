@@ -168,7 +168,7 @@ export default async function CoachProfilePage({
           <div>
             <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Hành trình của người đồng hành</p>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-blue md:text-5xl">
-              <span className="mr-1 inline-block align-[-.08em] font-serif text-7xl italic text-yellow md:text-8xl">C</span>
+              <span className="mr-1 inline-block align-[-.08em] font-serif text-7xl italic text-[#8a6300] md:text-8xl">C</span>
               âu chuyện của {coach.name.split(" ").slice(-1)[0]}
             </h2>
             {coach.detailsNeedConfirmation && (
