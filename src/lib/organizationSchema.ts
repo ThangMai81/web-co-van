@@ -11,7 +11,16 @@ export function organizationSchema() {
     url: base,
     logo: `${base}/images/Sunshine_brand_without_slogan.png`,
     slogan: "Values Create Brand",
+    legalName: "Công ty TNHH Mặt Trời Tỏa Sáng The Sunshine",
+    taxID: "0402276590",
     telephone: "+84935626186",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Số 21 đường số 04, Khu đô thị quốc tế Đa Phước",
+      addressLocality: "Phường Hải Châu",
+      addressRegion: "Đà Nẵng",
+      addressCountry: "VN",
+    },
     sameAs: [FACEBOOK_URL, YOUTUBE_URL],
   };
 }
