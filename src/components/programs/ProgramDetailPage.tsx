@@ -5,6 +5,8 @@ import { PROGRAM_VIDEOS, realVideoUrl } from "@/lib/programVideos";
 import ProgramHighlights from "./ProgramHighlights";
 import ProgramGallery from "./ProgramGallery";
 import ProgramRegistration from "./ProgramRegistration";
+import ProgramSurveyResults from "./ProgramSurveyResults";
+import { PROGRAM_SURVEYS } from "@/lib/programSurveys";
 import { ProgramClosingCTA } from "./ProgramClosingCTA";
 import type { Program } from "@/types/program";
 import { fetchDetailRouteData } from "@/lib/detailRouteFetch";
@@ -98,8 +100,9 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
     contactPhone.trim().length > 0
       ? contactPhone.trim()
       : undefined;
+  const survey = PROGRAM_SURVEYS[slug];
   const hasInformationSections = Boolean(
-    hasVideo || hasRegistration || description,
+    hasVideo || hasRegistration || description || survey,
   );
   const sectionItems = [
     ...(hasVideo ? [{ id: "program-video", label: "Video" }] : []),
@@ -107,6 +110,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
       ? [{ id: "program-registration", label: "Đăng ký" }]
       : []),
     ...(description ? [{ id: "program-description", label: "Giới thiệu" }] : []),
+    ...(survey ? [{ id: "program-survey", label: "Cảm nhận" }] : []),
     ...(highlights.length > 0
       ? [{ id: "program-highlights", label: "Điểm nổi bật" }]
       : []),
@@ -184,6 +188,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                   </section>
                 )}
 
+                {survey && <ProgramSurveyResults survey={survey} />}
               </div>
             </div>
           </section>
