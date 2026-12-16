@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { toYoutubeEmbedUrl } from "@/lib/programLabels";
+import { videoSrc } from "@/lib/videoSrc";
 
 /**
  * Video ở trang chi tiết khóa học.
@@ -44,7 +45,7 @@ export default function CourseIntroVideo({
             <>
               <video
                 ref={videoRef}
-                src="/videos/gioi-thieu-khoa-hoc.mp4"
+                src={videoSrc("/videos/gioi-thieu-khoa-hoc.mp4")}
                 poster="/images/courses/video-gioi-thieu-khoa-hoc-poster.jpg"
                 preload="metadata"
                 playsInline

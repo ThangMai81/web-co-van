@@ -4,13 +4,14 @@ import styles from "./CTA.module.css";
 import { Reveal } from "@/components/animation/Reveal";
 import { HomeHeroBackdrop } from "@/components/home-page/HomeHeroBackdrop";
 import { contactHref } from "@/lib/contactHref";
+import { videoSrc } from "@/lib/videoSrc";
 
 export function CTA() {
   return (
     <section id="booking" className="relative isolate overflow-hidden bg-blue px-6 py-24 text-center text-white">
       <HomeHeroBackdrop
         variant="coaching"
-        videoSource="/videos/home-forest-loop.mp4"
+        videoSource={videoSrc("/videos/home-forest-loop.mp4")}
         posterSource="/images/home-forest-poster.jpg"
         controlPlacement="section-bottom"
       />

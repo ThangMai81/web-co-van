@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Reveal } from "@/components/animation/Reveal";
+import { videoSrc } from "@/lib/videoSrc";
 
 export function ProcessVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -31,7 +32,7 @@ export function ProcessVideo() {
             <div className="group relative aspect-video overflow-hidden rounded-3xl border border-blue/10 bg-blue shadow-[0_24px_60px_rgba(20,40,80,.18)]">
               <video
                 ref={videoRef}
-                src="/videos/quy-trinh-dong-hanh.mp4"
+                src={videoSrc("/videos/quy-trinh-dong-hanh.mp4")}
                 preload="metadata"
                 playsInline
                 className="h-full w-full object-cover"

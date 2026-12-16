@@ -2,6 +2,7 @@ import { CoachDirectory } from "@/components/coaching/CoachDirectory";
 import { Reveal } from "@/components/animation/Reveal";
 import { HomeHeroBackdrop } from "@/components/home-page/HomeHeroBackdrop";
 import { getCoaches } from "@/data/coaches";
+import { videoSrc } from "@/lib/videoSrc";
 
 export async function About() {
   const coaches = await getCoaches();
@@ -10,7 +11,7 @@ export async function About() {
     <section id="companions" className="relative isolate scroll-mt-24 overflow-hidden bg-blue px-6 py-24 text-white">
       <HomeHeroBackdrop
         variant="coaching"
-        videoSource="/videos/home-fansipan-loop.mp4"
+        videoSource={videoSrc("/videos/home-fansipan-loop.mp4")}
         posterSource="/images/home-fansipan-poster.jpg"
       />
       <div className="relative z-10 mx-auto max-w-[var(--page-w)]">

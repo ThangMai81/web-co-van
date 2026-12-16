@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Ear, Lightbulb, Footprints, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/animation/Reveal";
+import { videoSrc } from "@/lib/videoSrc";
 
 const SESSION_BEATS: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -59,7 +60,7 @@ export function VideoDemo() {
             <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/15 bg-black shadow-2xl shadow-black/40">
               <video
                 ref={videoRef}
-                src="/videos/coaching-1-1-dien-ra-the-nao.mp4"
+                src={videoSrc("/videos/coaching-1-1-dien-ra-the-nao.mp4")}
                 poster="/images/coaching/video-buoi-coaching-poster.jpg"
                 preload="metadata"
                 playsInline

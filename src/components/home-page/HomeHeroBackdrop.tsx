@@ -3,14 +3,15 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Pause, Play } from "lucide-react";
 import styles from "./HomeHeroBackdrop.module.css";
+import { videoSrc } from "@/lib/videoSrc";
 
-const VIDEO_SOURCE = "/videos/home-fansipan-0147-loop.mp4";
+const VIDEO_SOURCE = videoSrc("/videos/home-fansipan-0147-loop.mp4");
 // Bản 540p nhẹ hơn (~1,5 MB thay vì 2 MB) cho màn hình điện thoại.
-const MOBILE_VIDEO_SOURCE = "/videos/home-fansipan-0147-loop-540.mp4";
+const MOBILE_VIDEO_SOURCE = videoSrc("/videos/home-fansipan-0147-loop-540.mp4");
 const SMALL_SCREEN_QUERY = "(max-width: 767px)";
 // Điện thoại cầm dọc chỉ thấy một dải dọc của video ngang (object-position 80%): dùng bản đã cắt sẵn dải đó
 // (x 444–849 của khung 960×540, vừa mọi tỉ lệ dọc tới 3:4) — 0,64MB thay vì 1,4MB, cùng cảnh quay.
-const MOBILE_PORTRAIT_VIDEO_SOURCE = "/videos/home-fansipan-0147-loop-540-portrait.mp4";
+const MOBILE_PORTRAIT_VIDEO_SOURCE = videoSrc("/videos/home-fansipan-0147-loop-540-portrait.mp4");
 const PORTRAIT_SMALL_SCREEN_QUERY = "(max-width: 767px) and (max-aspect-ratio: 3/4)";
 const POSTER_SOURCE = "/images/home-fansipan-0147-poster.jpg";
 const SECTION_CONTROL_SIZE_REM = 2.75;
