@@ -73,7 +73,7 @@ export function NextTripSection() {
                   Liên hệ:{" "}
                   <a
                     href={telHref("0935626186")}
-                    className="whitespace-nowrap rounded-sm font-bold text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-yellow hover:decoration-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+                    className="-my-2 inline-block whitespace-nowrap rounded-sm py-2 font-bold text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-yellow hover:decoration-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
                   >
                     0935 626 186
                   </a>{" "}
