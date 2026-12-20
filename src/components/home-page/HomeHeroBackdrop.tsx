@@ -213,6 +213,11 @@ export function HomeHeroBackdrop({
   const [stageVisibilityRatio, setStageVisibilityRatio] = useState(0);
   const [sectionControlVisible, setSectionControlVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
+  // Bản "coaching" là nền của các mục nằm sâu dưới trang: ảnh poster (200–350 KB) chỉ tải khi mục sắp vào
+  // màn hình, không tải ngay lúc mở trang. Bản "home" là hero đầu trang nên vẫn tải ngay.
+  const defersPoster = variant === "coaching";
+  const [posterNear, setPosterNear] = useState(false);
+  const showPoster = !defersPoster || posterNear;
   const [userPaused, setUserPaused] = useState(false);
   const [videoMetadataReady, setVideoMetadataReady] = useState(false);
   const [mediaReady, setMediaReady] = useState(false);
@@ -723,6 +728,26 @@ export function HomeHeroBackdrop({
   }, [requiresSectionControlVisibility]);
 
   useEffect(() => {
+    if (!defersPoster || posterNear) return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setPosterNear(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setPosterNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "1000px 0px" },
+    );
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [defersPoster, posterNear]);
+
+  useEffect(() => {
     const updateVisibility = () => setPageVisible(!document.hidden);
     updateVisibility();
     document.addEventListener("visibilitychange", updateVisibility);
@@ -859,27 +884,29 @@ export function HomeHeroBackdrop({
         aria-hidden="true"
       >
         <div className={styles.mediaPlane}>
-          <object
-            className={styles.posterFallback}
-            data={posterSource}
-            type="image/jpeg"
-            aria-hidden="true"
-            tabIndex={-1}
-          >
+          {showPoster && (
             <object
-              className={styles.posterFallbackSecondary}
-              data="/images/home-opening-sunshine.jpg"
+              className={styles.posterFallback}
+              data={posterSource}
               type="image/jpeg"
               aria-hidden="true"
               tabIndex={-1}
             >
-              <span className={styles.posterFallbackEmpty} aria-hidden="true" />
+              <object
+                className={styles.posterFallbackSecondary}
+                data="/images/home-opening-sunshine.jpg"
+                type="image/jpeg"
+                aria-hidden="true"
+                tabIndex={-1}
+              >
+                <span className={styles.posterFallbackEmpty} aria-hidden="true" />
+              </object>
             </object>
-          </object>
+          )}
           <video
             ref={videoRef}
             className={styles.video}
-            poster={posterSource}
+            poster={showPoster ? posterSource : undefined}
             muted
             playsInline
             loop
