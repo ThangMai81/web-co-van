@@ -225,9 +225,11 @@ export default function VideoModal({
         <X size={20} />
       </button>
 
+      {/* Rộng tối đa theo cả chiều cao màn (16:9, chừa 6rem cho nút Đóng): điện thoại xoay ngang không còn cắt mất
+          đáy video (thanh điều khiển YouTube) và nút Đóng không đè lên video. */}
       <div
         ref={mediaRef}
-        className="relative z-10 aspect-video w-full max-w-4xl overflow-hidden rounded-xl shadow-2xl"
+        className="relative z-10 aspect-video w-full max-w-4xl supports-[height:100dvh]:max-w-[min(56rem,calc((100dvh_-_6rem)*16/9))] overflow-hidden rounded-xl shadow-2xl"
       >
         {/* Chỉ iframe này mới thật sự load lúc bấm play, không load sẵn cho cả 6 video cùng lúc */}
         {playerMounted && (
