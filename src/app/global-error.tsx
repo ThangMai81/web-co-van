@@ -1,10 +1,13 @@
 "use client";
 
 import type { ErrorInfo } from "next/error";
+import { useReloadOnChunkLoadError } from "@/lib/chunkLoadError";
 
 // Chỉ hiện khi chính layout gốc bị lỗi. Trang này thay cả layout nên không có CSS chung/phông chữ:
 // dùng style viết thẳng, giữ màu thương hiệu.
-export default function GlobalError({ unstable_retry }: ErrorInfo) {
+export default function GlobalError({ error, unstable_retry }: ErrorInfo) {
+  // Lỗi tải file JS sau khi deploy bản mới: tự tải lại trang một lần (xem lib/chunkLoadError).
+  useReloadOnChunkLoadError(error);
   return (
     <html lang="vi">
       <body
