@@ -422,7 +422,7 @@ export function SignIn() {
             </ul>
 
             <p className="mt-3 text-center text-xs text-blue/70">
-              <Link href="/" className="hover:text-yellow">
+              <Link href="/" className="-my-2 inline-block py-2 hover:text-yellow">
                 <span aria-hidden="true">← </span>Quay về trang chủ
               </Link>
             </p>

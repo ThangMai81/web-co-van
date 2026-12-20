@@ -229,7 +229,7 @@ export function ResetPassword({ token }: { token: string }) {
               className={`${motion.formEnter} mt-3 text-center text-xs text-blue/70`}
               style={{ "--d": "420ms" } as React.CSSProperties}
             >
-              <Link href="/sign-in" className="hover:text-yellow">
+              <Link href="/sign-in" className="-my-2 inline-block py-2 hover:text-yellow">
                 <span aria-hidden="true">← </span>Quay lại đăng nhập
               </Link>
             </p>
