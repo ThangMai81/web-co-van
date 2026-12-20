@@ -83,6 +83,17 @@ export default function ProgramGrid({
     visible: false,
   });
   const gridRef = useRef<HTMLDivElement>(null);
+  // "Xem thêm" bằng bàn phím: đưa focus tới thẻ mới đầu tiên (nút có thể biến mất khi đã hiện hết).
+  const focusFromIndex = useRef<number | null>(null);
+  useEffect(() => {
+    const index = focusFromIndex.current;
+    if (index === null) return;
+    focusFromIndex.current = null;
+    gridRef.current
+      ?.querySelectorAll<HTMLElement>("[data-program-journey-slug]")
+      [index]?.querySelector<HTMLElement>("a[href]")
+      ?.focus();
+  }, [visible]);
   const routePathRef = useRef<SVGPathElement>(null);
   const { stage } = useProgramJourneySequence();
   const bridgeEligible = useJourneyBridgeEligibility();
@@ -227,7 +238,10 @@ export default function ProgramGrid({
         <div className="mt-8 flex justify-center">
           <button
             type="button"
-            onClick={() => setVisible((v) => v + PAGE_SIZE)}
+            onClick={() => {
+              focusFromIndex.current = visible;
+              setVisible((v) => v + PAGE_SIZE);
+            }}
             className="rounded-full border-2 border-blue bg-white px-8 py-2.5 text-sm font-bold text-blue transition hover:bg-blue hover:text-white"
           >
             Xem thêm ({items.length - visible} chương trình)
