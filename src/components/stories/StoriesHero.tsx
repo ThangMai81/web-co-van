@@ -86,7 +86,7 @@ export function StoriesHero({ count }: { count: number }) {
             <span className="grid h-9 w-9 place-items-center rounded-full border border-yellow/50 text-yellow">
               {count}
             </span>{" "}
-            câu chuyện đang chờ bạn đọc ↓
+            <span>câu chuyện đang chờ bạn đọc <span aria-hidden="true">↓</span></span>
           </a>
         ) : null}
       </div>

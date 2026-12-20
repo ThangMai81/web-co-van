@@ -205,7 +205,7 @@ export function ForgotPassword() {
               style={{ "--d": "420ms" } as React.CSSProperties}
             >
               <Link href="/sign-in" className="hover:text-yellow">
-                ← Quay lại đăng nhập
+                <span aria-hidden="true">← </span>Quay lại đăng nhập
               </Link>
             </p>
           </div>

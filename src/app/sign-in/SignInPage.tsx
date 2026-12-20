@@ -424,7 +424,7 @@ export function SignIn() {
 
             <p className="mt-3 text-center text-xs text-blue/70">
               <Link href="/" className="hover:text-yellow">
-                ← Quay về trang chủ
+                <span aria-hidden="true">← </span>Quay về trang chủ
               </Link>
             </p>
           </div>
