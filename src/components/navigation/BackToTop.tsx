@@ -35,6 +35,9 @@ export function BackToTop() {
   const toTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    // Nút sắp ẩn (aria-hidden, tabIndex -1) nên không giữ focus ở đây: chuyển về link đầu tiên của header (luôn
+    // nhìn thấy) để phím Tab tiếp theo đi từ đầu trang thay vì từ cuối trang.
+    document.querySelector<HTMLElement>("header a[href], header button")?.focus({ preventScroll: true });
   };
 
   return (
