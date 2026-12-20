@@ -12,6 +12,9 @@ export function ProcessVideo() {
     if (!v) return;
     v.controls = true;
     void v.play();
+    // Nút phát biến mất khi video chạy: chuyển focus sang video (đã có thanh điều khiển) để người dùng bàn phím
+    // không bị rơi focus về đầu trang và điều khiển được ngay (Space tạm dừng).
+    v.focus({ preventScroll: true });
   };
 
   return (

@@ -57,7 +57,15 @@ export default function CourseIntroVideo({
               {!playing && (
                 <button
                   type="button"
-                  onClick={() => void videoRef.current?.play()}
+                  onClick={() => {
+                    const v = videoRef.current;
+                    if (!v) return;
+                    // Nút phát biến mất khi video chạy: bật thanh điều khiển ngay và chuyển focus sang video để người dùng
+                    // bàn phím không bị rơi focus về đầu trang.
+                    v.controls = true;
+                    void v.play();
+                    v.focus({ preventScroll: true });
+                  }}
                   aria-label="Phát video giới thiệu khóa học tại Sunshine Center"
                   className="absolute inset-0 grid place-items-center bg-gradient-to-t from-blue/80 via-blue/20 to-transparent focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-yellow"
                 >
