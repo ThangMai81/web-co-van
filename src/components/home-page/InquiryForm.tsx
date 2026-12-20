@@ -132,6 +132,17 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Nút gửi dùng aria-disabled (không dùng disabled) để người dùng bàn phím/trình đọc màn hình vẫn tới được
+    // nút và nghe gợi ý còn thiếu gì. Bấm khi còn thiếu: đưa con trỏ tới đúng chỗ cần chọn, không gửi.
+    if (!canSubmit) {
+      const form = e.currentTarget;
+      if (!concern) {
+        form.querySelector<HTMLButtonElement>('[aria-labelledby="inquiry-concern-label"] button')?.focus();
+      } else if (needsDetail && !concernDetail.trim()) {
+        form.querySelector<HTMLTextAreaElement>("textarea")?.focus();
+      }
+      return;
+    }
     setStatus("loading");
     setSentAt(null);
     const form = e.currentTarget;
@@ -401,9 +412,10 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
 
           <button
             type="submit"
-            disabled={status === "loading" || !canSubmit}
+            disabled={status === "loading"}
+            aria-disabled={!canSubmit || undefined}
             aria-describedby={missingHint && !sentAt ? "inquiry-missing-hint" : undefined}
-            className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-yellow py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-yellow py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:brightness-100"
           >
             {status === "loading" ? (
               <>
