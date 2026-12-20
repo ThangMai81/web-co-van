@@ -93,7 +93,7 @@ function CategoryPill({
     <Link
       href={href}
       scroll={false}
-      aria-current={active ? "page" : undefined}
+      aria-current={active ? "true" : undefined}
       className={`flex min-h-10 items-center gap-1.5 rounded-full px-3 py-2 text-sm transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
         active
           ? "bg-yellow font-extrabold text-blue shadow-sm"
@@ -119,7 +119,7 @@ function StatusPill({
     <Link
       href={href}
       scroll={false}
-      aria-current={active ? "page" : undefined}
+      aria-current={active ? "true" : undefined}
       className={`min-h-10 rounded-full px-3 py-2 text-sm transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
         active
           ? "bg-blue font-extrabold text-white shadow-sm"

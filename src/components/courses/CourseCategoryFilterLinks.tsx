@@ -110,7 +110,7 @@ export default function CourseCategoryFilterLinks({
         href={buildHref(undefined, activeSort, activeSearch)}
         scroll={false}
         // Giống bộ lọc ở /programs: chủ đề đang chọn được máy đọc màn hình báo là "trang hiện tại".
-        aria-current={!activeCategory ? "page" : undefined}
+        aria-current={!activeCategory ? "true" : undefined}
         onClick={handleAllClick}
         className={`inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-sm transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
           !activeCategory
@@ -125,7 +125,7 @@ export default function CourseCategoryFilterLinks({
           key={cat}
           href={buildHref(cat, activeSort, activeSearch)}
           scroll={false}
-          aria-current={activeCategory === cat ? "page" : undefined}
+          aria-current={activeCategory === cat ? "true" : undefined}
           onClick={handleCategoryClick(cat)}
           onAnimationEnd={handleIconAnimationEnd(cat)}
           className={`flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
