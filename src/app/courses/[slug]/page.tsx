@@ -8,7 +8,7 @@ import { siteUrl } from "@/lib/siteUrl";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import { shareImage, shareImageMeta } from "@/lib/shareImage";
-import { detailTitle } from "@/lib/pageTitle";
+import { detailTitle, NOT_FOUND_METADATA } from "@/lib/pageTitle";
 
 // Mô tả khóa học trong dữ liệu thường rất ngắn (60–80 ký tự): thêm hình thức + lịch học để kết quả tìm kiếm đủ ý.
 function courseMetaDescription(text: string | undefined, format?: string | null, schedule?: string | null) {
@@ -44,7 +44,7 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const data = await getCourseDetail(slug);
-    if (!data) return { title: "Khóa học" };
+    if (!data) return NOT_FOUND_METADATA;
     const { course, detail } = data;
     const description = courseMetaDescription(
       course.description || course.slogan || detail?.descriptionBullets.join(" "),

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NOT_FOUND_METADATA } from "@/lib/pageTitle";
 
-export const metadata: Metadata = {
-  title: "Không tìm thấy trang",
-  robots: { index: false, follow: true },
-};
+export const metadata: Metadata = NOT_FOUND_METADATA;
 
 const LINKS = [
   { href: "/programs", label: "Chương trình" },

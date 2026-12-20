@@ -7,7 +7,7 @@ import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { programEventSchema } from "@/lib/programEventSchema";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import { CATEGORY_LABELS } from "@/lib/programLabels";
-import { detailTitle } from "@/lib/pageTitle";
+import { detailTitle, NOT_FOUND_METADATA } from "@/lib/pageTitle";
 import { shareImageMeta } from "@/lib/shareImage";
 
 export async function generateMetadata({
@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const program = await getProgram(slug);
-    if (!program) return { title: "Chương trình" };
+    if (!program) return NOT_FOUND_METADATA;
     const description = metaDescription(program.description);
     const image = shareImageMeta(getProgramCoverImage(program), `Ảnh chương trình ${program.title}`);
     return {

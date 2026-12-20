@@ -19,6 +19,7 @@ import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import { shareImageMeta } from "@/lib/shareImage";
+import { NOT_FOUND_METADATA } from "@/lib/pageTitle";
 
 const SESSION_BASICS = [
   { icon: UsersRound, title: "Riêng tư, 1 đối 1", desc: "Chỉ có bạn và người đồng hành trong suốt phiên." },
@@ -35,7 +36,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { coachSlug } = await params;
   const coach = await getCoach(coachSlug);
-  if (!coach) return { title: "Người đồng hành" };
+  if (!coach) return NOT_FOUND_METADATA;
   const title = `${coach.name} — Coaching 1:1`;
   const description = metaDescription(coach.bio);
   const image = shareImageMeta(coach.image, coach.name);
