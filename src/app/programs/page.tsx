@@ -2,6 +2,20 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import ProgramsPage from "./ProgramsPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
+import { CATEGORY_LABELS, STATUS_LABELS } from "@/lib/programLabels";
+
+const SORTS = new Set(["newest", "price-asc", "price-desc"]);
+
+/** ?a=1&a=2 cho ra mảng: chỉ lấy giá trị đầu. */
+function firstParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+/** Giá trị lọc lạ (link cũ, gõ tay) thì bỏ qua — hiện như "Tất cả" thay vì một danh sách rỗng. */
+function known(value: string | string[] | undefined, allowed: (key: string) => boolean) {
+  const raw = firstParam(value);
+  return raw && allowed(raw) ? raw : undefined;
+}
 
 export const metadata: Metadata = {
   alternates: { canonical: "/programs" },
@@ -13,16 +27,16 @@ export const metadata: Metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; status?: string; sort?: string }>;
+  searchParams: Promise<{ category?: string | string[]; status?: string | string[]; sort?: string | string[] }>;
 }) {
   const params = await searchParams;
   return (
     <div className="min-h-screen">
       <SiteHeader />
       <ProgramsPage
-        category={params.category}
-        status={params.status}
-        sort={params.sort}
+        category={known(params.category, (key) => Object.hasOwn(CATEGORY_LABELS, key))}
+        status={known(params.status, (key) => Object.hasOwn(STATUS_LABELS, key))}
+        sort={known(params.sort, (key) => SORTS.has(key))}
       />
       <SiteFooter />
     </div>

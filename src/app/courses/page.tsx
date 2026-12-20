@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import CoursesPage from "./CoursesPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
+import { COURSE_CATEGORY_LABELS } from "@/lib/courseLabels";
+
+/** ?a=1&a=2 cho ra mảng: chỉ lấy giá trị đầu. */
+function firstParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
 
 export const metadata: Metadata = {
   alternates: { canonical: "/courses" },
@@ -13,16 +19,19 @@ export const metadata: Metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; sort?: string; search?: string }>;
+  searchParams: Promise<{ category?: string | string[]; sort?: string | string[]; search?: string | string[] }>;
 }) {
   const params = await searchParams;
+  // Danh mục lạ (link cũ, gõ tay) thì hiện tất cả khóa học thay vì một danh sách rỗng.
+  const rawCategory = firstParam(params.category);
+  const category = rawCategory && Object.hasOwn(COURSE_CATEGORY_LABELS, rawCategory) ? rawCategory : undefined;
   return (
     <div className="min-h-screen">
       <SiteHeader />
       <CoursesPage
-        category={params.category}
-        sort={params.sort}
-        search={params.search}
+        category={category}
+        sort={firstParam(params.sort)}
+        search={firstParam(params.search)}
       />
       <SiteFooter />
     </div>
