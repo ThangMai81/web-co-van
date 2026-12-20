@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { siteUrl } from "@/lib/siteUrl";
+import { contactHref } from "@/lib/contactHref";
+import { CATEGORY_LABELS } from "@/lib/programLabels";
 import { JsonLd } from "@/components/seo/JsonLd";
 import ProgramGrid from "@/components/programs/ProgramGrid";
 import {
@@ -13,7 +16,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import CatalogListUnavailable from "@/components/ui/CatalogListUnavailable";
 import { HeroLineMaskReveal } from "@/components/ui/HeroLineMaskReveal";
 import motionStyles from "@/components/ui/PhysicalHeroMotion.module.css";
-import type { Program } from "@/types/program";
+import type { Program, ProgramCategory } from "@/types/program";
 import { getCachedApiJson } from "@/lib/apiCache";
 
 type CatalogListResult<T> =
@@ -173,9 +176,7 @@ export default async function ProgramsPage({
           {!isLoaded ? (
             <CatalogListUnavailable />
           ) : programs.length === 0 ? (
-            <p className="font-medium text-blue/70">
-              Chưa có chương trình nào phù hợp với bộ lọc.
-            </p>
+            <ProgramsEmptyState category={category} status={status} />
           ) : showSplit ? (
             <div className="space-y-12 md:space-y-14">
               {upcoming.length > 0 && (
@@ -240,5 +241,46 @@ function ProgramGroup({
       </div>
       <ProgramGrid items={items} journeyBridgeTarget={journeyBridgeTarget} />
     </section>
+  );
+}
+
+/**
+ * Lọc ra 0 chương trình (vd. "Leo núi" + "Sắp diễn ra" khi chưa có lịch mới): trước đây chỉ có một dòng chữ,
+ * không có lối đi tiếp. Giờ có nút bỏ bớt bộ lọc và nút hỏi lịch sắp tới — giống trang khóa học.
+ */
+function ProgramsEmptyState({ category, status }: { category?: string; status?: string }) {
+  const categoryLabel = category ? CATEGORY_LABELS[category as ProgramCategory] : undefined;
+  // Đang lọc cả loại lẫn thời gian → giữ loại, bỏ thời gian; còn lại → xem tất cả.
+  const widen =
+    categoryLabel && status
+      ? { href: `/programs?${new URLSearchParams({ category: category! })}`, label: `Xem mọi chương trình ${categoryLabel}` }
+      : { href: "/programs", label: "Xem tất cả chương trình" };
+  return (
+    <div className="mx-auto max-w-xl rounded-3xl border border-blue/10 bg-white p-8 text-center shadow-sm">
+      <p className="font-medium text-blue">Chưa có chương trình nào phù hợp với bộ lọc.</p>
+      <p className="mt-2 text-sm text-blue/70">
+        {status === "upcoming"
+          ? "Lịch mới sẽ được cập nhật sớm. Bạn có thể xem các chương trình đã diễn ra, hoặc để lại thông tin để được báo khi có lịch."
+          : "Bạn thử bỏ bớt bộ lọc, hoặc hỏi chúng tôi về chương trình bạn quan tâm."}
+      </p>
+      <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <Link
+          href={widen.href}
+          scroll={false}
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-blue px-6 py-3 text-sm font-semibold text-white hover:bg-blue/90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
+        >
+          {widen.label}
+        </Link>
+        <Link
+          href={contactHref({
+            concern: "chuyen_di_trai_nghiem",
+            askAbout: categoryLabel ? `lịch chương trình ${categoryLabel} sắp tới` : "lịch chương trình sắp tới",
+          })}
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-blue/20 px-6 py-3 text-sm font-semibold text-blue hover:bg-blue/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
+        >
+          Hỏi lịch sắp tới
+        </Link>
+      </div>
+    </div>
   );
 }
