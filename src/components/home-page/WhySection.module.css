@@ -8,6 +8,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* clip: cắt giống hidden nhưng không tạo vùng cuộn → focus/scrollIntoView vào thẻ đang trượt vào
+     (translateX) không thể đẩy cả khối lệch sang ngang rồi kẹt lại; cột tiêu đề lg:sticky cũng dính được. */
+  overflow: clip;
 }
 
 /* Quầng sáng nền */
