@@ -44,6 +44,13 @@ export function SignIn() {
   const [formError, setFormError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  // Có lỗi dưới ô nào thì đưa con trỏ tới ô lỗi đầu tiên: lỗi được đọc qua aria-describedby, và người dùng
+  // bàn phím không bị bỏ lại ở nút gửi (nút bị disabled lúc đang gửi làm focus rơi về body).
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (Object.keys(fieldErrors).length === 0) return;
+    formRef.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
+  }, [fieldErrors]);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -306,6 +313,7 @@ export function SignIn() {
               </div>
 
               <form
+                ref={formRef}
                 {...viValidationProps}
                 onSubmit={handleFormSubmit} onFocus={warmUpApi}
                 className="flex flex-col gap-2.5"
