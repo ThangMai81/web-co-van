@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { BackToTop } from "@/components/navigation/BackToTop";
 import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
+import { HashTargetKeeper } from "@/components/navigation/HashTargetKeeper";
 import { ApiPreconnect } from "@/components/ApiPreconnect";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
@@ -47,6 +48,7 @@ export default function RootLayout({
       <body>
         <ApiPreconnect />
         <SkipToContent />
+        <HashTargetKeeper />
         {/* GoogleOAuthProvider chỉ bọc trang /sign-in (xem app/sign-in/page.tsx): đặt ở đây thì mọi trang đều tải
             script đăng nhập Google (~107 KB nén / 287 KB JS) dù chỉ trang đăng nhập dùng. */}
         <RouteEntryFade>{children}</RouteEntryFade>
