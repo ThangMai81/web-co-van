@@ -73,6 +73,15 @@
   transform: translate(-100%, var(--label-offset-y));
 }
 
+/* Dưới 1024px đường hành trình chỉ rộng ~112–160px: nhãn bị ép còn ~52px, chữ 9px vỡ từng mẩu
+   và đè lên nút "Quay lại" / tiêu đề. Phần này chỉ để trang trí (aria-hidden), tên chương trình
+   đã có ngay bên dưới → ẩn nhãn, giữ đường chấm và các điểm mốc. */
+@media (max-width: 1023px) {
+  .milestoneLabel {
+    display: none;
+  }
+}
+
 @media (min-width: 1024px) and (max-width: 1200px) {
   .milestoneLabel {
     width: 58px;
