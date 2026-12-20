@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowRight } from "@/lib/icons";
 import styles from "./CourseProgramChoice.module.css";
 
@@ -33,8 +33,8 @@ const CHOICES = [
 
 export function CourseProgramChoice() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
-
+  // Không giữ trạng thái ẩn trong React: HTML từ server luôn hiện đủ. Effect chỉ "lên dây" hiệu ứng
+  // (data-choice="armed", xem CSS) khi khối còn nằm dưới màn hình, rồi đặt "shown" khi cuộn tới.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -44,28 +44,30 @@ export function CourseProgramChoice() {
     } catch {
       reduced = true;
     }
-    if (reduced || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
+    if (reduced || typeof IntersectionObserver === "undefined") return;
+    // Đã nằm trong màn hình lúc tải (vd. mở thẳng #chon-khoa-hoc-hay-chuong-trinh): giữ nguyên, tránh chớp ẩn-hiện.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.dataset.choice = "armed";
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          el.dataset.choice = "shown";
           observer.disconnect();
         }
       },
       { threshold: 0.15 },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete el.dataset.choice;
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="chon-khoa-hoc-hay-chuong-trinh"
-      data-choice-visible={visible ? "true" : undefined}
       aria-labelledby="course-program-choice-heading"
       className="scroll-mt-24 bg-[#fffaf2] px-6 py-14 md:py-24"
     >

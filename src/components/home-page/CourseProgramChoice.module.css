@@ -1,26 +1,31 @@
-/* CourseProgramChoice — 2 panel ảnh lớn, mở ra bằng clip-path khi cuộn tới */
+/* CourseProgramChoice — 2 panel ảnh lớn, mở ra bằng clip-path khi cuộn tới.
+   Trạng thái gốc (HTML từ server) là HIỆN ĐỦ: chỉ khi JS đã chạy và khối còn ở dưới màn hình mới gắn
+   data-choice="armed" (ẩn tức thì, không transition), rồi "shown" khi cuộn tới (chạy transition gốc).
+   Nhờ vậy JS tắt/tải lỗi (ChunkLoadError sau deploy) thì khối vẫn đọc được, không bị ẩn vĩnh viễn. */
 
 .panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  clip-path: inset(100% 0 0 0 round 1.5rem);
+  clip-path: inset(0 0 0 0 round 1.5rem);
   transition: clip-path 1200ms cubic-bezier(0.77, 0, 0.18, 1);
   transition-delay: var(--d, 0ms);
 }
 
-[data-choice-visible="true"] .panel {
-  clip-path: inset(0 0 0 0 round 1.5rem);
+[data-choice="armed"] .panel {
+  clip-path: inset(100% 0 0 0 round 1.5rem);
+  transition: none;
 }
 
 .panelImage {
-  transform: scale(1.18);
+  transform: scale(1);
   transition: transform 1800ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--d, 0ms);
 }
 
-[data-choice-visible="true"] .panelImage {
-  transform: scale(1);
+[data-choice="armed"] .panelImage {
+  transform: scale(1.18);
+  transition: none;
 }
 
 .panel:hover .panelImage,
@@ -45,17 +50,16 @@
 
 /* Nội dung trượt lên sau khi panel đã mở */
 .content {
-  opacity: 0;
-  transform: translate3d(0, 32px, 0);
   transition:
     opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--d, 0ms) + 650ms);
 }
 
-[data-choice-visible="true"] .content {
-  opacity: 1;
-  transform: none;
+[data-choice="armed"] .content {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition: none;
 }
 
 /* Gạch vàng dài ra khi hover */
@@ -104,16 +108,15 @@
 
 /* Heading */
 .headingRise {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
   transition:
     opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-choice-visible="true"] .headingRise {
-  opacity: 1;
-  transform: none;
+[data-choice="armed"] .headingRise {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

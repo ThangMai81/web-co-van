@@ -1,6 +1,7 @@
 /*
  * WhySection — "Vì sao chọn Sunshine Center"
- * Trạng thái hiển thị điều khiển bởi [data-why-visible="true"] trên section.
+ * Trạng thái gốc (HTML từ server) là HIỆN ĐỦ. JS chỉ gắn data-why="armed" (ẩn tức thì) khi khối còn dưới màn
+ * hình, rồi "shown" khi cuộn tới (chạy transition gốc) → JS tắt/tải lỗi thì khối vẫn đọc được.
  * Chuyển động cố ý chậm, rõ (700–1600ms) — desktop là ưu tiên.
  */
 
@@ -66,17 +67,16 @@
 /* ── Reveal chung ───────────────────────────────────────────── */
 
 .rise {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
   transition:
     opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--d, 0ms);
 }
 
-[data-why-visible="true"] .rise {
-  opacity: 1;
-  transform: none;
+[data-why="armed"] .rise {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: none;
 }
 
 /* Chữ vàng trong tiêu đề: gạch chân vẽ ra.
@@ -97,13 +97,13 @@
   height: 0.12em;
   border-radius: 9999px;
   background: linear-gradient(90deg, var(--color-yellow), rgb(255 232 120));
-  transform: scaleX(0);
   transform-origin: left center;
   transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) 700ms;
 }
 
-[data-why-visible="true"] .highlight::after {
-  transform: scaleX(1);
+[data-why="armed"] .highlight::after {
+  transform: scaleX(0);
+  transition: none;
 }
 
 /* ── Stats ──────────────────────────────────────────────────── */
@@ -128,14 +128,14 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, var(--color-yellow), rgb(255 232 120 / 0.4));
-  transform: scaleX(0);
   transform-origin: left center;
   transition: transform 1600ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--d, 0ms);
 }
 
-[data-why-visible="true"] .statBar::after {
-  transform: scaleX(1);
+[data-why="armed"] .statBar::after {
+  transform: scaleX(0);
+  transition: none;
 }
 
 /* ── Chapter cards ──────────────────────────────────────────── */
@@ -145,8 +145,6 @@
   --my: 50%;
   position: relative;
   overflow: hidden;
-  opacity: 0;
-  transform: translate3d(48px, 0, 0);
   transition:
     opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -155,9 +153,10 @@
   transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms;
 }
 
-[data-why-visible="true"] .card {
-  opacity: 1;
-  transform: none;
+[data-why="armed"] .card {
+  opacity: 0;
+  transform: translate3d(48px, 0, 0);
+  transition: none;
 }
 
 /* Ánh sáng theo con trỏ */
@@ -193,14 +192,14 @@
   bottom: 0;
   width: 3px;
   background: linear-gradient(180deg, var(--color-yellow), rgb(254 206 1 / 0));
-  transform: scaleY(0);
   transform-origin: top center;
   transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--d, 0ms) + 400ms);
 }
 
-[data-why-visible="true"] .cardEdge {
-  transform: scaleY(1);
+[data-why="armed"] .cardEdge {
+  transform: scaleY(0);
+  transition: none;
 }
 
 /* Số lớn viền rỗng */
@@ -245,13 +244,14 @@
 /* Nét icon tự vẽ */
 .iconPath {
   stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-dashoffset: 0;
   transition: stroke-dashoffset 1600ms cubic-bezier(0.65, 0, 0.35, 1);
   transition-delay: calc(var(--d, 0ms) + 300ms);
 }
 
-[data-why-visible="true"] .iconPath {
-  stroke-dashoffset: 0;
+[data-why="armed"] .iconPath {
+  stroke-dashoffset: 1;
+  transition: none;
 }
 
 /* ── Reduced motion ─────────────────────────────────────────── */

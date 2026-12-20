@@ -14,6 +14,8 @@ export default function ProgramHighlightsRevealWrapper<T extends ElementType = "
   const ref = useRef<HTMLElement>(null);
   const Tag = (as ?? "div") as ElementType;
 
+  // HTML từ server luôn hiện đủ (xem ProgramHighlightsReveal.module.css): chỉ "lên dây" hiệu ứng khi JS đã chạy,
+  // người dùng không giảm chuyển động và khối còn nằm dưới màn hình.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -21,21 +23,16 @@ export default function ProgramHighlightsRevealWrapper<T extends ElementType = "
     const prefersReduced =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      (el as HTMLElement).dataset.highlightsVisible = "true";
-      return;
-    }
+    if (prefersReduced || typeof IntersectionObserver === "undefined") return;
+    // Đã nằm trong màn hình lúc tải (vd. mở thẳng #program-highlights): giữ nguyên, tránh chớp ẩn-hiện.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
-    if (typeof IntersectionObserver === "undefined") {
-      (el as HTMLElement).dataset.highlightsVisible = "true";
-      return;
-    }
-
+    el.dataset.highlights = "armed";
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (entry?.isIntersecting) {
-          (el as HTMLElement).dataset.highlightsVisible = "true";
+          el.dataset.highlights = "shown";
           observer.disconnect();
         }
       },
@@ -43,7 +40,10 @@ export default function ProgramHighlightsRevealWrapper<T extends ElementType = "
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete el.dataset.highlights;
+    };
   }, []);
 
   return (

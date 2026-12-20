@@ -151,6 +151,8 @@ function trackPointer(event: PointerEvent<HTMLElement>) {
 
 export function WhySection() {
   const sectionRef = useRef<HTMLElement>(null);
+  // visible chỉ dùng để chạy bộ đếm số. Ẩn/hiện bằng CSS do data-why trên DOM quyết định (xem CSS): HTML từ
+  // server luôn hiện đủ, effect chỉ "lên dây" (armed) khi khối còn nằm dưới màn hình.
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -168,9 +170,12 @@ export function WhySection() {
       return;
     }
 
+    // Đã nằm trong màn hình lúc tải: giữ nguyên nội dung đang hiện, chỉ chạy bộ đếm khi đủ lộ diện.
+    if (el.getBoundingClientRect().top >= window.innerHeight) el.dataset.why = "armed";
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
+          if (el.dataset.why === "armed") el.dataset.why = "shown";
           setVisible(true);
           observer.disconnect();
         }
@@ -178,13 +183,15 @@ export function WhySection() {
       { threshold: 0.18 },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete el.dataset.why;
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      data-why-visible={visible ? "true" : undefined}
       aria-labelledby="why-sunshine-heading"
       className={`${styles.section} bg-blue px-6 py-20 md:py-28`}
     >

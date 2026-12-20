@@ -1,24 +1,23 @@
 /*
- * ProgramHighlightsReveal — scroll-triggered stagger cho nền navy
- * data-highlights-visible="true" set bởi ProgramHighlightsRevealWrapper khi vào viewport
+ * ProgramHighlightsReveal — scroll-triggered stagger cho nền navy.
+ * Trạng thái gốc (HTML từ server) là HIỆN ĐỦ. ProgramHighlightsRevealWrapper chỉ gắn data-highlights="armed"
+ * (ẩn tức thì) khi JS đã chạy và khối còn dưới màn hình, rồi "shown" khi vào viewport (chạy transition gốc).
+ * JS tắt/tải lỗi (ChunkLoadError sau deploy) thì nội dung vẫn đọc được.
  */
 
 .headingReveal {
-  opacity: 0;
-  transform: translate3d(0, 10px, 0);
   transition:
     opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-highlights-visible="true"] .headingReveal {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+[data-highlights="armed"] .headingReveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: none;
 }
 
 .highlightsList > li {
-  opacity: 0;
-  transform: translate3d(-40px, 0, 0);
   transition:
     opacity 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0ms),
     transform 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0ms),
@@ -26,9 +25,10 @@
     background-color 300ms ease;
 }
 
-[data-highlights-visible="true"] .highlightsList > li {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+[data-highlights="armed"] .highlightsList > li {
+  opacity: 0;
+  transform: translate3d(-40px, 0, 0);
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
