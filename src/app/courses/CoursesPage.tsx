@@ -159,6 +159,9 @@ export default async function CoursesPage({
             activeCategory={category}
             activeSort={sort}
             activeSearch={search}
+            // Danh sách đang tải được mà chưa khóa nào có đánh giá → ẩn "Đánh giá cao nhất" (không đổi thứ tự gì).
+            // Đang mở sẵn ?sort=rating-desc thì vẫn hiện để người dùng thấy và đổi lại được.
+            allowRatingSort={!isLoaded || sort === "rating-desc" || courses.some((c) => c.ratingCount > 0)}
           />
         </div>
       </nav>

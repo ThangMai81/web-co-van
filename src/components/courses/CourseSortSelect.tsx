@@ -18,10 +18,13 @@ export default function CourseSortSelect({
   category,
   search,
   sort,
+  allowRatingSort = true,
 }: {
   category?: string;
   search?: string;
   sort?: string;
+  /** Chưa khóa nào có đánh giá → "Đánh giá cao nhất" cho ra đúng thứ tự "Mới nhất": ẩn đi cho khỏi gây hiểu lầm. */
+  allowRatingSort?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -39,6 +42,10 @@ export default function CourseSortSelect({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const options = SELECTABLE_SORT_OPTIONS.filter(
+    (option) => allowRatingSort || option.value !== "rating-desc",
+  );
+
   function buildHref(value: string) {
     const query = new URLSearchParams();
     if (category) query.set("category", category);
@@ -47,6 +54,9 @@ export default function CourseSortSelect({
     const qs = query.toString();
     return qs ? `/courses?${qs}` : "/courses";
   }
+
+  // Chỉ còn một cách sắp xếp → không cần nút (giống trang chương trình).
+  if (options.length < 2) return null;
 
   return (
     <div
@@ -79,7 +89,7 @@ export default function CourseSortSelect({
           id="course-sort-options"
           className="absolute left-0 top-full z-40 mt-2 w-56 overflow-hidden rounded-xl border border-blue/15 bg-white py-1 shadow-lg shadow-blue/15 sm:left-auto sm:right-0"
         >
-          {SELECTABLE_SORT_OPTIONS.map((opt) => (
+          {options.map((opt) => (
             <button
               key={opt.value}
               type="button"

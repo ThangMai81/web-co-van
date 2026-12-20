@@ -6,10 +6,12 @@ export default function CourseFilterBar({
   activeCategory,
   activeSort,
   activeSearch,
+  allowRatingSort,
 }: {
   activeCategory?: string;
   activeSort?: string;
   activeSearch?: string;
+  allowRatingSort?: boolean;
 }) {
   return (
     <div className="flex w-full flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
@@ -31,6 +33,7 @@ export default function CourseFilterBar({
           category={activeCategory}
           search={activeSearch}
           sort={activeSort}
+          allowRatingSort={allowRatingSort}
         />
       </div>
     </div>
