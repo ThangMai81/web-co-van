@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Check, Send } from "@/lib/icons";
 import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
@@ -84,6 +84,12 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
   const [preferredDate, setPreferredDate] = useState("");
   // Giờ gửi thành công gần nhất: giữ dòng xác nhận dưới nút gửi (thông báo nổi tự ẩn sau 5 giây, form đã xóa trắng).
   const [sentAt, setSentAt] = useState<string | null>(null);
+  // Gửi xong form xóa trắng → nút gửi mờ đi và mất focus (về <body>, Tab tiếp theo nhảy lên đầu trang).
+  // Đưa focus tới dòng xác nhận ngay dưới nút để người dùng bàn phím/trình đọc màn hình ở lại đúng chỗ.
+  const sentRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (sentAt) sentRef.current?.focus();
+  }, [sentAt]);
 
   useEffect(() => {
     const onPreset = (event: Event) => {
@@ -437,7 +443,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
           )}
           {status === "loading" && <SlowServerHint className="mt-3 text-center" />}
           {sentAt && status !== "loading" && (
-            <p className="mt-3 text-center text-sm font-medium text-blue/80">
+            <p ref={sentRef} tabIndex={-1} className="mt-3 rounded-sm text-center text-sm font-medium text-blue/80">
               <Check size={14} className="mr-1 inline-block align-[-2px] text-[#2f7d4f]" aria-hidden="true" />
               Đã gửi lúc {sentAt}. Sunshine Center sẽ liên hệ lại với bạn sớm.
             </p>
