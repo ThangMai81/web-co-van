@@ -120,32 +120,36 @@ export default function CurriculumAccordionItem({
 
   return (
     <div>
-      <button
-        id={headingId}
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={regionId}
-        onClick={onToggle}
-        className="relative flex w-full cursor-pointer items-center justify-between bg-blue/5 py-3 pl-5 pr-12 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue"
-      >
-        {summary}
-        <span
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            right: "1.25rem",
-            top: "50%",
-            width: "0.5rem",
-            height: "0.5rem",
-            borderRight: "2px solid currentColor",
-            borderBottom: "2px solid currentColor",
-            transform: `translateY(-50%) rotate(${isOpen ? "225deg" : "45deg"})`,
-            transition: "transform 180ms ease",
-            display: "inline-block",
-            pointerEvents: "none",
-          }}
-        />
-      </button>
+      {/* h3 dưới h2 "Nội dung chương trình" (preflight đưa cỡ/đậm chữ về inherit nên giao diện không đổi):
+          máy đọc màn hình nhảy qua từng chương bằng phím heading, đúng mẫu accordion. */}
+      <h3>
+        <button
+          id={headingId}
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={regionId}
+          onClick={onToggle}
+          className="relative flex w-full cursor-pointer items-center justify-between bg-blue/5 py-3 pl-5 pr-12 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue"
+        >
+          {summary}
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              right: "1.25rem",
+              top: "50%",
+              width: "0.5rem",
+              height: "0.5rem",
+              borderRight: "2px solid currentColor",
+              borderBottom: "2px solid currentColor",
+              transform: `translateY(-50%) rotate(${isOpen ? "225deg" : "45deg"})`,
+              transition: "transform 180ms ease",
+              display: "inline-block",
+              pointerEvents: "none",
+            }}
+          />
+        </button>
+      </h3>
 
       <div
         ref={panelRef}
