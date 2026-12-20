@@ -219,13 +219,17 @@ export default function ProgramGalleryImageViewer({
               images.length > 1 ? "justify-between" : "justify-center"
             }`}
           >
+            {/* aria-disabled thay cho disabled: bấm "Ảnh tiếp" bằng bàn phím tới ảnh cuối thì nút vẫn giữ focus
+                (disabled làm focus rơi khỏi nút, Tab tiếp theo bắt đầu lại từ đầu hộp thoại). */}
             {images.length > 1 && (
               <button
                 type="button"
-                disabled={activeIndex === 0}
+                aria-disabled={activeIndex === 0 || undefined}
                 aria-label={activeIndex === 0 ? "Ảnh trước (đang ở ảnh đầu tiên)" : `Ảnh trước: ảnh ${activeIndex} trên ${images.length}`}
-                onClick={() => onSelect(activeIndex - 1)}
-                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45"
+                onClick={() => {
+                  if (activeIndex > 0) onSelect(activeIndex - 1);
+                }}
+                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
               >
                 Ảnh trước
               </button>
@@ -242,10 +246,12 @@ export default function ProgramGalleryImageViewer({
             {images.length > 1 && (
               <button
                 type="button"
-                disabled={activeIndex === images.length - 1}
+                aria-disabled={activeIndex === images.length - 1 || undefined}
                 aria-label={activeIndex === images.length - 1 ? "Ảnh tiếp (đang ở ảnh cuối cùng)" : `Ảnh tiếp: ảnh ${activeIndex + 2} trên ${images.length}`}
-                onClick={() => onSelect(activeIndex + 1)}
-                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow disabled:cursor-not-allowed disabled:opacity-45"
+                onClick={() => {
+                  if (activeIndex < images.length - 1) onSelect(activeIndex + 1);
+                }}
+                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
               >
                 Ảnh tiếp
               </button>
