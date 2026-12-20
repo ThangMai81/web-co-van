@@ -96,7 +96,7 @@ export function ResetPassword({ token }: { token: string }) {
           </div>
         </div>
 
-        <div className="relative isolate flex h-full items-center justify-center overflow-y-auto bg-cream px-6 py-4">
+        <div className="relative isolate flex h-full items-center-safe justify-center overflow-y-auto bg-cream px-6 py-4">
           {/* Lớp cắt viền: hai vòng sáng trang trí không làm khung form rộng ra / cuộn ngang trên điện thoại */}
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             <span className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-yellow/20 blur-3xl" />

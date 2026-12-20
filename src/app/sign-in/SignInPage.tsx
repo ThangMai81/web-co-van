@@ -211,8 +211,10 @@ export function SignIn() {
           </div>
         </div>
 
-        {/* Cột phải - form, luôn gọn trong 1 màn hình, overflow-y-auto chỉ là lưới an toàn cho màn hình rất thấp */}
-        <div className="relative isolate flex h-full items-center justify-center overflow-y-auto bg-cream px-6 py-4">
+        {/* Cột phải - form, luôn gọn trong 1 màn hình, overflow-y-auto chỉ là lưới an toàn cho màn hình rất thấp.
+            items-center-safe (không phải items-center): form cao hơn màn (điện thoại xoay ngang) thì bám mép trên để
+            cuộn được, thay vì tràn lên trên và mất phần đầu (logo, nút Đăng nhập/Đăng ký). */}
+        <div className="relative isolate flex h-full items-center-safe justify-center overflow-y-auto bg-cream px-6 py-4">
           {/* Lớp cắt viền: hai vòng sáng trang trí không làm khung form rộng ra / cuộn ngang trên điện thoại */}
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             <span className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-yellow/20 blur-3xl" />
