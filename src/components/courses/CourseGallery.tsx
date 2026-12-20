@@ -111,7 +111,7 @@ export default function CourseGallery({
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
-        className="m-auto max-h-[94vh] w-[min(96vw,72rem)] overflow-visible bg-transparent p-0 backdrop:bg-blue/85 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[94vh] supports-[height:100dvh]:max-h-[94dvh] w-[min(96vw,72rem)] overflow-visible bg-transparent p-0 backdrop:bg-blue/85 backdrop:backdrop-blur-sm"
       >
         {current && (
           <figure className="relative flex flex-col items-center">
@@ -122,7 +122,7 @@ export default function CourseGallery({
               width={current.width}
               height={current.height}
               sizes="96vw"
-              className="h-auto max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+              className="h-auto max-h-[82vh] supports-[height:100dvh]:max-h-[82dvh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
             {/* aria-live: bấm Ảnh trước/sau thì máy đọc màn hình đọc chú thích ảnh mới. */}
             <figcaption aria-live="polite" className="mt-3 max-w-2xl text-center text-sm text-white/85">
