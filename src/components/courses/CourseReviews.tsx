@@ -168,7 +168,8 @@ export default function CourseReviews({
       ) : (
         <p className="mt-4 rounded-xl border border-blue/10 bg-blue/5 px-5 py-4 text-sm font-medium text-blue/70">
           Bạn cần{" "}
-          <Link href={signInHref(pathname)} className="font-bold text-blue underline underline-offset-2 hover:text-[#8a6300]">
+          {/* Đăng nhập xong quay về đúng mục đánh giá (id ở CourseDetailPage) để viết luôn, không phải cuộn tìm lại. */}
+          <Link href={signInHref(`${pathname}#course-reviews`)} className="font-bold text-blue underline underline-offset-2 hover:text-[#8a6300]">
             đăng nhập
           </Link>{" "}
           để gửi đánh giá cho khóa học này.
