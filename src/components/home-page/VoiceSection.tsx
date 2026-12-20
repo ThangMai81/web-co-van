@@ -31,7 +31,9 @@ export function VoicesSection() {
   const gridCols = GRID_COLS[Math.min(VOICES.length, 3)];
 
   return (
-    <section id="voices" className="relative overflow-hidden bg-blue py-28">
+    // overflow-clip (khi hỗ trợ): cắt như hidden nhưng không cuộn được → thẻ đang trượt vào (Reveal trái/phải)
+    // không đẩy cả khối lệch ngang khi trình duyệt cuộn tới thẻ (scrollIntoView, link #...).
+    <section id="voices" className="relative overflow-hidden supports-[overflow:clip]:overflow-clip bg-blue py-28">
       <div className="pointer-events-none absolute right-0 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-yellow/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-[var(--page-w)] px-6">
