@@ -85,7 +85,16 @@ export function VideoGallery() {
   }, [videos.length]);
 
   if (loadedVideos === null) {
-    return <section id="videos" aria-busy="true" className="min-h-[60vh] bg-blue/5 py-28" />;
+    // Giữ chỗ gần bằng chiều cao thật (đo prod 20/12, 6 video: ~1.340px điện thoại, ~1.090px 768, ~1.030px 1024,
+    // ~1.175px từ 1280) để phần bên dưới không bị đẩy xuống ~850px khi danh sách về. Đặt thấp hơn một chút:
+    // ít video hơn thì trang chỉ co lại nhẹ.
+    return (
+      <section
+        id="videos"
+        aria-busy="true"
+        className="min-h-[1250px] bg-blue/5 py-28 sm:min-h-[1080px] md:min-h-[1030px] lg:min-h-[980px] xl:min-h-[1100px]"
+      />
+    );
   }
   if (videos.length === 0) return null;
 
