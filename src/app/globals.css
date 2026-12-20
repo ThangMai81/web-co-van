@@ -59,6 +59,16 @@ html {
   }
 }
 
+/* iPhone (Safari) tự phóng to trang khi chạm vào ô nhập có chữ dưới 16px, rồi không thu lại.
+   Trên điện thoại ô nhập dùng tối thiểu 16px. Để ngoài @layer để thắng class text-sm của Tailwind. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
 html:has(.route-detail-enter) {
   scroll-behavior: auto !important;
 }
