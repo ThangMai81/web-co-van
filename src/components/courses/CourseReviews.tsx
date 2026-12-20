@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
@@ -32,6 +32,12 @@ export default function CourseReviews({
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  // Gửi xong, form biến mất → đưa focus tới lời cảm ơn thay vì rơi về <body>.
+  const [justReviewed, setJustReviewed] = useState(false);
+  const thanksRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (justReviewed) thanksRef.current?.focus();
+  }, [justReviewed]);
 
   const user = useStoredUser();
   // Mỗi người chỉ đánh giá 1 lần (back-end có unique index) → không mời viết lại, tránh lỗi 409.
@@ -40,6 +46,7 @@ export default function CourseReviews({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitting) return;
     setError("");
     setSubmitting(true);
     try {
@@ -51,6 +58,7 @@ export default function CourseReviews({
       if (!res.ok) throw new Error(json.message || "Có lỗi xảy ra");
       setLocalReviews((prev) => [json.data, ...prev]);
       setComment("");
+      setJustReviewed(true);
     } catch (err) {
       setError(friendlyError(err, "Có lỗi xảy ra"));
     } finally {
@@ -112,7 +120,7 @@ export default function CourseReviews({
 
       {/* Form gửi đánh giá */}
       {hasReviewed ? (
-        <p className="mt-4 rounded-xl border border-blue/10 bg-blue/5 px-5 py-4 text-sm font-medium text-blue/70">
+        <p ref={thanksRef} tabIndex={-1} className="mt-4 rounded-xl border border-blue/10 bg-blue/5 px-5 py-4 text-sm font-medium text-blue/70">
           Cảm ơn bạn đã chia sẻ đánh giá cho khóa học này.
         </p>
       ) : user ? (
@@ -158,8 +166,9 @@ export default function CourseReviews({
           )}
           <button
             type="submit"
-            disabled={submitting}
-            className="mt-3 rounded-full bg-yellow px-6 py-2.5 text-sm font-bold text-blue transition hover:brightness-95 disabled:opacity-50"
+            // aria-disabled (không dùng disabled): nút giữ được focus bàn phím trong lúc gửi.
+            aria-disabled={submitting || undefined}
+            className="mt-3 rounded-full bg-yellow px-6 py-2.5 text-sm font-bold text-blue transition hover:brightness-95 aria-disabled:cursor-wait aria-disabled:opacity-50"
           >
             {submitting ? "Đang gửi…" : "Gửi đánh giá"}
           </button>
