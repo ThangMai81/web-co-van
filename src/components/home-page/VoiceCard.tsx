@@ -18,7 +18,9 @@ export function VoiceCard({
   imagePosition = "center",
 }: VoiceCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const [canExpand, setCanExpand] = useState(false);
+  // Đoán sẵn từ độ dài để HTML server đã có nút "Đọc thêm" (6 dòng ở thẻ rộng nhất chứa < ~600 ký tự):
+  // trước đây nút chỉ hiện sau khi đo nên mục "Từ những người đã đi cùng" cao thêm ~69px lúc tải. Effect dưới vẫn đo lại.
+  const [canExpand, setCanExpand] = useState(() => quote.length > 600);
   const quoteId = useId();
   const textRef = useRef<HTMLParagraphElement>(null);
 
