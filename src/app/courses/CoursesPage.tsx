@@ -147,10 +147,12 @@ export default async function CoursesPage({
 
       {/* Bọc bộ lọc + danh sách: thanh lọc chỉ dính trong phạm vi danh sách, không đè lên phần gợi ý và chân trang */}
       <div className="relative">
-      {/* === VÙNG 2: BỘ LỌC === */}
+      {/* === VÙNG 2: BỘ LỌC ===
+          Chỉ dính khi màn hình đủ rộng VÀ đủ cao: trên điện thoại thanh lọc 3 hàng cao ~267px, cộng header
+          che ~42% màn hình suốt lúc cuộn danh sách (điện thoại xoay ngang còn tệ hơn). */}
       <nav
         aria-label="Lọc khóa học"
-        className="sticky top-[73px] z-30 border-b border-blue/10 bg-white/95 py-4 shadow-sm shadow-blue/5 backdrop-blur-sm"
+        className="[@media(min-width:48rem)_and_(min-height:37.5rem)]:sticky top-[73px] z-30 border-b border-blue/10 bg-white/95 py-4 shadow-sm shadow-blue/5 backdrop-blur-sm"
       >
         <div className="mx-auto max-w-[var(--page-w)] px-6">
           <CourseFilterBar
