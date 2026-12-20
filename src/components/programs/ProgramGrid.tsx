@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type TransitionEvent,
 } from "react";
 import { Reveal } from "@/components/animation/Reveal";
@@ -21,50 +22,49 @@ import type { Program } from "@/types/program";
 const PAGE_SIZE = 6;
 const CARD_ARRIVAL_DELAYS = [0, 160, 320] as const;
 
+const JOURNEY_BRIDGE_QUERY =
+  "(min-width: 1280px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+function journeyBridgeQuery(): MediaQueryList | null {
+  if (typeof window.matchMedia !== "function") return null;
+  try {
+    return window.matchMedia(JOURNEY_BRIDGE_QUERY);
+  } catch {
+    return null;
+  }
+}
+
+function subscribeJourneyBridgeQuery(onChange: () => void) {
+  const query = journeyBridgeQuery();
+  if (!query) return () => {};
+  try {
+    if (typeof query.addEventListener === "function") {
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    }
+    if (typeof query.addListener === "function") {
+      query.addListener(onChange);
+      return () => query.removeListener(onChange);
+    }
+  } catch {
+    // Không theo dõi được: giữ giá trị đọc lúc đầu.
+  }
+  return () => {};
+}
+
+/**
+ * null khi render ở server/lần hydrate đầu; sau đó true nếu màn hình đủ điều kiện cho hiệu ứng nối thẻ.
+ * Cố ý một chiều: đã không đủ điều kiện (hoặc vừa mất điều kiện khi đổi cỡ màn hình) thì tắt luôn cho tới khi
+ * component gắn lại — không bật hiệu ứng giữa chừng. (useSyncExternalStore thay cho setState trong effect.)
+ */
 function useJourneyBridgeEligibility() {
-  const [eligible, setEligible] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") {
-      setEligible(false);
-      return;
-    }
-
-    let query: MediaQueryList;
-    try {
-      query = window.matchMedia(
-        "(min-width: 1280px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-      );
-    } catch {
-      setEligible(false);
-      return;
-    }
-
-    setEligible(query.matches);
-
-    const disableBridge = () => {
-      if (!query.matches) setEligible(false);
-    };
-
-    try {
-      if (typeof query.addEventListener === "function") {
-        query.addEventListener("change", disableBridge);
-        return () => query.removeEventListener("change", disableBridge);
-      }
-
-      if (typeof query.addListener === "function") {
-        query.addListener(disableBridge);
-        return () => query.removeListener(disableBridge);
-      }
-    } catch {
-      setEligible(false);
-      return;
-    }
-
-    setEligible(false);
+  const disabledRef = useRef(false);
+  const getSnapshot = useCallback(() => {
+    if (disabledRef.current) return false;
+    if (!journeyBridgeQuery()?.matches) disabledRef.current = true;
+    return !disabledRef.current;
   }, []);
-
-  return eligible;
+  return useSyncExternalStore<boolean | null>(subscribeJourneyBridgeQuery, getSnapshot, () => null);
 }
 
 export default function ProgramGrid({

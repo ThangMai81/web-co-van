@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { flushSync } from "react-dom";
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, FocusEvent as ReactFocusEvent, KeyboardEvent as ReactKeyboardEvent, TouchEvent as ReactTouchEvent } from "react";
 import type { Coach } from "@/data/coaches";
 import { ArrowLeft, ArrowRight } from "@/lib/icons";
@@ -41,6 +41,8 @@ function getArcGeometry(rail: HTMLUListElement) {
   };
 }
 
+const noSubscribe = () => () => {};
+
 export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
   const [activeFilter, setActiveFilter] = useState("Tất cả");
   const [searchQuery, setSearchQuery] = useState("");
@@ -52,7 +54,8 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
   const [isTouching, setIsTouching] = useState(false);
   const [pageVisible, setPageVisible] = useState(false);
   const [stageVisible, setStageVisible] = useState(false);
-  const [isEnhanced, setIsEnhanced] = useState(false);
+  // false ở HTML từ server và lần hydrate đầu, true sau đó (thay cho setState trong effect lúc mount).
+  const isEnhanced = useSyncExternalStore(noSubscribe, () => true, () => false);
   const [manualDirection, setManualDirection] = useState<-1 | 1 | null>(null);
   const [profileDirection, setProfileDirection] = useState<-1 | 1>(1);
   const [outgoingCoach, setOutgoingCoach] = useState<Coach | null>(null);
@@ -111,9 +114,10 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
     });
   }, [activeFilter, coaches, searchQuery]);
   const visibleSequence = JSON.stringify(visibleCoaches.map((coach) => coach.slug));
-  const profileLinkIsFocused = isProfileLinkFocused();
-  const profileLinkBlocksAuto = profileLinkLockSlug !== null || profileLinkIsFocused;
-  const lockedSlug = profileLinkLockSlug ?? (profileLinkIsFocused ? profileLinkCommittedSlugRef.current : null);
+  // Link hồ sơ đang có focus: onFocusCapture/onBlurCapture của khung carousel (bọc cả hai link) đặt/xóa
+  // profileLinkLockSlug, nên render chỉ cần đọc state — không đọc DOM/ref khi render.
+  const profileLinkBlocksAuto = profileLinkLockSlug !== null;
+  const lockedSlug = profileLinkLockSlug;
   const selectedSlug = lockedSlug ?? currentSlug;
   const foundIndex = visibleCoaches.findIndex((coach) => coach.slug === selectedSlug);
   const currentIndex = foundIndex >= 0 ? foundIndex : 0;
@@ -121,9 +125,9 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
   const firstVisibleSlug = visibleCoaches[0]?.slug ?? null;
 
   useLayoutEffect(() => {
-    if (profileLinkLockSlugRef.current !== null || profileLinkIsFocused) return;
+    if (profileLinkLockSlugRef.current !== null || profileLinkLockSlug !== null) return;
     profileLinkCommittedSlugRef.current = currentCoach?.slug ?? null;
-  }, [currentCoach?.slug, profileLinkIsFocused]);
+  }, [currentCoach?.slug, profileLinkLockSlug]);
 
   useLayoutEffect(() => {
     const previousCoach = selectedCoachRef.current;
@@ -161,7 +165,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
     };
   }, [currentCoach, prefersReducedMotion]);
 
-  const updateArcPositions = useCallback((phase: number) => {
+  const updateArcPositions = useCallback(() => {
     const rail = railRef.current;
     if (!rail) return;
     rail.querySelectorAll<HTMLLIElement>("[data-arc-slot]").forEach((item) => {
@@ -206,7 +210,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
     autoTransitionProgressRef.current = 0;
     autoTransitioningRef.current = false;
     autoHandoffCommittedRef.current = false;
-    updateArcPositions(0);
+    updateArcPositions();
   }, [updateArcPositions]);
 
   const moveBy = useCallback((direction: -1 | 1) => {
@@ -220,7 +224,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
       autoTransitioningRef.current = false;
       autoHandoffCommittedRef.current = false;
       commitIndex(currentIndexRef.current + direction, true);
-      updateArcPositions(0);
+      updateArcPositions();
       return;
     }
     const phase = phaseRef.current;
@@ -242,7 +246,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
     autoTransitioningRef.current = false;
     autoHandoffCommittedRef.current = false;
     const selected = commitIndex(index, true);
-    updateArcPositions(0);
+    updateArcPositions();
     if (selected && !prefersReducedMotion) setManualDirection(1);
     else setManualDirection(null);
   }, [commitIndex, prefersReducedMotion, updateArcPositions, visibleCoaches.length]);
@@ -259,7 +263,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
     setManualDirection(null);
     const index = edge === "start" ? 0 : visibleCoaches.length - 1;
     const selected = commitIndex(index, true);
-    updateArcPositions(0);
+    updateArcPositions();
     if (selected && !prefersReducedMotion) setManualDirection(1);
     else setManualDirection(null);
   }, [commitIndex, prefersReducedMotion, updateArcPositions, visibleCoaches.length]);
@@ -289,8 +293,6 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) moveBy(dx < 0 ? 1 : -1);
   };
 
-  useEffect(() => setIsEnhanced(true), []);
-
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
@@ -301,7 +303,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         setManualDirection(null);
         manualRemainingRef.current = 0;
         phaseRef.current = 0;
-        updateArcPositions(0);
+        updateArcPositions();
       }
     };
     update();
@@ -332,25 +334,31 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
     const paused = !autoRotationEnabled || prefersReducedMotion || profileLinkBlocksAuto || isTouching || !pageVisible || !stageVisible;
     if (paused) pauseSyncRef.current();
   }, [autoRotationEnabled, isTouching, manualDirection, pageVisible, prefersReducedMotion, profileLinkBlocksAuto, stageVisible]);
+  // Danh sách hiển thị đổi (lọc/tìm, hoặc lần render đầu): đưa carousel về coach đầu. State đặt lại ngay trong
+  // render (mẫu "điều chỉnh state khi prop đổi" của React); ref và vị trí vòng cung đặt lại trong layout effect.
+  const [resetSequence, setResetSequence] = useState<string | null>(null);
+  if (resetSequence !== visibleSequence) {
+    setResetSequence(visibleSequence);
+    setArcCenterSequence(0);
+    setManualDirection(null);
+    setProfileDirection(1);
+    setCurrentSlug(firstVisibleSlug);
+    setManualAnnouncement("");
+  }
   useLayoutEffect(() => {
     motionTokenRef.current += 1;
     currentIndexRef.current = 0;
     arcCenterSequenceRef.current = 0;
-    setArcCenterSequence(0);
     phaseRef.current = 0;
     manualRemainingRef.current = 0;
     autoDwellElapsedRef.current = 0;
     autoTransitionProgressRef.current = 0;
     autoTransitioningRef.current = false;
     autoHandoffCommittedRef.current = false;
-    setManualDirection(null);
-    setProfileDirection(1);
-    setCurrentSlug(firstVisibleSlug);
-    setManualAnnouncement("");
-    updateArcPositions(0);
+    updateArcPositions();
   }, [firstVisibleSlug, visibleSequence, updateArcPositions]);
 
-  useLayoutEffect(() => updateArcPositions(phaseRef.current), [currentSlug, isEnhanced, updateArcPositions]);
+  useLayoutEffect(() => updateArcPositions(), [currentSlug, isEnhanced, updateArcPositions]);
 
   useEffect(() => {
     const rail = railRef.current;
@@ -362,7 +370,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         layoutFrame = null;
         const featured = rail.querySelector<HTMLLIElement>('[data-arc-slot="0"]');
         if (!featured) return;
-        updateArcPositions(phaseRef.current);
+        updateArcPositions();
         const link = featured.querySelector<HTMLAnchorElement>("a");
         const isWideSplit = link && getComputedStyle(link).display === "grid";
         const railTop = rail.getBoundingClientRect().top;
@@ -375,7 +383,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         const nextHeight = Math.ceil(lowerEdge + 12);
         if (Math.abs(rail.clientHeight - nextHeight) > 1) {
           rail.style.height = `${nextHeight}px`;
-          updateArcPositions(phaseRef.current);
+          updateArcPositions();
         }
       });
     };
@@ -488,7 +496,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         }
       }
       phaseRef.current = phase;
-      if (!handedOff) updateArcPositions(phase);
+      if (!handedOff) updateArcPositions();
       if (manual && manualRemainingRef.current <= 0) {
         manualRemainingRef.current = 0;
         phase = 0;
@@ -497,7 +505,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         autoTransitionProgressRef.current = 0;
         autoTransitioningRef.current = false;
         autoHandoffCommittedRef.current = false;
-        updateArcPositions(0);
+        updateArcPositions();
         setManualDirection(null);
         motionTokenRef.current += 1;
         return;
@@ -508,7 +516,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         autoTransitioningRef.current = false;
         autoHandoffCommittedRef.current = false;
         phaseRef.current = 0;
-        updateArcPositions(0);
+        updateArcPositions();
         scheduleAutoTransition();
         return;
       }
@@ -544,7 +552,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         pendingProfileCommitRef.current = null;
         phaseRef.current = 0;
         setManualDirection(null);
-        updateArcPositions(0);
+        updateArcPositions();
       }
     }
   };

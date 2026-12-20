@@ -109,9 +109,11 @@ function CountUp({
     }
     if (reduced || typeof window.requestAnimationFrame !== "function") return;
 
-    let frame: number | null = null;
     let start: number | null = null;
-    setText(`0${suffix}`);
+    // Về 0 ở frame kế tiếp (không setState đồng bộ trong effect): khối vừa lộ diện còn đang mờ dần nên không thấy
+    // số cuối nhấp nháy trước khi đếm.
+    const resetFrame = window.requestAnimationFrame(() => setText(`0${suffix}`));
+    let frame: number | null = null;
 
     const timer = window.setTimeout(() => {
       const tick = (t: number) => {
@@ -126,6 +128,7 @@ function CountUp({
 
     return () => {
       window.clearTimeout(timer);
+      window.cancelAnimationFrame(resetFrame);
       if (frame !== null) window.cancelAnimationFrame(frame);
       setText(final);
     };
@@ -165,10 +168,9 @@ export function WhySection() {
     } catch {
       reduced = true;
     }
-    if (reduced || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
+    // Giảm chuyển động / không có IntersectionObserver: bộ đếm vốn không chạy (CountUp tự bỏ qua hoặc giữ số
+    // cuối), nội dung đã hiện đủ từ HTML — không cần đổi state.
+    if (reduced || typeof IntersectionObserver === "undefined") return;
 
     // Đã nằm trong màn hình lúc tải: giữ nguyên nội dung đang hiện, chỉ chạy bộ đếm khi đủ lộ diện.
     if (el.getBoundingClientRect().top >= window.innerHeight) el.dataset.why = "armed";
