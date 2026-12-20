@@ -32,6 +32,7 @@ export function ResetPassword({ token }: { token: string }) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
     setError("");
 
     if (password !== confirmPassword) {
@@ -204,8 +205,9 @@ export function ResetPassword({ token }: { token: string }) {
 
                     <button
                       type="submit"
-                      disabled={loading}
-                      className={`${motion.submit} mt-2 rounded-full bg-yellow py-3 font-bold shadow-md shadow-yellow/30 font-mono text-xs uppercase tracking-wider text-blue transition-colors hover:brightness-95 disabled:opacity-60`}
+                      // aria-disabled (không dùng disabled) trong lúc gửi: nút giữ được focus bàn phím, nhất là khi gửi lỗi.
+                      aria-disabled={loading || undefined}
+                      className={`${motion.submit} mt-2 rounded-full bg-yellow py-3 font-bold shadow-md shadow-yellow/30 font-mono text-xs uppercase tracking-wider text-blue transition-colors hover:brightness-95 aria-disabled:cursor-wait aria-disabled:opacity-60`}
                     >
                       {loading ? "Đang xử lý…" : "Đặt lại mật khẩu"}
                     </button>

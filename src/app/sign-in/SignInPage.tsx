@@ -87,6 +87,7 @@ export function SignIn() {
 
   async function handleFormSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (loading) return;
     setFormError(null);
     setFieldErrors({});
 
@@ -383,8 +384,9 @@ export function SignIn() {
 
                 <button
                   type="submit"
-                  disabled={loading}
-                  className={`${styles.submit} mt-1 rounded-full bg-yellow py-3 font-bold shadow-md shadow-yellow/30 font-mono text-xs uppercase tracking-wider text-blue transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-yellow/30 disabled:opacity-60`}
+                  // aria-disabled (không dùng disabled) trong lúc gửi: nút giữ được focus bàn phím, nhất là khi gửi lỗi.
+                  aria-disabled={loading || undefined}
+                  className={`${styles.submit} mt-1 rounded-full bg-yellow py-3 font-bold shadow-md shadow-yellow/30 font-mono text-xs uppercase tracking-wider text-blue transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-yellow/30 aria-disabled:cursor-wait aria-disabled:opacity-60`}
                 >
                   {mode === "login" ? "Đăng nhập" : "Tạo tài khoản"}
                 </button>

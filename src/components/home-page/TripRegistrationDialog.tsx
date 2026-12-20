@@ -42,6 +42,7 @@ export function TripRegistrationDialog() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "loading") return;
     setStatus("loading");
 
     const form = event.currentTarget;
@@ -283,8 +284,9 @@ export function TripRegistrationDialog() {
                 </p>
                 <button
                   type="submit"
-                  disabled={status === "loading"}
-                  className="rounded-full bg-yellow px-8 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue disabled:cursor-wait disabled:opacity-60"
+                  // aria-disabled (không dùng disabled) trong lúc gửi: nút giữ được focus bàn phím, nhất là khi gửi lỗi.
+                  aria-disabled={status === "loading" || undefined}
+                  className="rounded-full bg-yellow px-8 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue aria-disabled:cursor-wait aria-disabled:opacity-60"
                 >
                   {status === "loading" ? "Đang gửi…" : "Gửi đăng ký"}
                 </button>
