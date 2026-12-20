@@ -148,8 +148,9 @@ export default function ProgramGalleryImageViewer({
         position: "fixed",
         inset: 0,
         width: "100vw",
+        // Chỉ 100dvh: thêm minHeight 100vh sẽ thắng khi thanh địa chỉ điện thoại đang hiện (100vh cao hơn phần nhìn
+        // thấy) và đẩy hàng nút "Ảnh trước/Ảnh tiếp" ở đáy xuống dưới thanh công cụ của trình duyệt.
         height: "100dvh",
-        minHeight: "100vh",
         margin: 0,
         overflow: "hidden",
         backgroundColor: "rgba(9, 24, 45, 0.97)",
