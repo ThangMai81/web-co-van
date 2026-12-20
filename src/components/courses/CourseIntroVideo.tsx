@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { toYoutubeEmbedUrl } from "@/lib/programLabels";
+import { youtubeVideoId } from "@/lib/programLabels";
+import YouTubeFacade from "@/components/ui/YouTubeFacade";
 
 /**
  * Video ở trang chi tiết khóa học.
@@ -17,7 +18,7 @@ export default function CourseIntroVideo({
   instructorName?: string;
   courseTitle: string;
 }) {
-  const embed = videoUrl?.trim() ? toYoutubeEmbedUrl(videoUrl.trim()) : null;
+  const embed = videoUrl?.trim() ? youtubeVideoId(videoUrl.trim()) : null;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const isYen = /y[eế]n/i.test(instructorName ?? "");
@@ -32,13 +33,12 @@ export default function CourseIntroVideo({
       <div className="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="group relative aspect-video bg-black">
           {embed ? (
-            <iframe
-              src={embed}
+            // Chỉ tải trình phát YouTube khi khách bấm Phát (xem YouTubeFacade).
+            <YouTubeFacade
+              videoId={embed}
               title={`Video giới thiệu ${courseTitle}`}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              loading="lazy"
-              className="h-full w-full"
+              playLabel={`Phát video giới thiệu ${courseTitle}`}
+              className="h-full"
             />
           ) : (
             <>

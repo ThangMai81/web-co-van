@@ -43,10 +43,3 @@ export function youtubeVideoId(url: string): string | null {
   }
   return id && /^[\w-]{11}$/.test(id) ? id : null;
 }
-
-export function toYoutubeEmbedUrl(url: string): string | null {
-  const id = youtubeVideoId(url);
-  // youtube-nocookie (chế độ bảo mật nâng cao của YouTube): iframe tải sẵn (loading="lazy") khi khách cuộn tới
-  // không gắn cookie theo dõi của YouTube trước khi khách bấm xem — site không có thông báo cookie.
-  return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-}

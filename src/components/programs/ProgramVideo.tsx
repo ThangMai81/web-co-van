@@ -1,4 +1,5 @@
-import { toYoutubeEmbedUrl } from "@/lib/programLabels";
+import { youtubeVideoId } from "@/lib/programLabels";
+import YouTubeFacade from "@/components/ui/YouTubeFacade";
 import type { ProgramLocalVideo } from "@/lib/programVideos";
 
 export default function ProgramVideo({
@@ -10,21 +11,17 @@ export default function ProgramVideo({
   local?: ProgramLocalVideo;
   programTitle?: string;
 }) {
-  const embedUrl = url ? toYoutubeEmbedUrl(url) : null;
+  const youtubeId = url ? youtubeVideoId(url) : null;
 
   return (
     <div className="mt-8 overflow-hidden rounded-xl border border-blue/15 shadow-md shadow-blue/5">
-      {embedUrl ? (
-        <div className="aspect-video w-full">
-          <iframe
-            src={embedUrl}
-            title={programTitle ? `Video chương trình ${programTitle}` : "Video chương trình"}
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="h-full w-full"
-          />
-        </div>
+      {youtubeId ? (
+        // Chỉ tải trình phát YouTube khi khách bấm Phát (xem YouTubeFacade).
+        <YouTubeFacade
+          videoId={youtubeId}
+          title={programTitle ? `Video chương trình ${programTitle}` : "Video chương trình"}
+          playLabel={programTitle ? `Phát video chương trình ${programTitle}` : "Phát video chương trình"}
+        />
       ) : url ? (
         <a
           href={url}
