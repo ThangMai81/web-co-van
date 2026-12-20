@@ -12,32 +12,38 @@ function firstParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/courses" },
-  title: "Khóa học",
-  description:
-    "Các khóa học của Sunshine Center giúp bạn hiểu mình, chữa lành và phát triển, đồng hành cùng bạn từng bước một.",
-};
+type SearchParams = Promise<{ category?: string | string[]; sort?: string | string[]; search?: string | string[] }>;
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string | string[]; sort?: string | string[]; search?: string | string[] }>;
-}) {
+async function readFilters(searchParams: SearchParams) {
   const params = await searchParams;
   // Danh mục lạ (link cũ, gõ tay) thì hiện tất cả khóa học thay vì một danh sách rỗng.
   const rawCategory = firstParam(params.category);
   const category = rawCategory && Object.hasOwn(COURSE_CATEGORY_LABELS, rawCategory) ? rawCategory : undefined;
   const rawSort = firstParam(params.sort);
   const sort = rawSort && SORTS.has(rawSort) ? rawSort : undefined;
+  return { category, sort, search: firstParam(params.search) };
+}
+
+// Tiêu đề tab theo bộ lọc (vd. "Chữa lành · Khóa học", "Tìm “thiền” · Khóa học"): lịch sử trình duyệt và máy đọc
+// màn hình phân biệt được các trang đã lọc. Canonical vẫn là /courses.
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const { category, search } = await readFilters(searchParams);
+  const keyword = search?.trim().slice(0, 40);
+  const parts = [category && COURSE_CATEGORY_LABELS[category], keyword && `Tìm “${keyword}”`].filter(Boolean);
+  return {
+    alternates: { canonical: "/courses" },
+    title: [...parts, "Khóa học"].join(" · "),
+    description:
+      "Các khóa học của Sunshine Center giúp bạn hiểu mình, chữa lành và phát triển, đồng hành cùng bạn từng bước một.",
+  };
+}
+
+export default async function Page({ searchParams }: { searchParams: SearchParams }) {
+  const { category, sort, search } = await readFilters(searchParams);
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <CoursesPage
-        category={category}
-        sort={sort}
-        search={firstParam(params.search)}
-      />
+      <CoursesPage category={category} sort={sort} search={search} />
       <SiteFooter />
     </div>
   );

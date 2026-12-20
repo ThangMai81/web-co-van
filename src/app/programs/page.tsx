@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/navigation/SiteHeader";
 import ProgramsPage from "./ProgramsPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
 import { CATEGORY_LABELS, STATUS_LABELS } from "@/lib/programLabels";
+import type { ProgramCategory, ProgramStatus } from "@/types/program";
 
 // Chỉ các cách sắp xếp đang hiện trên giao diện: giá chưa công bố nên không nhận sort theo giá từ URL.
 const SORTS = new Set(["newest"]);
@@ -18,27 +19,36 @@ function known(value: string | string[] | undefined, allowed: (key: string) => b
   return raw && allowed(raw) ? raw : undefined;
 }
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/programs" },
-  title: "Chương trình",
-  description:
-    "Những hành trình trải nghiệm của Sunshine Center: leo núi Fansipan, Kinabalu, trại hè, workshop và Off chữa lành.",
-};
+type SearchParams = Promise<{ category?: string | string[]; status?: string | string[]; sort?: string | string[] }>;
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string | string[]; status?: string | string[]; sort?: string | string[] }>;
-}) {
+async function readFilters(searchParams: SearchParams) {
   const params = await searchParams;
+  return {
+    category: known(params.category, (key) => Object.hasOwn(CATEGORY_LABELS, key)) as ProgramCategory | undefined,
+    status: known(params.status, (key) => Object.hasOwn(STATUS_LABELS, key)) as ProgramStatus | undefined,
+    sort: known(params.sort, (key) => SORTS.has(key)),
+  };
+}
+
+// Tiêu đề tab theo bộ lọc (vd. "Trại hè · Sắp diễn ra · Chương trình"): lịch sử trình duyệt và máy đọc màn hình
+// phân biệt được các trang đã lọc. Canonical vẫn là /programs.
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const { category, status } = await readFilters(searchParams);
+  const parts = [category && CATEGORY_LABELS[category], status && STATUS_LABELS[status]].filter(Boolean);
+  return {
+    alternates: { canonical: "/programs" },
+    title: [...parts, "Chương trình"].join(" · "),
+    description:
+      "Những hành trình trải nghiệm của Sunshine Center: leo núi Fansipan, Kinabalu, trại hè, workshop và Off chữa lành.",
+  };
+}
+
+export default async function Page({ searchParams }: { searchParams: SearchParams }) {
+  const { category, status, sort } = await readFilters(searchParams);
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <ProgramsPage
-        category={known(params.category, (key) => Object.hasOwn(CATEGORY_LABELS, key))}
-        status={known(params.status, (key) => Object.hasOwn(STATUS_LABELS, key))}
-        sort={known(params.sort, (key) => SORTS.has(key))}
-      />
+      <ProgramsPage category={category} status={status} sort={sort} />
       <SiteFooter />
     </div>
   );
