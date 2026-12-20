@@ -28,27 +28,31 @@ const PATHS = [
 export function CourseGuide({ activeCategory }: { activeCategory?: string }) {
   const sectionRef = useRef<HTMLElement>(null);
 
+  // HTML từ server luôn hiện đủ (xem CSS): chỉ "lên dây" hiệu ứng khi JS đã chạy, không giảm chuyển động và
+  // khối còn nằm dưới màn hình (đang trong màn hình lúc tải thì giữ nguyên, tránh chớp ẩn-hiện).
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
     const reduce =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || typeof IntersectionObserver === "undefined") {
-      el.dataset.guideVisible = "true";
-      return;
-    }
+    if (reduce || typeof IntersectionObserver === "undefined") return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.dataset.guide = "armed";
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          el.dataset.guideVisible = "true";
+          el.dataset.guide = "shown";
           observer.disconnect();
         }
       },
       { threshold: 0.2 },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete el.dataset.guide;
+    };
   }, []);
 
   const handleMove = (e: PointerEvent<HTMLAnchorElement>) => {

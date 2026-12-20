@@ -1,6 +1,6 @@
+/* Trạng thái gốc (HTML từ server) là HIỆN ĐỦ. JS chỉ gắn data-guide="armed" (ẩn tức thì) khi khối còn dưới
+   màn hình, rồi "shown" khi cuộn tới (chạy transition gốc) → JS tắt/tải lỗi thì khối vẫn đọc được. */
 .heading {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
   transition:
     opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -15,8 +15,7 @@
   --my: 0%;
   --rx: 0deg;
   --ry: 0deg;
-  opacity: 0;
-  transform: translate3d(0, 60px, 0) rotateX(14deg);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
   transform-origin: 50% 100%;
   transition:
     opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1) var(--guide-delay, 0ms),
@@ -26,18 +25,23 @@
   will-change: transform;
 }
 
-.section[data-guide-visible="true"] .heading {
-  opacity: 1;
-  transform: none;
-}
+/* Ẩn chờ hiệu ứng chỉ trên tablet/desktop (mobile luôn hiện, như trước). */
+@media (min-width: 768px) {
+  .section[data-guide="armed"] .heading {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition: none;
+  }
 
-.section[data-guide-visible="true"] .card {
-  opacity: 1;
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  .section[data-guide="armed"] .card {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0) rotateX(14deg);
+    transition: none;
+  }
 }
 
 /* After entrance, tilt follows the pointer quickly. */
-.section[data-guide-visible="true"] .card:hover {
+.section:not([data-guide="armed"]) .card:hover {
   transition:
     transform 180ms ease-out,
     box-shadow 400ms ease;
