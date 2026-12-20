@@ -290,14 +290,11 @@ export function SignIn() {
                 />
               </div>
 
-              {loading && (
-                <>
-                  <p className="mb-1 text-center text-xs text-blue/70">
-                    Đang xử lý...
-                  </p>
-                  <SlowServerHint className="mb-3 text-center" />
-                </>
-              )}
+              {/* Vùng trạng thái luôn có sẵn (chỉ đổi nội dung) để trình đọc màn hình báo "Đang xử lý…" khi bấm gửi. */}
+              <p role="status" className={loading ? "mb-1 text-center text-xs text-blue/70" : "sr-only"}>
+                {loading ? "Đang xử lý…" : ""}
+              </p>
+              {loading && <SlowServerHint className="mb-3 text-center" />}
 
               {formError && (
                 <p role="alert" className="mb-3 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs text-red-700">
