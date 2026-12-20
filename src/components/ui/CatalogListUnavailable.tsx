@@ -76,9 +76,11 @@ export default function CatalogListUnavailable() {
         <button
           type="button"
           onClick={handleRetry}
-          disabled={isPending}
+          // aria-disabled (không dùng disabled): đang thử lại mà nút bị disabled thì focus rơi khỏi nút,
+          // người dùng bàn phím mất chỗ. handleRetry đã tự bỏ qua bấm lặp.
+          aria-disabled={isPending || undefined}
           aria-busy={isPending}
-          className="min-h-11 rounded-full bg-blue px-6 py-3 text-base font-semibold text-white hover:bg-blue/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue disabled:cursor-wait disabled:opacity-70"
+          className="min-h-11 rounded-full bg-blue px-6 py-3 text-base font-semibold text-white hover:bg-blue/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue aria-disabled:cursor-wait aria-disabled:opacity-70"
         >
           {isPending ? "Đang thử lại…" : autoRetrying ? "Tải lại ngay" : "Thử lại"}
         </button>
