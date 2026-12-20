@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import styles from "./Stories.module.css";
 import { nameInitial } from "@/lib/nameInitial";
 
@@ -20,6 +20,7 @@ export function TestimonialCard({
   index: number;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const storyId = useId();
   const hasMore = !!testimonial.story && testimonial.story.length > 0;
 
   return (
@@ -40,7 +41,7 @@ export function TestimonialCard({
       </p>
 
       {hasMore && (
-        <div className={styles.storyPanel} data-open={expanded} aria-hidden={!expanded}>
+        <div id={storyId} className={styles.storyPanel} data-open={expanded} aria-hidden={!expanded}>
           <div>
             <p className="mb-4 whitespace-pre-line border-t border-white/10 pt-4 text-sm leading-relaxed text-white/70">
               {testimonial.story}
@@ -54,6 +55,7 @@ export function TestimonialCard({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
+          aria-controls={storyId}
           className="-mt-2 mb-3 self-start py-2 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
         >
           {expanded ? "Thu gọn" : "Đọc thêm"}

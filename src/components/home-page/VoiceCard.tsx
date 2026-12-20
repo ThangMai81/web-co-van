@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Quote } from "@/lib/icons";
 
@@ -19,6 +19,7 @@ export function VoiceCard({
 }: VoiceCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
+  const quoteId = useId();
   const textRef = useRef<HTMLParagraphElement>(null);
 
   // Chỉ hiện nút "Đọc thêm" khi nội dung thật sự bị cắt bớt.
@@ -68,6 +69,7 @@ export function VoiceCard({
             nên người dùng đọc màn hình và Google vẫn đọc được toàn bộ */}
         <p
           ref={textRef}
+          id={quoteId}
           className={`font-medium italic leading-relaxed text-white/90 ${
             expanded ? "" : "line-clamp-6"
           }`}
@@ -80,6 +82,7 @@ export function VoiceCard({
             type="button"
             onClick={toggleExpanded}
             aria-expanded={expanded}
+            aria-controls={quoteId}
             className="-mb-2 mt-2 inline-flex items-center gap-1.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
           >
             {expanded ? "Thu gọn" : "Đọc thêm"}
