@@ -89,38 +89,44 @@ export function FAQ() {
                       isOpen ? "scale-y-100" : "scale-y-0"
                     }`}
                   />
-                  <button
-                    id={headingId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : i)}
-                    className="flex w-full items-center gap-4 px-5 py-5 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue sm:px-6"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-mono text-xs font-bold transition-colors duration-500 ${
-                        isOpen ? "bg-blue text-yellow" : "bg-blue/5 text-blue/70 group-hover:bg-blue/10"
-                      }`}
+                  {/* h3 (preflight đã đưa cỡ/đậm chữ về inherit nên không đổi giao diện): máy đọc màn hình nhảy qua từng
+                      câu hỏi bằng phím heading, đúng mẫu accordion. */}
+                  <h3>
+                    <button
+                      id={headingId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenIndex(isOpen ? null : i)}
+                      className="flex w-full items-center gap-4 px-5 py-5 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue sm:px-6"
                     >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="flex-1 text-[15px] leading-snug md:text-base">{faq.q}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all duration-500 ${
-                        isOpen
-                          ? "rotate-180 border-yellow bg-yellow text-blue"
-                          : "border-blue/15 text-blue/70 group-hover:border-yellow group-hover:text-blue"
-                      }`}
-                    >
-                      <ChevronDown size={16} strokeWidth={2.2} />
-                    </span>
-                  </button>
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-mono text-xs font-bold transition-colors duration-500 ${
+                          isOpen ? "bg-blue text-yellow" : "bg-blue/5 text-blue/70 group-hover:bg-blue/10"
+                        }`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex-1 text-[15px] leading-snug md:text-base">{faq.q}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all duration-500 ${
+                          isOpen
+                            ? "rotate-180 border-yellow bg-yellow text-blue"
+                            : "border-blue/15 text-blue/70 group-hover:border-yellow group-hover:text-blue"
+                        }`}
+                      >
+                        <ChevronDown size={16} strokeWidth={2.2} />
+                      </span>
+                    </button>
+                  </h3>
+                  {/* Câu trả lời đang đóng: ẩn khỏi máy đọc màn hình (trước vẫn bị đọc dù nút báo "đã thu gọn"). */}
                   <div
                     id={panelId}
                     role="region"
                     aria-labelledby={headingId}
+                    aria-hidden={!isOpen}
                     className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                   >
