@@ -66,30 +66,35 @@ export function ProgramFAQ() {
                       : "border-blue/10 hover:border-blue/25"
                   }`}
                 >
-                  <button
-                    id={headingId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset"
-                  >
-                    <span>{faq.q}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                        isOpen ? "rotate-45 bg-yellow text-blue" : "bg-blue/5 text-yellow"
-                      }`}
+                  {/* h3 (preflight đưa cỡ/đậm chữ về inherit nên giao diện không đổi): nhảy qua từng câu hỏi bằng phím heading. */}
+                  <h3>
+                    <button
+                      id={headingId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenIndex(isOpen ? null : i)}
+                      className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset"
                     >
-                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                        <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                      </svg>
-                    </span>
-                  </button>
+                      <span>{faq.q}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                          isOpen ? "rotate-45 bg-yellow text-blue" : "bg-blue/5 text-yellow"
+                        }`}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                          <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </h3>
                   <div
                     id={panelId}
                     role="region"
                     aria-labelledby={headingId}
+                    // Đang đóng thì ẩn khỏi máy đọc màn hình (khung 0fr vẫn nằm trong cây truy cập).
+                    aria-hidden={!isOpen}
                     className="grid transition-[grid-template-rows] duration-300 ease-out"
                     style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                   >
