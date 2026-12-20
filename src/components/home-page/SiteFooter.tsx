@@ -4,6 +4,8 @@ import { ArrowRight } from "@/lib/icons";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FACEBOOK_URL, YOUTUBE_URL } from "@/lib/social";
 import { telHref } from "@/lib/phone";
+import { vietnamYear } from "@/lib/vietnamYear";
+import { CurrentYear } from "./CurrentYear";
 
 const FOOT_LINKS = [
   { href: "/programs", label: "Chương trình" },
@@ -147,9 +149,9 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[var(--page-w)] flex-wrap justify-between gap-3 py-6 pl-6 pr-20 text-xs lg:px-6 text-white/60">
-          {/* Năm theo giờ Việt Nam (máy chủ chạy UTC); suppressHydrationWarning cho khoảnh khắc giao thừa. */}
-          <span suppressHydrationWarning>
-            © {new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric" })} Sunshine Center · Lê Thị Kim Yến
+          {/* Năm theo giờ Việt Nam; trang tĩnh tự cập nhật năm trên trình duyệt (xem CurrentYear). */}
+          <span>
+            © <CurrentYear serverYear={vietnamYear()} /> Sunshine Center · Lê Thị Kim Yến
           </span>
           <span className="italic">
             Khai tâm mở lối · Tìm lại chính mình · Chạm đỉnh vinh quang · Sống đời xuất chúng
