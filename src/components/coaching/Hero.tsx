@@ -66,7 +66,7 @@ export function Hero() {
               Dịch vụ coaching 1:1
             </div>
             <h1 className="max-w-2xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl md:text-6xl xl:text-7xl">
-              <span className="block"><span className={`${gravityInitialActive ? styles.gravityInitial : ""} mr-2 inline-block align-[-0.08em] text-[1.2em] leading-none text-yellow`} onAnimationEnd={() => setGravityInitialActive(false)}>C</span>ùng bạn</span>{" "}
+              <span className="block"><span className={`${gravityInitialActive ? styles.gravityInitial : ""} mr-[0.04em] inline-block align-[-0.08em] text-[1.2em] leading-none text-yellow`} onAnimationEnd={() => setGravityInitialActive(false)}>C</span>ùng bạn</span>{" "}
               <span className="mt-2 block font-display font-semibold tracking-tight text-yellow">gỡ rối, mở lối</span>{" "}
               <span className="mt-2 block">cho hành trình riêng.</span>
             </h1>
