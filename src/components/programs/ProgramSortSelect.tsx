@@ -48,6 +48,10 @@ export default function ProgramSortSelect({
     return qs ? `/programs?${qs}` : "/programs";
   }
 
+  // Giá chưa công bố nên chỉ còn "Mới nhất": một menu chỉ có một lựa chọn là thừa → ẩn đi.
+  // Khi bật lại sắp xếp theo giá (hoặc thêm cách khác), menu tự hiện lại.
+  if (SELECTABLE_SORT_OPTIONS.length < 2) return null;
+
   return (
     <div
       className="relative"

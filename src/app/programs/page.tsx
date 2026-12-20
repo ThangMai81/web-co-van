@@ -4,7 +4,8 @@ import ProgramsPage from "./ProgramsPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
 import { CATEGORY_LABELS, STATUS_LABELS } from "@/lib/programLabels";
 
-const SORTS = new Set(["newest", "price-asc", "price-desc"]);
+// Chỉ các cách sắp xếp đang hiện trên giao diện: giá chưa công bố nên không nhận sort theo giá từ URL.
+const SORTS = new Set(["newest"]);
 
 /** ?a=1&a=2 cho ra mảng: chỉ lấy giá trị đầu. */
 function firstParam(value: string | string[] | undefined) {
