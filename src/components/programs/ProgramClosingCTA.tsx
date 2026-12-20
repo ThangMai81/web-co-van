@@ -21,7 +21,11 @@ export function ProgramClosingCTA({ programTitle }: { programTitle?: string } = 
           icon: MessageCircle,
           title: "Gửi câu hỏi",
           desc: "Để lại lời nhắn, đội ngũ sẽ lắng nghe và gợi ý hướng phù hợp.",
-          href: contactHref({ askAbout: programTitle ? `chương trình ${programTitle}` : undefined }),
+          // Chọn sẵn mối quan tâm như nút ở mục Đăng ký (ProgramRegistration): khách không phải chọn lại mới gửi được.
+          href: contactHref({
+            concern: "chuyen_di_trai_nghiem",
+            askAbout: programTitle ? `chương trình ${programTitle}` : undefined,
+          }),
         },
         {
           icon: Phone,
