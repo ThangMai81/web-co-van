@@ -4,6 +4,7 @@ import { BackToTop } from "@/components/navigation/BackToTop";
 import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { ApiPreconnect } from "@/components/ApiPreconnect";
+import { VietnameseFormValidation } from "@/components/VietnameseFormValidation";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import "./globals.css";
@@ -46,6 +47,7 @@ export default function RootLayout({
     <html lang="vi" className={beVietnamPro.variable} data-scroll-behavior="smooth">
       <body>
         <ApiPreconnect />
+        <VietnameseFormValidation />
         <SkipToContent />
         {/* GoogleOAuthProvider chỉ bọc trang /sign-in (xem app/sign-in/page.tsx): đặt ở đây thì mọi trang đều tải
             script đăng nhập Google (~107 KB nén / 287 KB JS) dù chỉ trang đăng nhập dùng. */}
