@@ -2,7 +2,8 @@ import { FACEBOOK_URL, YOUTUBE_URL } from "@/lib/social";
 
 export function FloatingContact({ motionActive }: { motionActive: boolean }) {
   return (
-    <div className="absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-6 lg:left-auto lg:right-6 lg:top-auto">
+    // Điện thoại xoay ngang: chữ tiêu đề lấp kín chiều cao nên nút để góc trái trên sẽ che chữ → dời sang mép phải, dưới nút tạm dừng.
+    <div className="absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-6 lg:left-auto lg:right-6 lg:top-auto phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3">
       <a
         href={FACEBOOK_URL}
         target="_blank"
