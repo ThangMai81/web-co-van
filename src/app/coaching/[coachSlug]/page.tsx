@@ -39,7 +39,7 @@ export async function generateMetadata({
   if (!coach) return NOT_FOUND_METADATA;
   const title = `${coach.name} — Coaching 1:1`;
   const description = metaDescription(coach.bio);
-  const image = shareImageMeta(coach.image, coach.name);
+  const image = shareImageMeta(coach.image, `Ảnh chân dung coach ${coach.name}`);
   return { title, description, alternates: { canonical: `/coaching/${coachSlug}` }, openGraph: { ...OPEN_GRAPH_BASE, url: `/coaching/${coachSlug}`, title, description, ...(image ? { images: [image] } : {}) } };
 }
 
