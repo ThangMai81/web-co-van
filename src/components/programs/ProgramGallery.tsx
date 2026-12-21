@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ProgramGalleryImageViewer from "./ProgramGalleryImageViewer";
 import { Camera, Maximize2 } from "lucide-react";
+import { programImageCaption } from "@/lib/programImageCaptions";
 
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -300,7 +301,8 @@ export default function ProgramGallery({
         ? fallbackSrc
         : src;
     const showingFallback = displaySrc !== src;
-    const imageLabel = `${programTitle} — ${showingFallback ? "ảnh minh họa" : "ảnh"} ${index + 1}`;
+    const caption = showingFallback ? undefined : programImageCaption(src);
+    const imageLabel = caption ?? `${programTitle} — ${showingFallback ? "ảnh minh họa" : "ảnh"} ${index + 1}`;
     const imageEntryState = imageEntryStates[index];
     const imageEntryDelay = `${Math.min(index * 50, 150)}ms`;
     const imageEntryStyle =
@@ -341,7 +343,8 @@ export default function ProgramGallery({
           }}
           type="button"
           data-gallery-image-index={index}
-          aria-label={`${showingFallback ? "Mở ảnh minh họa" : "Phóng to ảnh"} ${index + 1} của chương trình ${programTitle}`}
+          // Nhãn nút che alt của ảnh bên trong → đưa mô tả ảnh (nếu có) vào nhãn để trình đọc màn hình đọc được.
+          aria-label={caption ? `Phóng to ảnh ${index + 1}: ${caption}` : `${showingFallback ? "Mở ảnh minh họa" : "Phóng to ảnh"} ${index + 1} của chương trình ${programTitle}`}
           onClick={() => openImageViewer(index)}
           onFocus={() => {
             if (!revealEntries) return;

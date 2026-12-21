@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import { programImageCaption } from "@/lib/programImageCaptions";
 
 type ProgramGalleryImageViewerProps = {
   programTitle: string;
@@ -39,7 +40,8 @@ export default function ProgramGalleryImageViewer({
   const imageLabel =
     activeIndex === null
       ? ""
-      : `${programTitle} — ${isDemoPlaceholder ? "ảnh minh họa" : "ảnh"} ${activeIndex + 1}`;
+      : (!isDemoPlaceholder && programImageCaption(imageSrc)) ||
+        `${programTitle} — ${isDemoPlaceholder ? "ảnh minh họa" : "ảnh"} ${activeIndex + 1}`;
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
   const imageFailed = imageSrc !== null && failedImageSrc === imageSrc;
 
