@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
 import AuthScene from "@/components/auth/AuthScene";
 import Link from "next/link";
@@ -11,7 +11,7 @@ import { COOKIE_BLOCKED_MESSAGE, confirmLogin } from "@/lib/auth";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import styles from "./SignIn.module.css";
 import { friendlyError } from "@/lib/friendlyError";
-import { safeNextPath } from "@/lib/signInHref";
+import { authHrefKeepingNext, safeNextPath } from "@/lib/signInHref";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
 import { viValidationProps } from "@/lib/viValidation";
@@ -20,6 +20,10 @@ import { viValidationProps } from "@/lib/viValidation";
 function returnPath() {
   return safeNextPath(new URLSearchParams(window.location.search).get("next"));
 }
+
+const noSubscribe = () => () => {};
+const readSearch = () => window.location.search;
+const noSearch = () => "";
 
 type Mode = "login" | "register";
 
@@ -53,6 +57,8 @@ export function SignIn() {
   }, [fieldErrors]);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  // Server render không có ?next= → link gốc; trình duyệt gắn thêm ?next= sau khi hydrate.
+  const forgotHref = authHrefKeepingNext("/forgot-password", useSyncExternalStore(noSubscribe, readSearch, noSearch));
 
   async function handleGoogleSuccess(response: CredentialResponse) {
     setFormError(null);
@@ -373,7 +379,7 @@ export function SignIn() {
                 {mode === "login" && (
                   <div className="text-right">
                     <Link
-                      href="/forgot-password"
+                      href={forgotHref}
                       className="-my-2 inline-block py-2 font-mono text-xs text-blue/70 hover:text-yellow"
                     >
                       Quên mật khẩu?

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import AuthScene from "@/components/auth/AuthScene";
 import Link from "next/link";
@@ -9,8 +9,15 @@ import { StatusBanner } from "@/components/ui/StatusBanner";
 import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { viValidationProps } from "@/lib/viValidation";
+import { authHrefKeepingNext } from "@/lib/signInHref";
+
+const noSubscribe = () => () => {};
+const readSearch = () => window.location.search;
+const noSearch = () => "";
 
 export function ForgotPassword() {
+  // Giữ ?next= khi quay lại trang đăng nhập (server render trả link gốc, trình duyệt gắn thêm sau khi hydrate).
+  const signInBackHref = authHrefKeepingNext("/sign-in", useSyncExternalStore(noSubscribe, readSearch, noSearch));
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -206,7 +213,7 @@ export function ForgotPassword() {
               className={`${motion.formEnter} mt-3 text-center text-xs text-blue/70`}
               style={{ "--d": "420ms" } as React.CSSProperties}
             >
-              <Link href="/sign-in" className="-my-2 inline-block py-2 hover:text-yellow">
+              <Link href={signInBackHref} className="-my-2 inline-block py-2 hover:text-yellow">
                 <span aria-hidden="true">← </span>Quay lại đăng nhập
               </Link>
             </p>

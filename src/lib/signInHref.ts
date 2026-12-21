@@ -20,3 +20,12 @@ export function signInHref(returnTo?: string | null) {
   const next = safeNextPath(returnTo);
   return next === "/" ? "/sign-in" : `/sign-in?next=${encodeURIComponent(next)}`;
 }
+
+/**
+ * Giữ ?next= khi đi qua lại giữa /sign-in và /forgot-password (vd. bấm "Quên mật khẩu?" rồi nhớ ra và quay lại):
+ * đọc ?next= của trang hiện tại, gắn sang link đích. Chỉ gọi trên trình duyệt (ngoài trình duyệt trả link gốc).
+ */
+export function authHrefKeepingNext(path: "/sign-in" | "/forgot-password", search: string) {
+  const next = safeNextPath(new URLSearchParams(search).get("next"));
+  return next === "/" ? path : `${path}?next=${encodeURIComponent(next)}`;
+}
