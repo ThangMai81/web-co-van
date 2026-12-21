@@ -328,6 +328,8 @@ export default function CourseCurriculum({
               summary={
                 <span>
                   Chương {chapterIndex + 1}: {chapter.title}
+                  {/* Không có khoảng trắng giữa hai span: máy đọc màn hình đọc dính "…CHIẾN2 bài giảng". */}
+                  <span className="sr-only">, </span>
                   <span className="ml-2 whitespace-nowrap text-xs font-medium text-blue/70">
                     {lessons.length} bài giảng
                   </span>
