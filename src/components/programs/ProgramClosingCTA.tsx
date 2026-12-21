@@ -3,7 +3,7 @@ import { ClosingPaths } from "@/components/ui/ClosingPaths";
 import { contactHref } from "@/lib/contactHref";
 import { telHref } from "@/lib/phone";
 
-export function ProgramClosingCTA({ programTitle }: { programTitle?: string } = {}) {
+export function ProgramClosingCTA({ programTitle, isPast = false }: { programTitle?: string; isPast?: boolean } = {}) {
   return (
     <ClosingPaths
       id="program-closing-heading"
@@ -30,7 +30,10 @@ export function ProgramClosingCTA({ programTitle }: { programTitle?: string } = 
         {
           icon: Phone,
           title: "Gọi 0935 626 186",
-          desc: "Trao đổi trực tiếp về lịch trình, chỗ còn trống và cách đăng ký.",
+          // Chương trình đã diễn ra thì không còn "chỗ trống" để hỏi: gợi ý hỏi về chuyến tiếp theo.
+          desc: isPast
+            ? "Hỏi về chuyến tiếp theo và lịch các chương trình sắp tới."
+            : "Trao đổi trực tiếp về lịch trình, chỗ còn trống và cách đăng ký.",
           href: telHref("0935626186"),
           external: true,
         },
