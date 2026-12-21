@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import ProgramsPage from "./ProgramsPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { CATEGORY_LABELS, STATUS_LABELS } from "@/lib/programLabels";
 import type { ProgramCategory, ProgramStatus } from "@/types/program";
 
@@ -48,6 +50,8 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   return (
     <div className="min-h-screen">
       <SiteHeader />
+      {/* Khớp breadcrumb hiển thị (Trang chủ › Chương trình) như các trang /coaching, /mission. */}
+      <JsonLd data={breadcrumbSchema([{ name: "Chương trình", path: "/programs" }])} />
       <ProgramsPage category={category} status={status} sort={sort} />
       <SiteFooter />
     </div>

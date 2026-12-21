@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import CoursesPage from "./CoursesPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { COURSE_CATEGORY_LABELS } from "@/lib/courseLabels";
 
 // Chỉ các cách sắp xếp đang hiện trên giao diện: giá chưa công bố nên không nhận sort theo giá từ URL.
@@ -43,6 +45,8 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   return (
     <div className="min-h-screen">
       <SiteHeader />
+      {/* Khớp breadcrumb hiển thị (Trang chủ › Khóa học) như các trang /coaching, /mission. */}
+      <JsonLd data={breadcrumbSchema([{ name: "Khóa học", path: "/courses" }])} />
       <CoursesPage category={category} sort={sort} search={search} />
       <SiteFooter />
     </div>
