@@ -1,9 +1,34 @@
+"use client";
+
+import { useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { FACEBOOK_URL, YOUTUBE_URL } from "@/lib/social";
+
+const DESKTOP_QUERY = "(min-width: 1024px)";
+const subscribeDesktop = (onChange: () => void) => {
+  const query = window.matchMedia(DESKTOP_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
+const notDesktop = () => false;
+
+/**
+ * Màn lớn: cột nút cố định góc phải dưới. Hero có `isolate` (ngữ cảnh xếp lớp riêng) nên nút `fixed` nằm trong hero
+ * bị các mục phía dưới (nền xanh, thẻ lời chia sẻ) che khi cuộn → đưa ra <body> bằng portal. Server render (chưa biết
+ * kích thước màn) vẫn để trong hero với cùng vị trí `lg:fixed …` nên không nhảy chỗ khi hydrate.
+ */
+function DesktopPortal({ children }: { children: ReactNode }) {
+  const desktop = useSyncExternalStore(subscribeDesktop, isDesktop, notDesktop);
+  return desktop ? createPortal(children, document.body) : children;
+}
 
 export function FloatingContact({ motionActive }: { motionActive: boolean }) {
   return (
-    // Điện thoại xoay ngang: chữ tiêu đề lấp kín chiều cao nên nút để góc trái trên sẽ che chữ → dời sang mép phải, dưới nút tạm dừng.
-    <div className="absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-6 lg:left-auto lg:right-6 lg:top-auto phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3">
+    <DesktopPortal>
+    {/* Điện thoại xoay ngang: chữ tiêu đề lấp kín chiều cao nên nút để góc trái trên sẽ che chữ → dời sang mép phải, dưới nút tạm dừng.
+        Màn lớn: đặt cao hơn nút "Về đầu trang" (bottom-8, cao 48px) để không bị nút đó che. */}
+    <div className="absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-28 lg:left-auto lg:right-6 lg:top-auto phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3">
       <a
         href={FACEBOOK_URL}
         target="_blank"
@@ -32,6 +57,7 @@ export function FloatingContact({ motionActive }: { motionActive: boolean }) {
         </span>
       </a>
     </div>
+    </DesktopPortal>
   );
 }
 
