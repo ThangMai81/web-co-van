@@ -20,6 +20,10 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  // CSP tối thiểu (theo node_modules/next/dist/docs/.../content-security-policy.md): chỉ chặn thẻ <base> lạ và việc
+  // trang khác nhúng site; không giới hạn script/ảnh/iframe nên Google, YouTube vẫn chạy.
+  // Không đặt object-src 'none': ảnh nền dự phòng của video trang chủ/coaching dùng <object type="image/jpeg">.
+  { key: "Content-Security-Policy", value: "base-uri 'self'; frame-ancestors 'self'" },
 ];
 
 const nextConfig: NextConfig = {
