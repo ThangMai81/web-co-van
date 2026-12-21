@@ -14,7 +14,7 @@ export default function ProgramVideo({
   const youtubeId = url ? youtubeVideoId(url) : null;
 
   return (
-    <div className="mt-8 overflow-hidden rounded-xl border border-blue/15 shadow-md shadow-blue/5">
+    <div className="mx-auto w-full max-w-[calc((100svh-5rem)*16/9)] mt-8 overflow-hidden rounded-xl border border-blue/15 shadow-md shadow-blue/5">
       {youtubeId ? (
         // Chỉ tải trình phát YouTube khi khách bấm Phát (xem YouTubeFacade).
         <YouTubeFacade

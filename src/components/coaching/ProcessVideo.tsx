@@ -31,7 +31,7 @@ export function ProcessVideo() {
               </div>
             </div>
 
-            <div className="group relative aspect-video overflow-hidden rounded-3xl border border-blue/10 bg-blue shadow-[0_24px_60px_rgba(20,40,80,.18)]">
+            <div className="group relative mx-auto w-full max-w-[calc((100svh-5rem)*16/9)] aspect-video overflow-hidden rounded-3xl border border-blue/10 bg-blue shadow-[0_24px_60px_rgba(20,40,80,.18)]">
               <video
                 ref={videoRef}
                 src="/videos/quy-trinh-dong-hanh.mp4"

@@ -31,7 +31,7 @@ export default function CourseIntroVideo({
       className="overflow-hidden rounded-[1.75rem] bg-blue text-white shadow-2xl shadow-blue/20"
     >
       <div className="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <div className="group relative aspect-video bg-black">
+        <div className="group relative mx-auto w-full max-w-[calc((100svh-5rem)*16/9)] aspect-video bg-black">
           {embed ? (
             // Chỉ tải trình phát YouTube khi khách bấm Phát (xem YouTubeFacade).
             <YouTubeFacade
