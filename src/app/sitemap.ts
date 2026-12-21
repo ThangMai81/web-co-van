@@ -4,6 +4,7 @@ import { siteUrl } from "@/lib/siteUrl";
 import { getCoaches } from "@/data/coaches";
 import { getProgramCoverImage } from "@/lib/programImageOverrides";
 import { getCourseDisplayImage } from "@/components/courses/courseThumbnails";
+import { PROGRAM_VIDEOS, realVideoUrl } from "@/lib/programVideos";
 
 // Tạo lại sitemap tối đa mỗi giờ một lần.
 export const revalidate = 3600;
@@ -30,6 +31,28 @@ function sitemapImages(base: string, image: string | null | undefined): { images
 }
 
 const str = (value: unknown) => (typeof value === "string" ? value : undefined);
+
+// Next ghép thẳng chuỗi vào XML (không tự thoát ký tự) nên phải thoát &, <, > trước.
+const xml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Video sitemap: chỉ video có sẵn đang hiện trên trang chương trình (giống VideoObject trên trang).
+function sitemapVideos(base: string, slug: string, item: ListItem) {
+  const video = PROGRAM_VIDEOS[slug];
+  if (!video || realVideoUrl(str(item.videoUrl))) return {};
+  const seconds = Number(/^PT(\d+)S$/.exec(video.duration)?.[1]);
+  return {
+    videos: [
+      {
+        title: xml(video.title),
+        thumbnail_loc: xml(base + video.poster),
+        description: xml((str(item.description)?.trim() || video.title).slice(0, 2048)),
+        content_loc: xml(base + video.src),
+        ...(seconds ? { duration: seconds } : {}),
+        publication_date: video.uploadDate,
+      },
+    ],
+  };
+}
 
 async function listSlugs(path: string): Promise<ListEntry[]> {
   try {
@@ -72,6 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           gallery: [],
         }),
       ),
+      ...sitemapVideos(base, slug, item),
     })),
     // Bỏ các hồ sơ minh họa (isDemo hoặc slug kết thúc bằng "-demo").
     ...coaches
