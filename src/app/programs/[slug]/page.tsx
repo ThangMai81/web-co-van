@@ -10,6 +10,8 @@ import { CATEGORY_LABELS } from "@/lib/programLabels";
 import { detailTitle, NOT_FOUND_METADATA } from "@/lib/pageTitle";
 import { shareImageMeta } from "@/lib/shareImage";
 import { programImageCaption } from "@/lib/programImageCaptions";
+import { programVideoSchema } from "@/lib/programVideos";
+import { siteUrl } from "@/lib/siteUrl";
 
 export async function generateMetadata({
   params,
@@ -50,6 +52,7 @@ export default async function Page({
   let title: string | null = null;
   let category: { name: string; path: string } | null = null;
   let eventData: ReturnType<typeof programEventSchema> = null;
+  let videoData: ReturnType<typeof programVideoSchema> = null;
   try {
     const program = await getProgram(slug);
     title = program?.title ?? null;
@@ -57,7 +60,10 @@ export default async function Page({
     if (program && categoryLabel) {
       category = { name: categoryLabel, path: `/programs?category=${program.category}` };
     }
-    if (program) eventData = programEventSchema(program, getProgramCoverImage(program));
+    if (program) {
+      eventData = programEventSchema(program, getProgramCoverImage(program));
+      videoData = programVideoSchema(program.slug, program.videoUrl, program.description, siteUrl());
+    }
   } catch {
     // Back-end đang khởi động: bỏ qua dữ liệu có cấu trúc, phần trang tự xử lý lỗi.
   }
@@ -73,6 +79,7 @@ export default async function Page({
         />
       )}
       {eventData && <JsonLd data={eventData} />}
+      {videoData && <JsonLd data={videoData} />}
       <ProgramDetailPage slug={slug} />
     </>
   );
