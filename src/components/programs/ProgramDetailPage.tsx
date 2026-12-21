@@ -2,6 +2,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import ProgramHero from "./ProgramHero";
 import ProgramVideo from "./ProgramVideo";
 import { PROGRAM_VIDEOS, realVideoUrl } from "@/lib/programVideos";
+import { PROGRAM_DIARIES } from "@/lib/programDiaries";
+import ProgramDiary from "./ProgramDiary";
 import ProgramHighlights from "./ProgramHighlights";
 import ProgramGallery from "./ProgramGallery";
 import ProgramRegistration from "./ProgramRegistration";
@@ -92,6 +94,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
   const hasStats = stats.length > 0;
   const hasStructuredContent = hasHighlights || hasStats;
   const hasGallery = galleryImages.length > 0;
+  const diary = PROGRAM_DIARIES[slug];
   const hasRegistration = program.registration?.isOpen === true;
   const contactPhone = program.registration?.contactPhone;
   const contactPhoneForGuide =
@@ -118,6 +121,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
     ...(galleryImages.length > 0
       ? [{ id: "program-gallery", label: "Thư viện ảnh" }]
       : []),
+    ...(diary ? [{ id: "program-diary", label: "Nhật ký hành trình" }] : []),
   ];
 
   return (
@@ -240,6 +244,17 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                   revealEntries={slug !== "chinh-phuc-fansipan-noc-nha-dong-duong"}
                 />
               </div>
+            </div>
+          </section>
+        )}
+        {diary && (
+          <section
+            id="program-diary"
+            aria-labelledby="program-diary-heading"
+            className="scroll-mt-24 bg-cream"
+          >
+            <div className="mx-auto max-w-[var(--page-w)] px-6 py-14 md:py-16">
+              <ProgramDiary diary={diary} />
             </div>
           </section>
         )}
