@@ -49,7 +49,9 @@ export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
         label: "Chặng 4",
         title: "Gala Fansipan và lửa trại",
         text: "Đêm Gala Fansipan và vòng lửa trại: mọi người nắm tay nhau, lắng nghe cảm xúc của chính mình và của đồng đội.",
-        images: [{ src: `${T12}lua-trai-2x1.jpg`, alt: "Cả đoàn nắm tay nhau quanh đống lửa trại trong đêm ở Sa Pa" }],
+        images: [{ src: `${T12}gala-nhay-mua-2x1.jpg`, alt: "Mọi người cùng nhảy múa trước màn hình Gala Fansipan" },
+          { src: `${T12}lua-trai-2x1.jpg`, alt: "Cả đoàn nắm tay nhau quanh đống lửa trại trong đêm ở Sa Pa" },
+        ],
       },
       {
         label: "Sau hành trình",
