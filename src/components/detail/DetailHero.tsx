@@ -143,5 +143,3 @@ export function MetaStrip({ items, className = "" }: { items: MetaItem[]; classN
     </dl>
   );
 }
-
-export const detailHeroStyles = styles;

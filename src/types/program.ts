@@ -5,8 +5,6 @@ export type ProgramCategory =
   | "off-chua-lanh";
 export type ProgramStatus = "upcoming" | "past";
 
-export type ProgramSort = "newest" | "price-asc" | "price-desc";
-
 export interface ProgramStat {
   label: string;
   value: string;
