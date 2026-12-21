@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useEffect, useId, useRef, useState } from "react";
+import { programImageCaption } from "@/lib/programImageCaptions";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
@@ -41,6 +42,9 @@ function InteractiveProgramHeroImageViewer({
   priority,
   sizes,
 }: Omit<ProgramHeroImageViewerProps, "viewerEnabled">) {
+  // Mô tả nội dung ảnh (nếu có) cho alt; `alt` truyền vào là tên chương trình, vẫn dùng cho tiêu đề trình xem.
+  const caption = programImageCaption(src);
+  const imageAlt = caption ?? alt;
   const [isOpen, setIsOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -361,7 +365,7 @@ function InteractiveProgramHeroImageViewer({
             <Image
               ref={imageRef}
               src={src}
-              alt={alt}
+              alt={imageAlt}
               fill
               unoptimized
               sizes="100vw"
@@ -430,7 +434,7 @@ function InteractiveProgramHeroImageViewer({
         aria-label={
           viewerUnavailable
             ? `Trình xem ảnh chương trình ${alt} hiện không khả dụng`
-            : `Phóng to ảnh chương trình ${alt}`
+            : `Phóng to ảnh chương trình ${alt}${caption ? `: ${caption}` : ""}`
         }
         title={viewerUnavailable ? "Trình xem ảnh hiện không khả dụng" : "Phóng to ảnh"}
         disabled={viewerUnavailable}
@@ -443,7 +447,7 @@ function InteractiveProgramHeroImageViewer({
       >
         <Image
           src={src}
-          alt={alt}
+          alt={imageAlt}
           fill
           preload={priority}
           sizes={sizes}
@@ -466,7 +470,7 @@ export default function ProgramHeroImageViewer({
     return (
       <Image
         src={src}
-        alt={alt}
+        alt={programImageCaption(src) ?? alt}
         fill
         preload={priority}
         sizes={sizes}

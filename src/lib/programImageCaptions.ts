@@ -3,6 +3,13 @@
  * đã xem. Ảnh chưa có mô tả thì component dùng nhãn chung "<chương trình> — ảnh N".
  */
 const CAPTIONS: Record<string, string> = {
+  // Ảnh bìa (đầu trang chương trình)
+  "fansipan-doan-dong-co-cover-4x3.jpg": "Cả đoàn áo vàng chụp ảnh chung trên đồng cỏ hoa, phía sau là dãy núi Fansipan",
+  "kinabalu-doan-dinh-cover-4x3.jpg": "Đoàn Sunshine Center trên đỉnh núi Kinabalu, phía dưới là biển mây",
+  "off-chua-lanh-tam-suoi-cover-4x3.jpg": "Các thành viên đắm mình trong dòng suối mát trong chuyến Off chữa lành",
+  "trai-he-thieu-nhi-cover-4x3.jpg": "Các bạn nhỏ và đội ngũ trại hè chụp ảnh chung trước phông trại",
+  "workshop-online-zoom-speakers-cover-4x3.jpg": "Diễn giả và học viên trên màn hình Zoom của buổi workshop trực tuyến",
+  // Ảnh thư viện
   "fansipan-coach-yen-gallery-4x3.jpg": "Coach Yến tạo hình trái tim giữa núi rừng trên hành trình chinh phục Fansipan",
   "fansipan-doan-chum-tay-gallery-4x3.jpg": "Cả đoàn chụm tay tiếp sức cho nhau trước khi leo Fansipan",
   "fansipan-doan-nghi-rung-gallery-4x3.jpg": "Đoàn ngồi nghỉ trên thân cây đổ giữa rừng trên đường lên Fansipan",
