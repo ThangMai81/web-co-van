@@ -28,6 +28,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // shareImage đọc ảnh trong /public bằng đường dẫn biến đổi, nên Next gói cả thư mục public
+  // (kể cả ~62 MB video) vào function của 3 trang chi tiết. Function chỉ cần ảnh, không cần video:
+  // bỏ video ra để mỗi lần deploy không tốn thêm Function Storage trên Vercel.
+  outputFileTracingExcludes: {
+    "/*": ["public/videos/**"],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
