@@ -18,7 +18,7 @@ export function Breadcrumb({
     <div className={`mb-8 flex w-full items-center justify-between gap-2 rounded-full border py-1.5 pl-4 pr-1.5 sm:gap-3 sm:px-3 sm:py-2 ${
       isLight ? "border-white/25 bg-blue/35" : "border-blue/10 bg-blue/5"
     } ${className}`}>
-      <nav aria-label="Breadcrumb" className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-xs sm:flex-wrap sm:gap-2 sm:text-sm">
+      <nav aria-label="Vị trí trang" className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-xs sm:flex-wrap sm:gap-2 sm:text-sm">
       {items.map((item, i) => {
         const isLast = i === items.length - 1;
         // Màn hẹp (<640px) chỉ giữ cấp cha gần nhất + trang hiện tại, để tên trang không bị cắt còn "L…".
@@ -41,6 +41,7 @@ export function Breadcrumb({
               </Link>
             ) : (
               <span
+                aria-current={isLast ? "page" : undefined}
                 className={
                   isLast
                     ? `block truncate rounded-full px-3 py-1.5 font-bold ${isLight ? "bg-yellow text-blue" : "bg-yellow text-blue"}`
@@ -51,7 +52,8 @@ export function Breadcrumb({
               </span>
             )}
             {!isLast && (
-              <span className={isLight ? "text-white/30" : "text-blue/30"}>
+              // Dấu "/" chỉ để nhìn: ẩn với trình đọc màn hình (khỏi đọc "gạch chéo" giữa các cấp).
+              <span aria-hidden="true" className={isLight ? "text-white/30" : "text-blue/30"}>
                 /
               </span>
             )}
