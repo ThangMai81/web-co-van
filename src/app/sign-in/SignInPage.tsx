@@ -292,7 +292,7 @@ export function SignIn() {
                 <GoogleLogin
                   key={googleWidth}
                   onSuccess={handleGoogleSuccess}
-                  onError={() => setFormError("Đăng nhập Google thất bại")}
+                  onError={() => setFormError("Chưa đăng nhập được bằng Google. Bạn thử lại hoặc dùng email và mật khẩu bên dưới.")}
                   text={mode === "login" ? "signin_with" : "signup_with"}
                   width={String(googleWidth)}
                 />
