@@ -6,6 +6,7 @@ import { formatLabel } from "@/lib/formatLabel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteUrl } from "@/lib/siteUrl";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
+import { instructorProfileHref } from "@/lib/instructorAvatar";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import { shareImage, shareImageMeta } from "@/lib/shareImage";
 import { detailTitle, NOT_FOUND_METADATA } from "@/lib/pageTitle";
@@ -22,8 +23,8 @@ function courseMetaDescription(text: string | undefined, format?: string | null,
   return metaDescription(schedule?.trim() && withSchedule.length <= 160 ? withSchedule : `${sentence}${kind} cùng Sunshine Center.`);
 }
 
-// Hình thức + lịch học (đúng như trên trang) cho Google; không ghi giá vì trang không hiển thị giá.
-function courseInstance(format?: string | null, schedule?: string | null) {
+// Hình thức + lịch học + người dạy (đúng như trên trang) cho Google; không ghi giá vì trang không hiển thị giá.
+function courseInstance(format?: string | null, schedule?: string | null, instructorName?: string | null) {
   const label = formatLabel(format);
   const courseMode = label === "Trực tuyến" ? "Online" : label === "Trực tiếp" ? "Onsite" : null;
   if (!courseMode) return {};
@@ -32,8 +33,15 @@ function courseInstance(format?: string | null, schedule?: string | null) {
       "@type": "CourseInstance",
       courseMode,
       ...(schedule?.trim() ? { description: `Lịch học: ${schedule.trim()}` } : {}),
+      ...(instructorName?.trim() ? { instructor: instructorSchema(instructorName.trim()) } : {}),
     },
   };
+}
+
+/** Người dạy hiện trên chip đầu trang; nếu đã có hồ sơ coach thì kèm link hồ sơ. */
+function instructorSchema(name: string) {
+  const href = instructorProfileHref(name);
+  return { "@type": "Person", name, ...(href ? { url: `${siteUrl()}${href}` } : {}) };
 }
 
 export async function generateMetadata({
@@ -96,7 +104,7 @@ export default async function Page({
         inLanguage: "vi",
         ...(image ? { image: image.startsWith("/") ? `${siteUrl()}${image}` : image } : {}),
         provider: { "@type": "EducationalOrganization", "@id": `${siteUrl()}/#organization`, name: "Sunshine Center", url: siteUrl() },
-        ...courseInstance(course.format, course.schedule),
+        ...courseInstance(course.format, course.schedule, detail?.instructor?.name),
       };
       crumbs = breadcrumbSchema([
         { name: "Khóa học", path: "/courses" },

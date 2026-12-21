@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { nameInitial } from "@/lib/nameInitial";
-import { instructorAvatar } from "@/lib/instructorAvatar";
+import { instructorAvatar, instructorProfileHref } from "@/lib/instructorAvatar";
 import { CalendarDays, Clock, Radio, Target } from "lucide-react";
 import StarRating from "@/components/ui/StarRating";
 import { MetaStrip, type MetaItem } from "@/components/detail/DetailHero";
@@ -34,6 +35,7 @@ export default function CourseHeader({
   ];
   const instructorInitial = nameInitial(detail?.instructor?.name);
   const instructorPhoto = instructorAvatar(detail?.instructor?.name, detail?.instructor?.avatar);
+  const instructorHref = instructorProfileHref(detail?.instructor?.name);
 
   return (
     <div className="text-white">
@@ -88,7 +90,17 @@ export default function CourseHeader({
                 {detail.instructor.title}
               </span>
             )}
-            <span className="block text-sm font-bold text-white">{detail.instructor.name}</span>
+            {instructorHref ? (
+              // Tên dẫn tới hồ sơ coach (giới thiệu, cách đồng hành, đặt lịch 1:1).
+              <Link
+                href={instructorHref}
+                className="block text-sm font-bold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-yellow hover:decoration-yellow focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
+              >
+                {detail.instructor.name}
+              </Link>
+            ) : (
+              <span className="block text-sm font-bold text-white">{detail.instructor.name}</span>
+            )}
           </span>
           {detail.ratingCount > 0 && (
             <span className="flex items-center gap-1.5">
