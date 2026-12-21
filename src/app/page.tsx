@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import { HomePage } from "@/components/HomePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { organizationSchema } from "@/lib/organizationSchema";
+import { organizationSchema, websiteSchema } from "@/lib/organizationSchema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -14,6 +14,7 @@ export default function Page() {
   return (
     <div className="min-h-screen">
       <JsonLd data={organizationSchema()} />
+      <JsonLd data={websiteSchema()} />
       <HomePage />
     </div>
   );

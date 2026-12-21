@@ -24,3 +24,20 @@ export function organizationSchema() {
     sameAs: [FACEBOOK_URL, YOUTUBE_URL],
   };
 }
+
+/**
+ * Dữ liệu WebSite cho trang chủ: Google dùng "name" để hiện tên site ("Sunshine Center") trong kết quả tìm kiếm
+ * thay cho tên miền. url là trang chủ, viết giống canonical và url của Organization.
+ */
+export function websiteSchema() {
+  const base = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${base}/#website`,
+    name: "Sunshine Center",
+    url: base,
+    inLanguage: "vi",
+    publisher: { "@id": `${base}/#organization` },
+  };
+}
