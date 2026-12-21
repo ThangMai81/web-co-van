@@ -6,8 +6,8 @@ import DetailRouteUnavailable from "@/components/ui/DetailRouteUnavailable";
 
 export default function CourseDetailError({
   error,
-  unstable_retry,
+  retry,
 }: ErrorInfo) {
   useReloadOnChunkLoadError(error);
-  return <DetailRouteUnavailable onRetry={unstable_retry} />;
+  return <DetailRouteUnavailable onRetry={retry} />;
 }

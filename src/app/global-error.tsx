@@ -5,7 +5,7 @@ import { useReloadOnChunkLoadError } from "@/lib/chunkLoadError";
 
 // Chỉ hiện khi chính layout gốc bị lỗi. Trang này thay cả layout nên không có CSS chung/phông chữ:
 // dùng style viết thẳng, giữ màu thương hiệu.
-export default function GlobalError({ error, unstable_retry }: ErrorInfo) {
+export default function GlobalError({ error, retry }: ErrorInfo) {
   // Lỗi tải file JS sau khi deploy bản mới: tự tải lại trang một lần (xem lib/chunkLoadError).
   useReloadOnChunkLoadError(error);
   return (
@@ -41,7 +41,7 @@ export default function GlobalError({ error, unstable_retry }: ErrorInfo) {
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 28 }}>
             <button
               type="button"
-              onClick={() => unstable_retry()}
+              onClick={() => retry()}
               style={{ minHeight: 44, padding: "12px 24px", borderRadius: 999, border: 0, background: "#142850", color: "#fff", fontSize: 16, fontWeight: 600, cursor: "pointer" }}
             >
               Thử lại

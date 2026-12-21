@@ -19,7 +19,7 @@ export function isChunkLoadError(error: unknown) {
 
 /**
  * Dùng trong error.tsx: gặp lỗi tải file JS thì tải lại hẳn trang một lần để lấy bản mới.
- * "Thử lại" (unstable_retry) không chữa được lỗi này vì file cũ không còn trên máy chủ.
+ * "Thử lại" (retry) không chữa được lỗi này vì file cũ không còn trên máy chủ.
  */
 export function useReloadOnChunkLoadError(error: unknown) {
   useEffect(() => {
