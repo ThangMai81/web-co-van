@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import CourseHeader from "./CourseHeader";
 import CourseMedia from "./CourseMedia";
 import CourseGallery from "./CourseGallery";
@@ -172,6 +172,8 @@ export async function getCourseDetail(
 export default async function CourseDetailPage({ slug }: { slug: string }) {
   const data = await getCourseDetail(slug);
   if (!data) notFound();
+  // Back-end tìm slug không phân biệt hoa/thường: đưa /courses/KHOA-… về đúng URL chuẩn (tránh trang trùng).
+  if (data.course.slug !== slug) permanentRedirect(`/courses/${encodeURIComponent(data.course.slug)}`);
 
   const { course, detail, reviews, ratingBreakdown, relatedCourses } = data;
   const hasOverview = Boolean(

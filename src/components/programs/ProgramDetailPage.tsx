@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import ProgramHero from "./ProgramHero";
 import ProgramVideo from "./ProgramVideo";
 import { PROGRAM_VIDEOS, realVideoUrl } from "@/lib/programVideos";
@@ -75,6 +75,8 @@ export async function getProgram(slug: string): Promise<Program | null> {
 export default async function ProgramDetailPage({ slug }: { slug: string }) {
   const program = await getProgram(slug);
   if (!program) notFound();
+  // Back-end tìm slug không phân biệt hoa/thường: đưa /programs/CHINH-PHUC… về đúng URL chuẩn (tránh trang trùng).
+  if (program.slug !== slug) permanentRedirect(`/programs/${encodeURIComponent(program.slug)}`);
   const coverImage = getProgramCoverImage(program);
   const displayProgram = { ...program, coverImage };
   const videoUrl = realVideoUrl(program.videoUrl);
