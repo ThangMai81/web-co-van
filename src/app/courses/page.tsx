@@ -23,7 +23,9 @@ async function readFilters(searchParams: SearchParams) {
   const category = rawCategory && Object.hasOwn(COURSE_CATEGORY_LABELS, rawCategory) ? rawCategory : undefined;
   const rawSort = firstParam(params.sort);
   const sort = rawSort && SORTS.has(rawSort) ? rawSort : undefined;
-  return { category, sort, search: firstParam(params.search) };
+  // Cắt như ô tìm kiếm (maxLength 100) và back-end: URL gõ tay dài không bị in lại nguyên văn hay tạo khóa cache riêng.
+  const search = firstParam(params.search)?.trim().slice(0, 100).trim() || undefined;
+  return { category, sort, search };
 }
 
 // Tiêu đề tab theo bộ lọc (vd. "Chữa lành · Khóa học", "Tìm “thiền” · Khóa học"): lịch sử trình duyệt và máy đọc
