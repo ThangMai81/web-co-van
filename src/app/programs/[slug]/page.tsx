@@ -9,6 +9,7 @@ import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import { CATEGORY_LABELS } from "@/lib/programLabels";
 import { detailTitle, NOT_FOUND_METADATA } from "@/lib/pageTitle";
 import { shareImageMeta } from "@/lib/shareImage";
+import { programImageCaption } from "@/lib/programImageCaptions";
 
 export async function generateMetadata({
   params,
@@ -20,7 +21,8 @@ export async function generateMetadata({
     const program = await getProgram(slug);
     if (!program) return NOT_FOUND_METADATA;
     const description = metaDescription(program.description);
-    const image = shareImageMeta(getProgramCoverImage(program), `Ảnh chương trình ${program.title}`);
+    const cover = getProgramCoverImage(program);
+    const image = shareImageMeta(cover, programImageCaption(cover) ?? `Ảnh chương trình ${program.title}`);
     return {
       title: detailTitle(program.title),
       description,
