@@ -55,12 +55,12 @@ export default function CourseReviews({
         body: JSON.stringify({ rating, comment }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.message || "Có lỗi xảy ra");
+      if (!res.ok) throw new Error(json.message || "Có lỗi xảy ra, vui lòng thử lại.");
       setLocalReviews((prev) => [json.data, ...prev]);
       setComment("");
       setJustReviewed(true);
     } catch (err) {
-      setError(friendlyError(err, "Có lỗi xảy ra"));
+      setError(friendlyError(err, "Có lỗi xảy ra, vui lòng thử lại."));
     } finally {
       setSubmitting(false);
     }

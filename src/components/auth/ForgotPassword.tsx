@@ -50,12 +50,12 @@ export function ForgotPassword() {
       );
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Có lỗi xảy ra");
+      if (!res.ok) throw new Error(data.message || "Có lỗi xảy ra, vui lòng thử lại.");
 
       focusAfterSwap.current = true;
       setSent(true);
     } catch (err) {
-      setError(friendlyError(err, "Có lỗi xảy ra"));
+      setError(friendlyError(err, "Có lỗi xảy ra, vui lòng thử lại."));
     } finally {
       setLoading(false);
     }

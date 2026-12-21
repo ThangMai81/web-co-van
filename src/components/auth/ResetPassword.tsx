@@ -58,7 +58,7 @@ export function ResetPassword({ token }: { token: string }) {
       setSuccess(true);
       setTimeout(() => router.push("/sign-in"), 1800);
     } catch (err) {
-      const message = friendlyError(err, "Có lỗi xảy ra");
+      const message = friendlyError(err, "Có lỗi xảy ra, vui lòng thử lại.");
       setError(message);
       if (/hết hạn|không hợp lệ/i.test(message)) setLinkExpired(true);
     } finally {

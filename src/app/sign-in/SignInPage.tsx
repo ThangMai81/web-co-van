@@ -75,7 +75,7 @@ export function SignIn() {
       );
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Đăng nhập Google thất bại");
+      if (!res.ok) throw new Error(data.message || "Chưa đăng nhập được bằng Google, vui lòng thử lại.");
 
       await confirmLogin(data.user);
       setSuccess(true);
@@ -128,13 +128,13 @@ export function SignIn() {
         );
 
         const data = await res.json();
-        if (!res.ok) throw new Error(data.message || "Đăng ký thất bại");
+        if (!res.ok) throw new Error(data.message || "Chưa đăng ký được, vui lòng thử lại.");
 
         await confirmLogin(data.user);
         setSuccess(true);
         setTimeout(() => router.push(returnPath()), 1200);
       } catch (err) {
-        const message = friendlyError(err, "Đăng ký thất bại");
+        const message = friendlyError(err, "Chưa đăng ký được, vui lòng thử lại.");
         // Lỗi về mật khẩu hiện dưới ô mật khẩu; còn lại (email trùng, mất mạng…) dưới ô email.
         if (message === COOKIE_BLOCKED_MESSAGE) setFormError(message);
         else setFieldErrors(/mật khẩu/i.test(message) ? { password: message } : { email: message });
@@ -155,13 +155,13 @@ export function SignIn() {
         );
 
         const data = await res.json();
-        if (!res.ok) throw new Error(data.message || "Đăng nhập thất bại");
+        if (!res.ok) throw new Error(data.message || "Chưa đăng nhập được, vui lòng thử lại.");
 
         await confirmLogin(data.user);
         setSuccess(true);
         setTimeout(() => router.push(returnPath()), 1200);
       } catch (err) {
-        const message = friendlyError(err, "Đăng nhập thất bại");
+        const message = friendlyError(err, "Chưa đăng nhập được, vui lòng thử lại.");
         if (message === COOKIE_BLOCKED_MESSAGE) setFormError(message);
         else setFieldErrors({ password: message });
       } finally {
