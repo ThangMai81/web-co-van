@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import CourseDetailPage, { getCourseDetail } from "@/components/courses/CourseDetailPage";
-import { getCourseDisplayImage } from "@/components/courses/courseThumbnails";
+import { getCourseDisplayAlt, getCourseDisplayImage } from "@/components/courses/courseThumbnails";
 import { metaDescription } from "@/lib/metaText";
 import { formatLabel } from "@/lib/formatLabel";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -59,12 +59,10 @@ export async function generateMetadata({
       course.format,
       course.schedule,
     );
-    // Phần lớn tên khóa đã mở đầu bằng "Khóa…": tránh alt lặp kiểu "Ảnh khóa học Khóa Học…".
-    const titleStartsWithKhoa = /^kh(óa|oá)\s/.test(course.title.normalize("NFC").toLowerCase());
-    const image = shareImageMeta(
-      getCourseDisplayImage({ slug, title: course.title, thumbnail: detail?.thumbnail }),
-      titleStartsWithKhoa ? `Ảnh ${course.title}` : `Ảnh khóa học ${course.title}`,
-    );
+    // Alt ảnh chia sẻ = mô tả tranh minh họa của khóa (cùng alt trên trang); khóa chưa có tranh riêng thì
+    // "Ảnh giới thiệu <tên khóa>".
+    const imageIdentity = { slug, title: course.title, thumbnail: detail?.thumbnail };
+    const image = shareImageMeta(getCourseDisplayImage(imageIdentity), getCourseDisplayAlt(imageIdentity));
     return {
       title: detailTitle(course.title),
       description,
