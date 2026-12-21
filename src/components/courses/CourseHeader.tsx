@@ -94,7 +94,7 @@ export default function CourseHeader({
               // Tên dẫn tới hồ sơ coach (giới thiệu, cách đồng hành, đặt lịch 1:1).
               <Link
                 href={instructorHref}
-                className="block text-sm font-bold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-yellow hover:decoration-yellow focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
+                className="block py-0.5 text-sm font-bold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-yellow hover:decoration-yellow focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow"
               >
                 {detail.instructor.name}
               </Link>
