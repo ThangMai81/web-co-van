@@ -111,6 +111,7 @@ export default function CourseCurriculum({
 
     if (!isCourseDetailPath) {
       entryAnimationPendingRef.current = false;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- layout effect cố ý: trạng thái mở chương đầu phải đúng trước khi vẽ (theo đường dẫn)
       setEntryAnimationPending(false);
       return;
     }

@@ -220,17 +220,20 @@ export default function ProgramJourneyCardBridge({
     };
   }, [gridRef, onFailure, onReady, signature, slugs, slugsKey]);
 
+  const hasGeometry = geometry !== null;
+  const geometrySignature = geometry?.signature;
   useEffect(() => {
     const routePath = routePathRef.current;
-    if (!geometry || !routePath) {
+    if (!hasGeometry || !routePath) {
       setInView(false);
       onRouteVisibilityChange(signature, false);
-      if (geometry && !routePath) onFailure(signature);
+      if (hasGeometry && !routePath) onFailure(signature);
       return;
     }
 
     if (typeof IntersectionObserver === "undefined") {
       onFailure(signature);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- không có IntersectionObserver: tắt trạng thái "đang thấy" ngay, cùng lúc báo cho lưới thẻ
       setInView(false);
       onRouteVisibilityChange(signature, false);
       return;
@@ -265,7 +268,7 @@ export default function ProgramJourneyCardBridge({
       active = false;
       intersectionObserver?.disconnect();
     };
-  }, [geometry?.signature, onFailure, onRouteVisibilityChange, routePathRef, signature]);
+  }, [geometrySignature, hasGeometry, onFailure, onRouteVisibilityChange, routePathRef, signature]);
 
   useEffect(() => {
     if (

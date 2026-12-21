@@ -151,12 +151,15 @@ function InteractiveProgramHeroImageViewer({
       body.style.paddingRight = bodyStyles.paddingRight;
       root.style.overflow = rootStyles.overflow;
       window.scrollTo(scrollX, scrollY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- trình duyệt từ chối showModal: chuyển sang chế độ không có trình xem ngay
       setViewerUnavailable(true);
       setIsOpen(false);
       return;
     }
 
     closeButtonRef.current?.focus({ preventScroll: true });
+    // Nút đã mở trình xem: giữ lại để trả focus khi đóng.
+    const trigger = triggerRef.current;
 
     return () => {
       if (dialog.open) dialog.close();
@@ -171,7 +174,7 @@ function InteractiveProgramHeroImageViewer({
       root.style.scrollBehavior = "auto";
       window.scrollTo(scrollX, scrollY);
       root.style.scrollBehavior = rootStyles.scrollBehavior;
-      triggerRef.current?.focus({ preventScroll: true });
+      trigger?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 

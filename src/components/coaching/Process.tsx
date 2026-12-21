@@ -435,6 +435,7 @@ function ProcessStage({
     if (previousStep === activeStep) return;
 
     if (!canRunTransition()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- layout effect cố ý: chọn bước tĩnh trước khi vẽ để không chớp khung chuyển cảnh
       showStaticallyWhenReady(activeStep);
       return;
     }

@@ -17,6 +17,7 @@ const SECTION_CONTROL_SIZE_REM = 2.75;
 const SECTION_CONTROL_INSET_REM = 1;
 const HEADER_BOTTOM_PX = 74;
 const HOME_PARALLAX_MEDIA_TRAVEL_PX = 24;
+const subscribeNever = () => () => {};
 const HOME_PARALLAX_LIGHT_TRAVEL_PX = 10;
 const HOME_PARALLAX_ROOT_MARGIN = "150px 0px";
 const HOME_PARALLAX_MEDIA_OFFSET_PROPERTY = "--home-hero-media-offset";
@@ -193,6 +194,12 @@ export function HomeHeroBackdrop({
     smallScreen && smallScreenSource ? smallScreenSource : desktopVideoSource;
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  // Bản sao phần tử video trong state để render so sánh mà không đọc ref (ref callback được phép setState).
+  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+  const attachVideo = useCallback((element: HTMLVideoElement | null) => {
+    videoRef.current = element;
+    setVideoElement(element);
+  }, []);
   const activeVideo = useSyncExternalStore(
     subscribeToPlaybackChanges,
     getActivePlaybackVideo,
@@ -206,8 +213,12 @@ export function HomeHeroBackdrop({
     variant === "coaching" && controlPlacement === "section-bottom";
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [motionPreferenceReady, setMotionPreferenceReady] = useState(false);
-  const [intersectionObserverAvailable, setIntersectionObserverAvailable] =
-    useState(false);
+  // false ở HTML từ server và lần hydrate đầu; sau đó đọc thẳng khả năng của trình duyệt (không setState trong effect).
+  const intersectionObserverAvailable = useSyncExternalStore(
+    subscribeNever,
+    () => typeof IntersectionObserver !== "undefined",
+    () => false,
+  );
   const [stageInView, setStageInView] = useState(false);
   const [stageVisibilityReady, setStageVisibilityReady] = useState(false);
   const [stageVisibilityRatio, setStageVisibilityRatio] = useState(0);
@@ -687,7 +698,6 @@ export function HomeHeroBackdrop({
     };
 
     if (typeof IntersectionObserver === "undefined") {
-      setIntersectionObserverAvailable(false);
       const updateStageVisibility = () => {
         const rect = stage.getBoundingClientRect();
         const visibleHeight = Math.max(
@@ -713,7 +723,6 @@ export function HomeHeroBackdrop({
       };
     }
 
-    setIntersectionObserverAvailable(true);
     const observer = new IntersectionObserver(([entry]) => {
       setStageInView(entry.isIntersecting);
       setStageVisibilityRatio(entry.intersectionRatio);
@@ -776,6 +785,7 @@ export function HomeHeroBackdrop({
         setVideoStarted(false);
       }
       clearFirstFrameTimer();
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- vừa dừng/gỡ nguồn thẻ <video>: trạng thái phải khớp phần tử ngay
       setMediaReady(false);
       return;
     }
@@ -904,7 +914,7 @@ export function HomeHeroBackdrop({
             </object>
           )}
           <video
-            ref={videoRef}
+            ref={attachVideo}
             className={styles.video}
             poster={showPoster ? posterSource : undefined}
             muted
@@ -954,7 +964,7 @@ export function HomeHeroBackdrop({
       {motionAllowed &&
         !mediaFailed &&
         controlAccessible &&
-        (variant !== "coaching" || (stageInView && activeVideo === videoRef.current)) && (
+        (variant !== "coaching" || (stageInView && activeVideo === videoElement)) && (
         <button
           type="button"
           className={`${styles.motionControl} ${variant === "coaching" ? styles.coachingMotionControl : ""} ${variant === "coaching" && controlPlacement === "section-bottom" ? styles.coachingMotionControlBottom : ""}`}

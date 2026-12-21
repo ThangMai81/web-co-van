@@ -38,15 +38,24 @@ export function Hero() {
     if (!isEligible()) return;
 
     // Sample once at entry. Losing eligibility consumes this one-shot, even if desktop is restored.
-    setGravityInitialActive(true);
+    // Bật ở frame kế (không setState đồng bộ trong effect); kiểm tra lại điều kiện lúc đó.
+    let consumed = false;
+    const startFrame = window.requestAnimationFrame(() => {
+      if (!consumed && isEligible()) setGravityInitialActive(true);
+    });
     const disableAfterEligibilityLoss = () => {
-      if (!isEligible()) setGravityInitialActive(false);
+      if (isEligible()) return;
+      consumed = true;
+      setGravityInitialActive(false);
     };
     const unsubscribe = eligibilityQueries.map((query) =>
       subscribeToMediaQuery(query, disableAfterEligibilityLoss),
     );
 
-    return () => unsubscribe.forEach((removeListener) => removeListener());
+    return () => {
+      window.cancelAnimationFrame(startFrame);
+      unsubscribe.forEach((removeListener) => removeListener());
+    };
   }, []);
 
   return (

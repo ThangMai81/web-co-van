@@ -48,6 +48,8 @@ export function CultureValuesOrbit() {
     }
 
     const orbit = orbitRef.current;
+    // SVG gắn cùng component, không đổi trong vòng đời effect: giữ lại cho cleanup.
+    const svg = svgRef.current;
     const section = orbit?.parentElement;
     if (!orbit || !section) return;
 
@@ -166,7 +168,7 @@ export function CultureValuesOrbit() {
       observer?.disconnect();
       if (pendingStartFrame) window.cancelAnimationFrame(pendingStartFrame);
       clearSettleTimer();
-      svgRef.current?.pauseAnimations();
+      svg?.pauseAnimations();
       removeDesktopListener();
       removeMotionListener();
     };

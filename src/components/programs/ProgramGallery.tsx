@@ -104,10 +104,8 @@ export default function ProgramGallery({
   };
 
   useEffect(() => {
-    if (!revealAccent) {
-      setAccentState("static");
-      return;
-    }
+    // Không bật hiệu ứng: accentMotionClass không dùng accentState, không cần đặt lại.
+    if (!revealAccent) return;
 
     const accent = accentRef.current;
     if (!accent) return;
@@ -121,7 +119,7 @@ export default function ProgramGallery({
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         typeof IntersectionObserver === "undefined"
       ) {
-        setAccentState("static");
+        // Giảm chuyển động / thiếu API: accentState vẫn là "static" (giá trị đầu), không cần đặt lại.
         return;
       }
 
@@ -138,6 +136,7 @@ export default function ProgramGallery({
         { root: null, rootMargin: "0px", threshold: 0 },
       );
       observer.observe(accent);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- bật trạng thái chờ ngay khi observer đã gắn (ẩn điểm nhấn tới lúc cuộn tới)
       setAccentState(hasIntersected ? "visible" : "waiting");
     } catch {
       observer?.disconnect();

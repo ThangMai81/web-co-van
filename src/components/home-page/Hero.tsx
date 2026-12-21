@@ -86,11 +86,8 @@ export function Hero() {
 
   useEffect(() => {
     if (!sunriseBloomActive) return;
-    if (typeof window.matchMedia !== "function") {
-      sunriseBloomStartedRef.current = true;
-      settleSunriseBloom();
-      return;
-    }
+    // Bloom chỉ được bật khi trình duyệt có matchMedia (xem handleHomeBloomEligibilityChange).
+    if (typeof window.matchMedia !== "function") return;
 
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
     const finePointerQuery = window.matchMedia("(pointer: fine)");

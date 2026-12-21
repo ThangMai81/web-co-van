@@ -26,6 +26,7 @@ export default function ProgramHeroWarmSweep({
 
     if (currentPath !== expectedPath) {
       entryPathRef.current = null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- rời trang chương trình (đường dẫn đổi): dừng hiệu ứng quét ngay
       setIsRunning(false);
       return;
     }

@@ -66,6 +66,7 @@ export function MissionPortraitReveal() {
       return;
     }
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- layout effect cố ý: chỉ ẩn ảnh (chờ cuộn tới) khi JS chạy và ảnh ở dưới màn hình, trước khi vẽ
     setRevealState("waiting");
     return () => observer?.disconnect();
   }, []);
