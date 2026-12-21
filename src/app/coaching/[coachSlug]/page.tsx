@@ -99,7 +99,8 @@ export default async function CoachProfilePage({
                     alt={coach.isDemo ? `Ảnh minh họa hồ sơ demo của ${coach.name}` : coach.name}
                     fill
                     preload
-                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    // Khung max-w-md (28rem): ~403px từ 768px (font gốc 90%), tối đa 448px trên điện thoại.
+                    sizes="(min-width: 768px) 404px, min(448px, 100vw)"
                     className={`${m.portraitImg} object-cover`}
                   />
                 </div>

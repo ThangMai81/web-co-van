@@ -273,6 +273,8 @@ function CourseMediaApertureEntry({
         src={src}
         alt={alt}
         fill
+        // Ảnh lớn ở đầu trang chi tiết khóa học (phần tử LCP): tải sớm như ảnh đầu trang chương trình/coach.
+        preload
         sizes={sizes}
         className={`object-contain ${revealClass}`}
       />
