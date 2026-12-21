@@ -8,6 +8,12 @@ export const PROGRAM_VIDEOS: Record<string, ProgramLocalVideo> = {
     poster: "/images/programs/video-fansipan-poster.jpg?v=3",
     title: "Video giới thiệu hành trình Chinh Phục Fansipan",
   },
+  "chinh-phuc-fansipan-thang-12-2026": {
+    // Dựng từ "Video Fan 12.2026.mov" (Drive Sunshine): cảnh thật, chữ, nhạc nền, không lời đọc
+    src: "/videos/chuong-trinh-fansipan-thang-12.mp4",
+    poster: "/images/programs/video-fansipan-t12-poster.jpg",
+    title: "Video hành trình Chinh Phục Fansipan tháng 12/2026",
+  },
   "kinabalu-gap-go-chinh-minh": {
     src: "/videos/chuong-trinh-kinabalu.mp4?v=3",
     poster: "/images/programs/video-kinabalu-poster.jpg?v=3",
