@@ -56,6 +56,18 @@ const PROGRAM_IMAGE_OVERRIDES: Record<string, ProgramImageOverride> = {
       "/images/programs/community/kinabalu-doan-san-bay-gallery-4x3.jpg",
     ],
   },
+  // Drive Sunshine (ảnh nhiếp ảnh: bản Cát Cát, thác Tình Yêu, hội trường Gala) — chuyến Fansipan tháng 12/2026.
+  // Ảnh gốc có dải chữ in ở đáy; bản trên web cắt bỏ dải đó.
+  "chinh-phuc-fansipan-thang-12-2026": {
+    card: "/images/programs/community/fansipan-t12-thac-tinh-yeu-card-2x1.jpg",
+    cover: "/images/programs/community/fansipan-t12-thac-tinh-yeu-cover-4x3.jpg",
+    gallery: [
+      "/images/programs/community/fansipan-t12-cat-cat-bac-thang-gallery-4x3.jpg",
+      "/images/programs/community/fansipan-t12-suoi-cat-cat-gallery-4x3.jpg",
+      "/images/programs/community/fansipan-t12-gala-san-khau-gallery-4x3.jpg",
+      "/images/programs/community/fansipan-t12-gala-banh-kem-gallery-4x3.jpg",
+    ],
+  },
   "chinh-phuc-fansipan-noc-nha-dong-duong": {
     card: "/images/programs/community/fansipan-doan-dong-co-card-2x1.jpg",
     cover: "/images/programs/community/fansipan-doan-dong-co-cover-4x3.jpg",
