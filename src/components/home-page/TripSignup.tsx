@@ -55,10 +55,10 @@ export function TripSignup() {
           Nhận thông báo chuyến tiếp theo
         </Link>
         <Link
-          href="/programs"
+          href="/programs/chinh-phuc-fansipan-thang-12-2026#program-diary"
           className="mt-3 block w-full rounded-full border border-white/25 px-4 py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-yellow hover:text-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
         >
-          Xem các chương trình khác
+          Xem lại hành trình tháng 12
         </Link>
       </>
     );

@@ -8,7 +8,7 @@ import { NAME_PATTERN, NAME_TITLE, PHONE_PATTERN, PHONE_TITLE } from "@/lib/form
 import { viValidationProps } from "@/lib/viValidation";
 
 const TRIP_TITLE = "Leo núi #3 - Chinh phục nóc nhà Đông Dương Tháng 12";
-const TRIP_SCHEDULE = "3 Th12 - 8 Th12, 2026";
+const TRIP_SCHEDULE = "9 Th12 - 14 Th12, 2026";
 
 type SubmissionStatus = "idle" | "loading" | "success" | "error";
 
