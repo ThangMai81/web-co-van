@@ -27,15 +27,19 @@ function isoDate(day: string, month: string, year: string): string {
   return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 }
 
+/** Ngày bắt đầu/kết thúc (yyyy-mm-dd) trong lịch chương trình; null khi lịch không có ngày cụ thể dd/mm/yyyy. */
+export function programDates(schedule?: string): { start: string; end: string } | null {
+  const dates = [...(schedule ?? "").matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)].map((m) => isoDate(m[1], m[2], m[3]));
+  return dates.length > 0 ? { start: dates[0], end: dates[1] ?? dates[0] } : null;
+}
+
 /**
  * Dữ liệu schema.org Event cho trang chương trình, chỉ khi lịch có ngày cụ thể (dd/mm/yyyy).
  * Lịch kiểu "19h00 Thứ 5 hàng tuần" hay "tháng 9/2026" không có ngày rõ nên bỏ qua.
  */
 export function programEventSchema(program: ProgramEventFields, image: string) {
-  const dates = [...(program.schedule ?? "").matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)].map((m) =>
-    isoDate(m[1], m[2], m[3]),
-  );
-  if (dates.length === 0) return null;
+  const dates = programDates(program.schedule);
+  if (!dates) return null;
 
   const base = siteUrl();
   const url = `${base}/programs/${program.slug}`;
@@ -45,8 +49,8 @@ export function programEventSchema(program: ProgramEventFields, image: string) {
     "@type": "Event",
     name: program.title,
     ...(program.description ? { description: program.description } : {}),
-    startDate: dates[0],
-    endDate: dates[1] ?? dates[0],
+    startDate: dates.start,
+    endDate: dates.end,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: online
       ? "https://schema.org/OnlineEventAttendanceMode"

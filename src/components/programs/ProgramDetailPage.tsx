@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import ProgramHero from "./ProgramHero";
 import ProgramVideo from "./ProgramVideo";
 import { PROGRAM_VIDEOS, realVideoUrl } from "@/lib/programVideos";
+import { programCalendarLinks } from "@/lib/programCalendar";
 import { PROGRAM_DIARIES } from "@/lib/programDiaries";
 import { hasProgramDiary } from "@/lib/programDiarySlugs";
 import ProgramDiary from "./ProgramDiary";
@@ -171,6 +172,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                       registration={program.registration}
                       image={coverImage}
                       title={program.title}
+                      calendar={program.status === "past" ? null : programCalendarLinks(program)}
                       hideRepeatedImage={slug === "workshop-khai-phong-noi-tam"}
                     />
                   </div>

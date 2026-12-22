@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ProgramRegistration as Registration } from "@/types/program";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CalendarPlus } from "lucide-react";
 import { contactHref } from "@/lib/contactHref";
 import { formatPhone, telHref } from "@/lib/phone";
 
@@ -13,6 +14,9 @@ const REGISTRATION_STEPS = [
   { step: "03", label: "Xác nhận", desc: "Xác nhận tham gia và hoàn tất thủ tục đăng ký theo hướng dẫn." },
 ];
 
+const CALENDAR_LINK =
+  "inline-flex min-h-11 items-center font-bold text-white underline decoration-yellow decoration-2 underline-offset-4 hover:text-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
 const noSubscribe = () => () => {};
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -21,11 +25,14 @@ export default function ProgramRegistration({
   image,
   title,
   hideRepeatedImage = false,
+  calendar = null,
 }: {
   registration: Registration;
   image: string;
   title: string;
   hideRepeatedImage?: boolean;
+  /** Link lưu ngày vào lịch, chỉ khi chương trình có ngày cụ thể. */
+  calendar?: { google: string; ics: string } | null;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   // Hiện sẵn trong HTML; chỉ ẩn để chạy hiệu ứng khi JS đã sẵn sàng và khối còn nằm dưới màn hình.
@@ -101,7 +108,7 @@ export default function ProgramRegistration({
             >
               <div className="mb-2 font-editorial text-3xl font-bold italic leading-none text-yellow">{s.step}</div>
               <div className="mb-1 font-bold text-white">{s.label}</div>
-              <p className="text-xs leading-relaxed text-white/65">{s.desc}</p>
+              <p className="text-pretty text-xs leading-relaxed text-white/65">{s.desc}</p>
             </li>
           ))}
         </ol>
@@ -115,7 +122,7 @@ export default function ProgramRegistration({
           {registration.deadline && (
             <span className="text-sm font-medium text-white/70">
               {deadlinePassed ? "Đã hết hạn đăng ký" : "Hạn đăng ký"}:{" "}
-              {new Date(registration.deadline).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
+              {new Date(registration.deadline).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric" })}
             </span>
           )}
         </div>
@@ -146,6 +153,19 @@ export default function ProgramRegistration({
             </span>
           )}
         </div>
+
+        {calendar && (
+          <p className="mt-4 flex flex-wrap items-center gap-x-4 text-sm text-white/70">
+            <span className="inline-flex items-center gap-2 font-medium">
+              <CalendarPlus size={16} aria-hidden="true" className="text-yellow" />
+              Lưu ngày vào lịch:
+            </span>
+            <a href={calendar.google} target="_blank" rel="noopener noreferrer" className={CALENDAR_LINK}>
+              Google Calendar<span className="sr-only"> (mở tab mới)</span>
+            </a>
+            <a href={calendar.ics} className={CALENDAR_LINK}>iPhone, Outlook</a>
+          </p>
+        )}
       </div>
     </div>
   );
