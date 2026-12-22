@@ -644,7 +644,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
                   const coach = visibleCoaches[wrapIndex(sequenceIndex, visibleCoaches.length)];
                   const featured = slot === 0;
                   // Thẻ giữa rộng gấp hơn hai lần các thẻ bên: khai đúng cỡ để chân dung không bị mờ.
-                  const portraitSizes = featured ? "(min-width: 1024px) 38vw, 85vw" : "(min-width: 1024px) 14rem, 34vw";
+                  const portraitSizes = featured ? "(min-width: 1024px) 38vw, (min-width: 640px) 40vw, 85vw" : "(min-width: 1024px) 14rem, 34vw";
                   const fadingCoach = featured && !prefersReducedMotion && outgoingCoach && currentCoach?.slug !== outgoingCoach.slug
                     ? outgoingCoach
                     : null;
