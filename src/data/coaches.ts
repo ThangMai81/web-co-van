@@ -22,7 +22,7 @@ export type Coach = {
   bookingNoticeHours: number | null;
   detailsNeedConfirmation: boolean;
   /** Ảnh thật của coach trong một hoạt động (hiện ở phần "Câu chuyện"); chỉ thêm khi đã xác nhận đúng người. */
-  storyPhoto?: { src: string; alt: string; caption: string };
+  storyPhoto?: { src: string; alt: string; caption: string; diaryHref?: string };
   /** Có khi lấy từ API (MongoDB timestamps); dữ liệu dự phòng không có. */
   updatedAt?: string;
 };
@@ -52,6 +52,7 @@ export const demoCoaches: Coach[] = [
       src: "/images/coaching/co-yen-chia-se-fansipan-4x5.jpg",
       alt: "Cô Yến cầm micro chia sẻ trước màn hình chúc mừng đoàn chinh phục Fansipan",
       caption: "Cô Yến chia sẻ cùng đoàn tại Lan Rừng Retreat sau chuyến chinh phục Fansipan tháng 12/2026.",
+      diaryHref: "/programs/chinh-phuc-fansipan-thang-12-2026#program-diary",
     },
   },
   {

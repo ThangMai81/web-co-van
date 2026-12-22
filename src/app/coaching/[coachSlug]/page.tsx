@@ -197,7 +197,17 @@ export default async function CoachProfilePage({
                       className="object-cover"
                     />
                   </div>
-                  <figcaption className="mt-3 text-sm leading-relaxed text-blue/70">{coach.storyPhoto.caption}</figcaption>
+                  <figcaption className="mt-3 text-sm leading-relaxed text-blue/70">
+                    {coach.storyPhoto.caption}
+                    {coach.storyPhoto.diaryHref && (
+                      <Link
+                        href={coach.storyPhoto.diaryHref}
+                        className="mt-1 block w-fit py-1 font-semibold text-blue underline decoration-yellow decoration-2 underline-offset-4 transition hover:decoration-blue"
+                      >
+                        Xem nhật ký chuyến đi&nbsp;→
+                      </Link>
+                    )}
+                  </figcaption>
                 </figure>
               )}
             </div>

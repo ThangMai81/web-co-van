@@ -58,7 +58,7 @@ export function JourneyInside() {
                 Mỗi bước chân cùng nhau là một lần chạm vào vùng sáng bên trong.
               </p>
               <Link
-                href="/programs/kinabalu-gap-go-chinh-minh"
+                href="/programs/kinabalu-gap-go-chinh-minh#program-diary"
                 className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/60 px-4 py-2 text-sm font-bold text-white transition-colors hover:border-yellow hover:bg-yellow hover:text-blue focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow md:mt-6"
               >
                 Xem hành trình
