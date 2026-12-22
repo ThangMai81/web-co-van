@@ -26,8 +26,24 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: "base-uri 'self'; frame-ancestors 'self'" },
 ];
 
+// Địa chỉ khách hay tự gõ (không dấu hoặc tiếng Anh) → trang thật, thay vì báo 404.
+// Chuyển hướng tạm thời (307) để sau này vẫn đổi được, trình duyệt không nhớ vĩnh viễn.
+const typedAddresses: Record<string, string[]> = {
+  "/sign-in": ["/login", "/register", "/signup", "/sign-up", "/dang-nhap", "/dang-ky"],
+  "/#lien-he": ["/lien-he", "/contact"],
+  "/mission": ["/about", "/gioi-thieu", "/su-menh"],
+  "/courses": ["/khoa-hoc"],
+  "/programs": ["/chuong-trinh"],
+  "/gallery": ["/thu-vien-anh"],
+};
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return Object.entries(typedAddresses).flatMap(([destination, sources]) =>
+      sources.map((source) => ({ source, destination, permanent: false })),
+    );
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
