@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import CourseCard from "./CourseCard";
+import CourseHelpCard from "./CourseHelpCard";
 import type { CourseListItem } from "@/types/course";
 
 const PAGE_SIZE = 6;
@@ -26,6 +27,7 @@ export default function CourseGrid({ items }: { items: CourseListItem[] }) {
         {shown.map((course) => (
           <CourseCard key={course._id} course={course} />
         ))}
+        {!hasMore && <CourseHelpCard itemCount={shown.length} />}
       </div>
 
       {hasMore && (
