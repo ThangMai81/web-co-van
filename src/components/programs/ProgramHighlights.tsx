@@ -1,17 +1,35 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import type { ProgramStat } from "@/types/program";
+import type { ProgramCategory, ProgramStat } from "@/types/program";
 import ProgramStats from "./ProgramStats";
 import styles from "./ProgramHighlights.module.css";
 import revealStyles from "./ProgramHighlightsReveal.module.css";
 import ProgramHighlightsRevealWrapper from "./ProgramHighlightsRevealWrapper";
 import { formatPhone, telHref } from "@/lib/phone";
 
-const preparationSteps = [
-  "Xác định điều bạn muốn ưu tiên khi cân nhắc chương trình.",
-  "Đọc các điểm nổi bật để xem nội dung nào gần với ưu tiên đó.",
-  "Xem lại lịch trình và địa điểm ở đầu trang để sắp xếp thời gian cho phù hợp.",
-];
+// Chương trình sắp diễn ra: những câu khách nên hỏi khi gọi. Chỉ là câu hỏi, không tự trả lời thay trung tâm.
+const questionsToAsk: Record<ProgramCategory, string[]> = {
+  "trai-he": [
+    "Lịch sinh hoạt mỗi ngày của con như thế nào, ai ở cùng các con?",
+    "Con cần mang theo gì, và báo trước điều gì về sức khỏe, ăn uống?",
+    "Chi phí đã gồm những gì, gia đình đưa đón con ở đâu?",
+  ],
+  "leo-nui": [
+    "Cung đường này hợp với thể lực của mình không, cần tập trước bao lâu?",
+    "Cần chuẩn bị giày, áo ấm và đồ dùng gì?",
+    "Chi phí đã gồm những gì, đoàn tập trung ở đâu?",
+  ],
+  workshop: [
+    "Buổi gần nhất vào ngày nào, kéo dài bao lâu?",
+    "Mình cần chuẩn bị gì trước buổi học?",
+    "Nếu lỡ một buổi thì có thể tham gia buổi khác không?",
+  ],
+  "off-chua-lanh": [
+    "Buổi gặp kéo dài bao lâu, có bao nhiêu người tham gia?",
+    "Mình có bắt buộc phải chia sẻ chuyện riêng không?",
+    "Cần mang theo gì hoặc mặc thế nào cho thoải mái?",
+  ],
+};
 
 // Chương trình đã diễn ra: không còn gì để "cân nhắc" hay "sắp xếp thời gian", mời khách đón lần tới.
 const pastSteps = [
@@ -21,11 +39,13 @@ const pastSteps = [
 ];
 
 export default function ProgramHighlights({
+  category,
   highlights,
   stats,
   contactPhone,
   notifyHref,
 }: {
+  category: ProgramCategory;
   highlights: string[];
   stats: ProgramStat[];
   contactPhone?: string;
@@ -123,10 +143,10 @@ export default function ProgramHighlights({
             id="program-preparation-heading"
             className="border-l-4 border-yellow pl-4 font-editorial text-xl font-bold text-white"
           >
-            {notifyHref ? "Muốn tham gia lần tới?" : "Gợi ý cân nhắc"}
+            {notifyHref ? "Muốn tham gia lần tới?" : "Nên hỏi gì trước khi đăng ký?"}
           </h3>
           <ol className="relative mt-5 grid gap-5 before:absolute before:bottom-3 before:left-[0.95rem] before:top-3 before:w-px before:bg-gradient-to-b before:from-yellow before:to-yellow/10">
-            {(notifyHref ? pastSteps : preparationSteps).map((step, index) => (
+            {(notifyHref ? pastSteps : questionsToAsk[category] ?? questionsToAsk.workshop).map((step, index) => (
               <li key={step} className="relative grid grid-cols-[2rem_minmax(0,1fr)] gap-4">
                 <span
                   aria-hidden="true"
@@ -154,7 +174,7 @@ export default function ProgramHighlights({
                 href={telHref(validContactPhone)}
                 className="underline decoration-yellow underline-offset-4 hover:text-yellow focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Còn câu hỏi? Gọi Sunshine Center: <span className="whitespace-nowrap font-bold">{formatPhone(validContactPhone)}</span>
+                {notifyHref ? "Còn câu hỏi? Gọi" : "Gọi hỏi"} Sunshine Center: <span className="whitespace-nowrap font-bold">{formatPhone(validContactPhone)}</span>
               </a>
             </p>
           )}

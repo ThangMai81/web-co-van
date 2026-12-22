@@ -224,6 +224,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                 />
               )}
               <ProgramHighlights
+                category={program.category}
                 highlights={highlights}
                 stats={stats}
                 contactPhone={contactPhoneForGuide}
