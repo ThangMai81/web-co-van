@@ -2,9 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type CSSProperties } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
 import ProgramGalleryImageViewer from "@/components/programs/ProgramGalleryImageViewer";
+import { justifyRows } from "@/lib/justifyRows";
 import type { PhotoAlbum } from "@/lib/photoAlbums";
+
+// Khoảng cách ảnh từ 640px, khớp sm:gap-3 bên dưới.
+const GAP = "0.75rem";
 
 /**
  * Các album xếp hàng đều chiều cao, giữ nguyên tỉ lệ từng ảnh (không cắt mất người ở mép). Bấm ảnh để xem lớn
@@ -17,6 +21,14 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
   const originIndexRef = useRef<number | null>(null);
   const openAlbum = albums[active?.album ?? 0];
   const sources = openAlbum.photos.map((photo) => photo.src);
+  const widths = useMemo(
+    () =>
+      albums.map((album) => {
+        const ratios = album.photos.map((photo) => photo.ratio);
+        return { tablet: justifyRows(ratios, 3.9, GAP), desktop: justifyRows(ratios, 5.6, GAP) };
+      }),
+    [albums],
+  );
 
   return (
     <>
@@ -42,16 +54,21 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
               {album.linkLabel}&nbsp;→
             </Link>
           </div>
-          {/* Điện thoại: chiều cao hàng tính theo bề rộng màn hình để ảnh ngang (4:3 đến 2:1) luôn xếp đúng 2 ảnh một hàng. */}
-          <ul className="flex flex-wrap gap-2 [--row:calc((100vw-3.75rem)/4)] sm:gap-3 sm:[--row:9rem] lg:[--row:13rem]">
+          {/* Điện thoại: chiều cao hàng tính theo bề rộng màn hình để ảnh ngang (4:3 đến 2:1) luôn xếp đúng 2 ảnh một hàng, ảnh lẻ cuối chiếm cả hàng. */}
+          <ul className="flex flex-wrap gap-2 [--row:calc((100vw-3.75rem)/4)] sm:gap-3">
             {album.photos.map((photo, index) => (
               <li
                 key={photo.src}
-                style={{ "--ratio": photo.ratio, aspectRatio: photo.ratio } as CSSProperties}
-                className={`relative overflow-hidden rounded-xl bg-blue/10 sm:rounded-2xl ${
-                  index === 0
-                    ? "grow-[var(--ratio)] basis-full sm:basis-[calc(var(--ratio)*var(--row))]"
-                    : "grow-[var(--ratio)] basis-[calc(var(--ratio)*var(--row))]"
+                style={
+                  {
+                    "--ratio": photo.ratio,
+                    "--tablet": widths[albumIndex].tablet[index],
+                    "--desktop": widths[albumIndex].desktop[index],
+                    aspectRatio: photo.ratio,
+                  } as CSSProperties
+                }
+                className={`relative grow-[var(--ratio)] overflow-hidden rounded-xl bg-blue/10 sm:basis-[var(--tablet)] sm:rounded-2xl lg:basis-[var(--desktop)] ${
+                  index === 0 ? "basis-full" : "basis-[min(var(--ratio)*var(--row),50%-0.3rem)]"
                 }`}
               >
                 <button
@@ -74,8 +91,6 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
                 </button>
               </li>
             ))}
-            {/* Ô trống lấp phần còn lại của hàng cuối để ảnh cuối không bị kéo to. Điện thoại thì để ảnh lẻ cuối chiếm cả hàng. */}
-            <li aria-hidden="true" className="hidden h-0 grow-[1000] basis-0 sm:block" />
           </ul>
         </section>
       ))}
