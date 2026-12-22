@@ -29,12 +29,14 @@ const COMPANY_INFO: {
   value: string;
   href?: string;
   wide?: boolean;
+  /** Điện thoại: bỏ dòng đã có sẵn ở nhãn phía trên cho đỡ dài. */
+  hideOnPhone?: boolean;
 }[] = [
   { icon: Hash, label: "Mã số thuế", value: "0402276590" },
   { icon: UserRound, label: "Người đại diện", value: "LÊ THỊ KIM YẾN" },
   { icon: MapPin, label: "Địa chỉ trụ sở & địa chỉ thuế", value: ADDRESS, wide: true },
   { icon: Phone, label: "Điện thoại", value: "0935 626 186", href: telHref("0935626186") },
-  { icon: CalendarCheck, label: "Ngày hoạt động", value: FOUNDED },
+  { icon: CalendarCheck, label: "Ngày hoạt động", value: FOUNDED, hideOnPhone: true },
   { icon: Landmark, label: "Quản lý bởi", value: "Thuế cơ sở 2 thành phố Đà Nẵng" },
   {
     icon: Briefcase,
@@ -193,7 +195,7 @@ export function AboutSection() {
                 // vào đúng chỗ cột icon cũ; pl = lề (6/7) + icon (10) + khoảng cách (4).
                 className={`group relative min-w-0 bg-white py-5 pl-20 pr-6 transition-all duration-700 ease-out hover:bg-cream sm:pl-[5.25rem] sm:pr-7 ${
                   item.wide ? "sm:col-span-2" : ""
-                } ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+                } ${item.hideOnPhone ? "max-sm:hidden" : ""} ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
                 style={{ transitionDelay: `${420 + index * 60}ms` }}
               >
                   <dt className="font-mono text-[12px] font-bold uppercase tracking-wider text-blue/70">

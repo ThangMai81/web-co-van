@@ -6,8 +6,8 @@ import { telHref } from "@/lib/phone";
 const TRIP_HIGHLIGHTS: { icon: LucideIcon; label: string; desc: string }[] = [
   { icon: Mountain, label: "3.143m", desc: "Độ cao đỉnh Fansipan" },
   { icon: Flag, label: "Lần thứ 3", desc: "Hành trình leo núi của Sunshine" },
-  { icon: CalendarDays, label: "10–13 Th12", desc: "Bốn ngày ở Sa Pa" },
-  { icon: Compass, label: "Đồng hành", desc: "Cùng Coach Yến Lê" },
+  { icon: CalendarDays, label: "10–13 Th12", desc: "Bốn ngày ở Sa\u00a0Pa" },
+  { icon: Compass, label: "Đồng hành", desc: "Cùng Coach Yến\u00a0Lê" },
 ];
 
 export function NextTripSection() {
@@ -29,10 +29,10 @@ export function NextTripSection() {
                   <TripEyebrow />
                 </div>
                 <h3 className="font-display text-3xl font-bold text-white md:text-4xl">
-                  Leo núi #3 — Chinh phục Fansipan
+                  Leo&nbsp;núi&nbsp;#3&nbsp;— Chinh&nbsp;phục Fansipan
                 </h3>
                 <p className="mt-2 text-lg font-semibold text-yellow/90">
-                  Nóc nhà Đông Dương · Tháng 12/2026
+                  Nóc nhà Đông Dương · Tháng&nbsp;12/2026
                 </p>
                 <p className="mt-4 max-w-[48ch] font-medium text-white/75">
                   Chinh phục Fansipan không chỉ là leo lên đỉnh núi — đó là hành trình đối mặt với giới hạn của chính mình. Mỗi bước chân là một lần vượt qua, mỗi đỉnh cao là một cuộc đời mới mở ra.
