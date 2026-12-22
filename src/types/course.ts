@@ -55,6 +55,7 @@ export interface RelatedCourse {
   title: string;
   slug: string;
   format: string;
+  schedule?: string;
   thumbnail?: string;
   instructor?: { name: string };
   ratingAverage: number;

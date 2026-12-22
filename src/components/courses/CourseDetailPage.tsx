@@ -10,7 +10,8 @@ import CourseCurriculum from "./CourseCurriculum";
 import CourseReviews from "./CourseReviews";
 import RelatedCourses from "./RelatedCourses";
 import { CourseClosingCTA } from "./CourseClosingCTA";
-import type { CourseDetailResponse } from "@/types/course";
+import type { CourseDetailResponse, CourseListItem, RelatedCourse } from "@/types/course";
+import { getCachedApiJson } from "@/lib/apiCache";
 import { fetchDetailRouteData } from "@/lib/detailRouteFetch";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { ReadingProgress } from "@/components/navigation/ReadingProgress";
@@ -166,13 +167,34 @@ export async function getCourseDetail(
   );
 }
 
+/**
+ * Back-end chỉ trả khóa cùng chủ đề (1 khóa, khóa Trẻ em không có khóa nào): bổ sung các khóa còn lại cho đủ 3,
+ * khóa cùng chủ đề đứng trước. Không lấy được danh sách thì dùng đúng phần back-end trả.
+ */
+async function getOtherCourses(slug: string, related: RelatedCourse[]): Promise<RelatedCourse[]> {
+  try {
+    // Cùng đường dẫn với trang /courses khi không lọc, để dùng chung bộ nhớ đệm.
+    const json = (await getCachedApiJson("/api/courses?")) as { data?: CourseListItem[] };
+    if (!Array.isArray(json?.data)) return related;
+    const sameTopic = new Set(related.map((item) => item.slug));
+    const others = json.data.filter((item) => item.slug !== slug);
+    return [
+      ...others.filter((item) => sameTopic.has(item.slug)),
+      ...others.filter((item) => !sameTopic.has(item.slug)),
+    ].slice(0, 3);
+  } catch {
+    return related;
+  }
+}
+
 export default async function CourseDetailPage({ slug }: { slug: string }) {
   const data = await getCourseDetail(slug);
   if (!data) notFound();
   // Back-end tìm slug không phân biệt hoa/thường: đưa /courses/KHOA-… về đúng URL chuẩn (tránh trang trùng).
   if (data.course.slug !== slug) permanentRedirect(`/courses/${encodeURIComponent(data.course.slug)}`);
 
-  const { course, detail, reviews, ratingBreakdown, relatedCourses } = data;
+  const { course, detail, reviews, ratingBreakdown } = data;
+  const otherCourses = await getOtherCourses(course.slug, data.relatedCourses);
   const hasOverview = Boolean(
     course.description?.trim() ||
       detail?.descriptionBullets.some((line) => line.trim()) ||
@@ -194,8 +216,8 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
     ...(showVideo ? [{ id: "course-video", label: "Video" }] : []),
     ...(gallery.length > 0 ? [{ id: "course-gallery", label: "Hình ảnh" }] : []),
     { id: "course-reviews", label: "Đánh giá" },
-    ...(relatedCourses.length > 0
-      ? [{ id: "related-courses", label: "Khóa học tương tự" }]
+    ...(otherCourses.length > 0
+      ? [{ id: "related-courses", label: "Khóa học khác" }]
       : []),
   ];
 
@@ -330,12 +352,12 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                 />
               </div>
 
-              {relatedCourses.length > 0 && (
+              {otherCourses.length > 0 && (
                 <div
                   id="related-courses"
                   className="scroll-mt-40 rounded-[1.75rem] bg-white p-6 shadow-2xl shadow-black/20 sm:p-8"
                 >
-                  <RelatedCourses courses={relatedCourses} />
+                  <RelatedCourses courses={otherCourses} />
                 </div>
               )}
             </div>
