@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { siteUrl } from "@/lib/siteUrl";
 import { contactHref } from "@/lib/contactHref";
 import { CATEGORY_LABELS } from "@/lib/programLabels";
 import { JsonLd } from "@/components/seo/JsonLd";
 import ProgramGrid from "@/components/programs/ProgramGrid";
+import GalleryPromoCard from "@/components/programs/GalleryPromoCard";
 import {
   ProgramJourneyCurve,
   ProgramJourneySequenceProvider,
@@ -193,6 +195,7 @@ export default async function ProgramsPage({
                   dotClassName="bg-blue/30"
                   items={past}
                   journeyBridgeTarget={upcoming.length === 0}
+                  endCard={<GalleryPromoCard itemCount={past.length} />}
                 />
               )}
             </div>
@@ -214,11 +217,13 @@ function ProgramGroup({
   dotClassName,
   items,
   journeyBridgeTarget = false,
+  endCard,
 }: {
   title: string;
   dotClassName: string;
   items: Program[];
   journeyBridgeTarget?: boolean;
+  endCard?: ReactNode;
 }) {
   // id không được có dấu cách: "Sắp diễn ra" -> "group-sap-dien-ra".
   const headingId = `group-${title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
@@ -239,7 +244,7 @@ function ProgramGroup({
         </span>
         <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-blue/20 to-transparent" />
       </div>
-      <ProgramGrid items={items} journeyBridgeTarget={journeyBridgeTarget} />
+      <ProgramGrid items={items} journeyBridgeTarget={journeyBridgeTarget} endCard={endCard} />
     </section>
   );
 }

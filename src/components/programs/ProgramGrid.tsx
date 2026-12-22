@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type ReactNode,
   type TransitionEvent,
 } from "react";
 import { Reveal } from "@/components/animation/Reveal";
@@ -70,9 +71,12 @@ function useJourneyBridgeEligibility() {
 export default function ProgramGrid({
   items,
   journeyBridgeTarget = false,
+  endCard,
 }: {
   items: Program[];
   journeyBridgeTarget?: boolean;
+  /** Ô thêm vào cuối lưới, chỉ hiện khi đã hiện hết chương trình. */
+  endCard?: ReactNode;
 }) {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [focused, setFocused] = useState(false);
@@ -232,6 +236,7 @@ export default function ProgramGrid({
             </div>
           );
         })}
+        {!hasMore && endCard}
       </div>
 
       {hasMore && (
