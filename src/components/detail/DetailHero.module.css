@@ -54,7 +54,9 @@
 /* Đường cong chuyển xuống phần nội dung nền kem */
 .curve {
   position: absolute;
-  inset-inline: 0;
+  /* svg là phần tử thay thế: inset hai bên không làm nó giãn ra, thiếu width thì màn hình rộng hơn 1440px bị hở bên phải. */
+  left: 0;
+  width: 100%;
   bottom: -1px;
   height: 56px;
   color: var(--color-cream);
