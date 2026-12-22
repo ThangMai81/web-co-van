@@ -42,7 +42,8 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
               {album.linkLabel}&nbsp;→
             </Link>
           </div>
-          <ul className="flex flex-wrap gap-2 [--row:4.75rem] sm:gap-3 sm:[--row:9rem] lg:[--row:13rem]">
+          {/* Điện thoại: chiều cao hàng tính theo bề rộng màn hình để ảnh ngang (4:3 đến 2:1) luôn xếp đúng 2 ảnh một hàng. */}
+          <ul className="flex flex-wrap gap-2 [--row:calc((100vw-3.75rem)/4)] sm:gap-3 sm:[--row:9rem] lg:[--row:13rem]">
             {album.photos.map((photo, index) => (
               <li
                 key={photo.src}
@@ -67,14 +68,14 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes={`(min-width: 1024px) 36rem, (min-width: 640px) 50vw, ${index === 0 ? "95vw" : "50vw"}`}
+                    sizes={`(min-width: 1024px) 36rem, (min-width: 640px) 50vw, ${index === 0 || (index === album.photos.length - 1 && index % 2 === 1) ? "95vw" : "50vw"}`}
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </button>
               </li>
             ))}
-            {/* Ô trống lấp phần còn lại của hàng cuối để ảnh cuối không bị kéo to. */}
-            <li aria-hidden="true" className="h-0 grow-[1000] basis-0" />
+            {/* Ô trống lấp phần còn lại của hàng cuối để ảnh cuối không bị kéo to. Điện thoại thì để ảnh lẻ cuối chiếm cả hàng. */}
+            <li aria-hidden="true" className="hidden h-0 grow-[1000] basis-0 sm:block" />
           </ul>
         </section>
       ))}
