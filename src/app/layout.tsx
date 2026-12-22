@@ -13,6 +13,9 @@ const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-sans-raw",
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700", "800"],
+  // Chưa quy tắc CSS nào dùng font này (site hiển thị bằng font hệ thống): không tải trước 10 tệp (~92KB) ở mọi trang.
+  // Khi bật font cho toàn site thì bỏ dòng dưới.
+  preload: false,
 });
 
 const SITE_DESCRIPTION =
