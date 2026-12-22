@@ -52,13 +52,16 @@ export const PHOTO_ALBUMS: PhotoAlbum[] = [
   ),
   diaryAlbum(
     "chinh-phuc-fansipan-noc-nha-dong-duong",
-    "Đường rừng, mùa hoa và những gốc cây cổ thụ trên đường lên đỉnh.",
+    "Đường rừng, mùa hoa, những gốc cây cổ thụ và ruộng bậc thang mùa lúa.",
     captioned(["fansipan-doan-dong-co-cover-4x3.jpg"]),
     [
       extra("fansipan-t8-duong-rung-dang-tay-2x1.jpg", "Các thành viên dang tay chào trên đường rừng, phía sau là cả đoàn đang đi tới"),
       extra("fansipan-t8-nghi-than-cay-2x1.jpg", "Năm thành viên ngồi nghỉ trên thân cây lớn giữa rừng"),
       extra("fansipan-t8-doi-hoa-ba-ban-2x1.jpg", "Ba thành viên tươi cười trên sườn đồi đầy hoa rừng tím hồng"),
       extra("fansipan-t8-rung-vay-tay-2x1.jpg", "Hai thành viên giơ tay vui cười giữa rừng cây"),
+      extra("fansipan-t8-bang-qua-suoi-da-2x1.jpg", "Bốn người đeo ba lô bước qua suối đá giữa rừng"),
+      extra("fansipan-t8-ruong-bac-thang-ba-nguoi-4x3.jpg", "Ba thành viên mặc trang phục vùng cao mỉm cười bên ruộng lúa bậc thang"),
+      extra("fansipan-t8-ruong-bac-thang-nhin-xa-4x3.jpg", "Ba thành viên nắm tay nhau, quay lưng ngắm ruộng bậc thang và dãy núi"),
       ...captioned(["fansipan-doan-chum-tay-gallery-4x3.jpg", "fansipan-doan-nghi-rung-gallery-4x3.jpg", "fansipan-coach-yen-gallery-4x3.jpg", "fansipan-hoc-vien-tren-song-nui-gallery-4x3.jpg"]),
     ],
   ),
