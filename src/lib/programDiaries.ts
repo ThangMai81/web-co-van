@@ -1,6 +1,6 @@
 /**
  * "Nhật ký hành trình" cho chương trình đã diễn ra (theo slug).
- * Nguồn: ảnh/video trên Drive Sunshine Center (thư mục chuyến đi, ảnh nhiếp ảnh chặng leo "Fansipan/Máy 1", video Highlight 12.12, clip bình minh trên đỉnh),
+ * Nguồn: ảnh/video trên Drive Sunshine Center (thư mục chuyến đi, ảnh nhiếp ảnh chặng leo "Fansipan/Máy 1", video Highlight 12.12, ảnh hội trường "Ảnh tại hội trường", clip bình minh trên đỉnh),
  * biểu mẫu thông tin đoàn (chỉ đếm số người), phiếu khảo sát sau chuyến đi (chỉ số liệu tổng hợp, không trích lời ai)
  * và bảng lịch 21 buổi Zoom sau chuyến đi. Không thêm chi tiết nào ngoài các nguồn đó.
  */
@@ -49,8 +49,8 @@ export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
         label: "Chặng 4",
         title: "Chia sẻ và nhận chứng nhận",
         text: "Tại Lan Rừng Retreat, mọi người ngồi lại kể câu chuyện của mình sau hành trình và nhận giấy chứng nhận chinh phục Fansipan.",
-        images: [{ src: `${T12}trao-chung-nhan-2x1.jpg`, alt: "Thành viên đeo vòng hoa hướng dương nhận giấy chứng nhận chinh phục Fansipan" },
-          { src: `${T12}chia-se-lan-rung-2x1.jpg`, alt: "Cả đoàn ngồi quây quần chia sẻ trong hội trường Lan Rừng Retreat" },
+        images: [{ src: `${T12}chung-nhan-trao-tay-2x1.jpg`, alt: "Thành viên đeo vòng hoa hướng dương nhận giấy chứng nhận chinh phục Fansipan tận tay" },
+          { src: `${T12}lan-rung-ca-doan-2x1.jpg`, alt: "Cả đoàn đeo vòng hoa hướng dương chụp ảnh chung trước màn hình chúc mừng ở Lan Rừng Retreat" },
         ],
       },
       {
