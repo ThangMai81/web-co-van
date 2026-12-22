@@ -1,8 +1,21 @@
+"use client";
+
 import Image from "next/image";
+import { useRef, useState } from "react";
 import type { ProgramDiary as Diary } from "@/lib/programDiaries";
+import ProgramGalleryImageViewer from "./ProgramGalleryImageViewer";
 
 /** "Nhật ký hành trình": các chặng của một chuyến đi đã diễn ra, kèm ảnh thật và vài con số tổng hợp. */
 export default function ProgramDiary({ diary }: { diary: Diary }) {
+  // Mọi ảnh của các chặng xếp thành một dãy để trình xem ảnh lớn chuyển qua lại được giữa các chặng.
+  const allImages = diary.chapters.flatMap((chapter) => chapter.images);
+  const sources = allImages.map((image) => image.src);
+  const captions = allImages.map((image) => image.alt);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const triggerRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
+  const originIndexRef = useRef<number | null>(null);
+  let runningIndex = 0;
+
   return (
     <div className="mx-auto max-w-4xl">
       <h2
@@ -43,21 +56,36 @@ export default function ProgramDiary({ diary }: { diary: Diary }) {
             {chapter.images.length > 0 && (
               <div className={`mt-5 grid gap-3 ${chapter.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
                 {chapter.images.map((image, index) => {
+                  const imageIndex = runningIndex++;
                   // Số ảnh lẻ: ảnh đầu trải hết chiều ngang, các ảnh sau xếp hai cột.
                   const wide = chapter.images.length === 1 || (chapter.images.length % 2 === 1 && index === 0);
                   return (
-                  <figure
-                    key={image.src}
-                    className={`relative aspect-[2/1] overflow-hidden rounded-2xl bg-blue/10 shadow-md shadow-blue/10 ${wide ? "sm:col-span-2" : ""}`}
-                  >
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      fill
-                      sizes={wide ? "(min-width: 896px) 52rem, 90vw" : "(min-width: 896px) 26rem, (min-width: 640px) 45vw, 90vw"}
-                      className="object-cover"
-                    />
-                  </figure>
+                    <figure
+                      key={image.src}
+                      className={`relative aspect-[2/1] overflow-hidden rounded-2xl bg-blue/10 shadow-md shadow-blue/10 ${wide ? "sm:col-span-2" : ""}`}
+                    >
+                      <button
+                        type="button"
+                        ref={(node) => {
+                          if (node) triggerRefs.current.set(imageIndex, node);
+                          else triggerRefs.current.delete(imageIndex);
+                        }}
+                        onClick={() => {
+                          originIndexRef.current = imageIndex;
+                          setActiveIndex(imageIndex);
+                        }}
+                        aria-label={`Phóng to ảnh: ${image.alt}`}
+                        className="group absolute inset-0 cursor-zoom-in focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-yellow"
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          fill
+                          sizes={wide ? "(min-width: 896px) 52rem, 90vw" : "(min-width: 896px) 26rem, (min-width: 640px) 45vw, 90vw"}
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        />
+                      </button>
+                    </figure>
                   );
                 })}
               </div>
@@ -65,6 +93,19 @@ export default function ProgramDiary({ diary }: { diary: Diary }) {
           </li>
         ))}
       </ol>
+
+      <ProgramGalleryImageViewer
+        programTitle="Nhật ký hành trình"
+        images={sources}
+        originalImages={sources}
+        placeholderImages={sources.map(() => false)}
+        captions={captions}
+        activeIndex={activeIndex}
+        onClose={() => setActiveIndex(null)}
+        onSelect={(index) => setActiveIndex(index)}
+        triggerRefs={triggerRefs}
+        originIndexRef={originIndexRef}
+      />
     </div>
   );
 }

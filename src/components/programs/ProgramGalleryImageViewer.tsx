@@ -15,6 +15,8 @@ type ProgramGalleryImageViewerProps = {
   onSelect: (index: number) => void;
   triggerRefs: { current: Map<number, HTMLButtonElement> };
   originIndexRef: { current: number | null };
+  /** Mô tả riêng cho từng ảnh (cùng thứ tự với images); bỏ trống thì tra theo tên file. */
+  captions?: string[];
 };
 
 export default function ProgramGalleryImageViewer({
@@ -27,6 +29,7 @@ export default function ProgramGalleryImageViewer({
   onSelect,
   triggerRefs,
   originIndexRef,
+  captions,
 }: ProgramGalleryImageViewerProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -40,7 +43,7 @@ export default function ProgramGalleryImageViewer({
   const imageLabel =
     activeIndex === null
       ? ""
-      : (!isDemoPlaceholder && programImageCaption(imageSrc)) ||
+      : (!isDemoPlaceholder && (captions?.[activeIndex] || programImageCaption(imageSrc))) ||
         `${programTitle} — ${isDemoPlaceholder ? "ảnh minh họa" : "ảnh"} ${activeIndex + 1}`;
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
   const imageFailed = imageSrc !== null && failedImageSrc === imageSrc;
