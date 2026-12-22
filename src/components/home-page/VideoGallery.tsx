@@ -1,10 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import VideoModal from "./VideoModal";
 import styles from "./VideoGallery.module.css";
-import type { Video } from "@/types/video";
+import type { GalleryVideo, Video } from "@/types/video";
+import { PROGRAM_VIDEOS } from "@/lib/programVideos";
+
+/** Chuyến mới nhất: video nằm sẵn trên web (chưa có trên YouTube), đứng ngay sau video nổi bật. */
+const LATEST_TRIP_VIDEO: GalleryVideo = {
+  _id: "fansipan-thang-12-2026",
+  title: "Chinh phục Fansipan, tháng 12/2026",
+  place: "Lào Cai · Núi Fansipan",
+  durationLabel: "01:05",
+  file: PROGRAM_VIDEOS["chinh-phuc-fansipan-thang-12-2026"],
+};
 
 function PlayIcon({ size }: { size: number }) {
   return (
@@ -37,9 +48,9 @@ function lgSpan(index: number, total: number): 1 | 2 | 4 {
 
 export function VideoGallery() {
   // null = đang tải: vẫn giữ chỗ cho mục #videos để nút "Xem video" ở hero luôn có chỗ để nhảy tới.
-  const [loadedVideos, setVideos] = useState<Video[] | null>(null);
+  const [loadedVideos, setVideos] = useState<GalleryVideo[] | null>(null);
   const videos = loadedVideos ?? [];
-  const [activeVideo, setActiveVideo] = useState<Video | null>(null);
+  const [activeVideo, setActiveVideo] = useState<GalleryVideo | null>(null);
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
   // Video không có ảnh HD (maxresdefault trả 404) → thẻ nổi bật quay về sddefault.
   const [missingHdThumbs, setMissingHdThumbs] = useState<ReadonlySet<string>>(() => new Set());
@@ -51,7 +62,10 @@ export function VideoGallery() {
   useEffect(() => {
     fetch("/site-api/videos")
       .then((res) => res.json())
-      .then((json) => setVideos(json.data ?? []))
+      .then((json) => {
+        const list: Video[] = json.data ?? [];
+        setVideos(list.length ? [list[0], LATEST_TRIP_VIDEO, ...list.slice(1)] : []);
+      })
       .catch(() => setVideos([]));
   }, []);
 
@@ -131,7 +145,8 @@ export function VideoGallery() {
             const span = lgSpan(index, videos.length);
             const tall = featured && videos.length >= 5;
             // Thẻ nổi bật rộng ~620px: dùng ảnh HD 1280×720 (16:9, không viền đen) cho nét; sddefault chỉ 640px.
-            const hdThumb = featured && !missingHdThumbs.has(v.youtubeId);
+            const youtubeId = v.youtubeId;
+            const hdThumb = featured && !!youtubeId && !missingHdThumbs.has(youtubeId);
             return (
               <button
                 key={v._id}
@@ -152,10 +167,10 @@ export function VideoGallery() {
                   {/* Ảnh thumbnail YouTube có sẵn miễn phí theo đúng video ID, không cần tự upload riêng.
                       sddefault là ảnh 4:3 có viền đen trên/dưới (video 16:9): khung bọc cao thêm 1/3 để viền đen
                       luôn nằm ngoài vùng hiển thị — thẻ nổi bật cao hơn 16:9 nên trước đây lộ dải đen phía trên. */}
-                  <span aria-hidden="true" className={hdThumb ? styles.thumbFrame : styles.letterboxCrop}>
+                  <span aria-hidden="true" className={hdThumb || !youtubeId ? styles.thumbFrame : styles.letterboxCrop}>
                     <Image
-                      src={`https://i.ytimg.com/vi/${v.youtubeId}/${hdThumb ? "maxresdefault" : "sddefault"}.jpg`}
-                      onError={hdThumb ? () => setMissingHdThumbs((prev) => new Set(prev).add(v.youtubeId)) : undefined}
+                      src={v.file ? v.file.poster : `https://i.ytimg.com/vi/${v.youtubeId}/${hdThumb ? "maxresdefault" : "sddefault"}.jpg`}
+                      onError={hdThumb ? () => setMissingHdThumbs((prev) => new Set(prev).add(youtubeId)) : undefined}
                       // Tên video đã là chữ trong nút: alt rỗng để máy đọc màn hình không đọc tên 2 lần.
                       alt=""
                       fill
@@ -210,14 +225,17 @@ export function VideoGallery() {
         </div>
       </div>
 
-      {activeVideo && (
-        <VideoModal
-          video={activeVideo}
-          originRect={originRect}
-          returnFocusElement={activeTrigger}
-          onClose={closeVideo}
-        />
-      )}
+      {/* Đưa thẳng ra <body>: mục này có isolation riêng nên hộp video nằm dưới thanh menu, nút Đóng bị che. */}
+      {activeVideo &&
+        createPortal(
+          <VideoModal
+            video={activeVideo}
+            originRect={originRect}
+            returnFocusElement={activeTrigger}
+            onClose={closeVideo}
+          />,
+          document.body,
+        )}
     </section>
   );
 }

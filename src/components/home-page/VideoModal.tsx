@@ -9,7 +9,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { X } from "@/lib/icons";
-import type { Video } from "@/types/video";
+import type { GalleryVideo } from "@/types/video";
 
 export default function VideoModal({
   video,
@@ -17,7 +17,7 @@ export default function VideoModal({
   originRect,
   returnFocusElement,
 }: {
-  video: Video;
+  video: GalleryVideo;
   onClose: () => void;
   originRect: DOMRect | null;
   returnFocusElement: HTMLButtonElement | null;
@@ -173,7 +173,7 @@ export default function VideoModal({
     const dialog = dialogRef.current;
     if (!dialog) return;
     const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), iframe, a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"]):not([data-dialog-focus-guard])',
+      'button:not([disabled]), iframe, video[controls], a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"]):not([data-dialog-focus-guard])',
     ));
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -232,7 +232,15 @@ export default function VideoModal({
         className="relative z-10 aspect-video w-full max-w-4xl supports-[height:100dvh]:max-w-[min(56rem,calc((100dvh_-_6rem)*16/9))] overflow-hidden rounded-xl shadow-2xl"
       >
         {/* Chỉ iframe này mới thật sự load lúc bấm play, không load sẵn cho cả 6 video cùng lúc */}
-        {playerMounted && (
+        {playerMounted && video.file && (
+          <video controls autoPlay playsInline poster={video.file.poster} aria-label={video.title} className="h-full w-full bg-black">
+            <source src={video.file.src} type="video/mp4" />
+            {video.file.captions && (
+              <track kind="captions" src={video.file.captions} srcLang="vi" label="Tiếng Việt" default />
+            )}
+          </video>
+        )}
+        {playerMounted && !video.file && (
           <iframe
             // youtube-nocookie: chế độ bảo mật nâng cao của YouTube (giống trình phát thường, ít cookie theo dõi hơn).
             src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
