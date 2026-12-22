@@ -8,7 +8,7 @@ type DetailSectionNavItem = {
 };
 
 /**
- * Mục lục trang chi tiết: dính dưới header khi cuộn (trong phạm vi khối chứa nó)
+ * Mục lục trang chi tiết: dính dưới header khi cuộn (trong phạm vi khối chứa nó), trừ màn hình quá thấp như điện thoại xoay ngang,
  * và tô vàng mục đang đọc (scroll-spy).
  */
 export function DetailSectionNav({
@@ -89,7 +89,7 @@ export function DetailSectionNav({
   return (
     <nav
       aria-label={label}
-      className="sticky top-[80px] z-20 mt-6 rounded-2xl border border-blue/10 bg-white/90 px-2 py-1 shadow-lg shadow-blue/5 backdrop-blur-md"
+      className="[@media(min-height:30rem)]:sticky top-[80px] z-20 mt-6 rounded-2xl border border-blue/10 bg-white/90 px-2 py-1 shadow-lg shadow-blue/5 backdrop-blur-md"
     >
       <ul
         ref={listRef}

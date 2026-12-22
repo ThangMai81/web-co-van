@@ -324,7 +324,7 @@ h1[data-coach-name-kinetic="true"] .coach-profile-name-kinetic__word:nth-of-type
   .fixed, video, iframe, [role="dialog"], dialog:not([open]) { display: none !important; }
   /* Lớp ảnh nền trang trí (ảnh mờ phía sau tiêu đề...): tốn mực, không mang nội dung. */
   [aria-hidden="true"]:has(img) { display: none !important; }
-  .sticky { position: static !important; }
+  .sticky, [class*=":sticky"] { position: static !important; }
   /* Khối "hiện dần khi cuộn tới" chưa được cuộn tới vẫn phải in ra. */
   [data-visible], [data-visible] > * { opacity: 1 !important; transform: none !important; }
   .min-h-screen, .min-h-dvh, .min-h-svh { min-height: 0 !important; }
