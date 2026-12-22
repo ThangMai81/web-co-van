@@ -8,7 +8,8 @@ import { programImageCaption } from "@/lib/programImageCaptions";
  * Không đưa ảnh chụp màn hình Zoom vào vì có tên người tham gia.
  */
 export type AlbumPhoto = DiaryImage & { ratio: number };
-export type PhotoAlbum = { id: string; title: string; note: string; href: string; linkLabel: string; photos: AlbumPhoto[] };
+/** navLabel: tên ngắn cho nút chọn album ở đầu trang (mặc định dùng title). */
+export type PhotoAlbum = { id: string; title: string; navLabel?: string; note: string; href: string; linkLabel: string; photos: AlbumPhoto[] };
 
 const COMMUNITY = "/images/programs/community/";
 
@@ -56,6 +57,7 @@ export const PHOTO_ALBUMS: PhotoAlbum[] = [
   {
     id: "fansipan-thang-12-duong-leo",
     title: "Trên đường leo Fansipan, tháng 12/2026",
+    navLabel: "Đường leo tháng 12",
     note: "Bài khởi động trước bình minh, đường rừng, sàn đỉnh lộng gió và lối về.",
     href: "/programs/chinh-phuc-fansipan-thang-12-2026#program-video",
     linkLabel: "Xem video chuyến đi",
@@ -75,6 +77,7 @@ export const PHOTO_ALBUMS: PhotoAlbum[] = [
   {
     id: "fansipan-thang-12-gala",
     title: "Đêm Gala và lửa trại Fansipan, tháng 12/2026",
+    navLabel: "Gala và lửa trại",
     note: "Sân khấu Gala, vòng tay quanh lửa trại và những giờ quây quần ở hội trường.",
     href: "/programs/chinh-phuc-fansipan-thang-12-2026#program-diary",
     linkLabel: "Đọc nhật ký chuyến đi",

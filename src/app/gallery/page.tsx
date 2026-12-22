@@ -50,7 +50,7 @@ export default function Page() {
                       href={`#${album.id}`}
                       className="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-sm font-semibold text-white transition-colors hover:border-yellow hover:bg-yellow hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
                     >
-                      {album.title}
+                      {album.navLabel ?? album.title}
                     </a>
                   </li>
                 ))}
