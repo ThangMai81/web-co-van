@@ -21,7 +21,7 @@ export function CTA() {
               Tìm người đồng hành phù hợp với bạn
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-white/75">
-              Xem hồ sơ và thông tin phiên riêng của từng người đồng hành trước khi gửi yêu cầu.
+              Xem hồ sơ và thông tin phiên riêng của người đồng hành trước khi gửi yêu cầu.
             </p>
           </>
         </Reveal>
@@ -45,11 +45,11 @@ export function CTA() {
           href="#companions"
           className={`${styles.primary} mt-8 inline-flex items-center gap-2 rounded-full bg-yellow px-8 py-4 font-mono text-xs font-bold uppercase tracking-wider text-blue transition-transform hover:-translate-y-1 hover:brightness-90 motion-safe:focus-visible:-translate-y-1 motion-safe:focus-visible:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
         >
-          Chọn người đồng hành
+          Xem hồ sơ người đồng hành
           <ArrowRight className={`${styles.arrow} h-4 w-4`} aria-hidden="true" />
         </a>
         <p className="mt-5 text-sm text-white/70">
-          Chưa chắc nên chọn ai?{" "}
+          Còn điều băn khoăn?{" "}
           <Link href={contactHref({ askAbout: "dịch vụ Coaching 1:1" })} className="text-yellow underline underline-offset-4 hover:text-white">
             Gửi câu hỏi cho chúng tôi
           </Link>

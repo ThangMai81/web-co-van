@@ -585,6 +585,8 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
 
   return (
     <>
+      {/* Một coach thì không có gì để tìm hay lọc; có từ hai người trở lên các ô này tự hiện lại. */}
+      {coaches.length > 1 && (<>
       <div className="mb-6 max-w-xl">
         <label htmlFor="coach-directory-search" className="sr-only">Tìm người đồng hành theo tên hoặc lĩnh vực</label>
         <div className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white px-4 text-blue shadow-sm transition focus-within:border-yellow focus-within:ring-2 focus-within:ring-yellow/40">
@@ -597,6 +599,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
         {availableFilters.map((filter) => <button key={filter} type="button" onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter} className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition ${activeFilter === filter ? "border-yellow bg-yellow text-blue" : "border-white/30 text-white hover:border-yellow hover:text-yellow"}`}>{filter}</button>)}
       </div>
       <div className={styles.resultsHeader}><p className="text-sm text-white/65" aria-live="polite">{visibleCoaches.length} hồ sơ phù hợp{activeFilter !== "Tất cả" ? " · " + activeFilter : ""}{searchQuery.trim() ? " · “" + searchQuery.trim() + "”" : ""}</p></div>
+      </>)}
 
       {visibleCoaches.length ? (
         <div ref={stageRef} className={styles.carouselStage} onFocusCapture={handleFocusCapture} onBlurCapture={handleBlurCapture}>
