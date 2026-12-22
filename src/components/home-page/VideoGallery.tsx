@@ -17,6 +17,15 @@ const LATEST_TRIP_VIDEO: GalleryVideo = {
   file: PROGRAM_VIDEOS["chinh-phuc-fansipan-thang-12-2026"],
 };
 
+/**
+ * Ảnh bìa thay cho ảnh YouTube tự chọn khi ảnh đó không dùng được.
+ * "Slogan của Sunshine": YouTube chỉ có khung đen với chữ cụt "xuất c…" hoặc hai cảnh chồng nhau,
+ * nên dùng ảnh bình minh trên đỉnh Fansipan (ảnh thật của đoàn, tháng 12/2026).
+ */
+const COVER_OVERRIDES: Readonly<Record<string, string>> = {
+  "vrbl-aYmPkM": "/images/programs/community/fansipan-t12-dinh-binh-minh-bien-may-2x1.jpg",
+};
+
 function PlayIcon({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -146,7 +155,8 @@ export function VideoGallery() {
             const tall = featured && videos.length >= 5;
             // Thẻ nổi bật rộng ~620px: dùng ảnh HD 1280×720 (16:9, không viền đen) cho nét; sddefault chỉ 640px.
             const youtubeId = v.youtubeId;
-            const hdThumb = featured && !!youtubeId && !missingHdThumbs.has(youtubeId);
+            const cover = v.file?.poster ?? (youtubeId ? COVER_OVERRIDES[youtubeId] : undefined);
+            const hdThumb = featured && !cover && !!youtubeId && !missingHdThumbs.has(youtubeId);
             return (
               <button
                 key={v._id}
@@ -167,9 +177,9 @@ export function VideoGallery() {
                   {/* Ảnh thumbnail YouTube có sẵn miễn phí theo đúng video ID, không cần tự upload riêng.
                       sddefault là ảnh 4:3 có viền đen trên/dưới (video 16:9): khung bọc cao thêm 1/3 để viền đen
                       luôn nằm ngoài vùng hiển thị — thẻ nổi bật cao hơn 16:9 nên trước đây lộ dải đen phía trên. */}
-                  <span aria-hidden="true" className={hdThumb || !youtubeId ? styles.thumbFrame : styles.letterboxCrop}>
+                  <span aria-hidden="true" className={hdThumb || cover ? styles.thumbFrame : styles.letterboxCrop}>
                     <Image
-                      src={v.file ? v.file.poster : `https://i.ytimg.com/vi/${v.youtubeId}/${hdThumb ? "maxresdefault" : "sddefault"}.jpg`}
+                      src={cover ?? `https://i.ytimg.com/vi/${v.youtubeId}/${hdThumb ? "maxresdefault" : "sddefault"}.jpg`}
                       onError={hdThumb ? () => setMissingHdThumbs((prev) => new Set(prev).add(youtubeId)) : undefined}
                       // Tên video đã là chữ trong nút: alt rỗng để máy đọc màn hình không đọc tên 2 lần.
                       alt=""
