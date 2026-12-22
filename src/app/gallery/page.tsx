@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
+import { JourneyVideos } from "@/components/gallery/JourneyVideos";
 import { PhotoAlbums } from "@/components/gallery/PhotoAlbums";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -53,12 +54,21 @@ export default function Page() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="#video"
+                    className="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-sm font-semibold text-white transition-colors hover:border-yellow hover:bg-yellow hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+                  >
+                    Video
+                  </a>
+                </li>
               </ul>
             </nav>
           </div>
         </header>
         <div className="mx-auto max-w-[var(--page-w)] px-6 pb-8">
           <PhotoAlbums albums={PHOTO_ALBUMS} />
+          <JourneyVideos />
         </div>
       </main>
       <SiteFooter />
