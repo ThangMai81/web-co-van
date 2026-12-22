@@ -20,7 +20,7 @@ const CAPTIONS: Record<string, string> = {
   "fansipan-doan-chum-tay-gallery-4x3.jpg": "Cả đoàn chụm tay tiếp sức cho nhau trước khi leo Fansipan",
   "fansipan-doan-nghi-rung-gallery-4x3.jpg": "Đoàn ngồi nghỉ trên thân cây đổ giữa rừng trên đường lên Fansipan",
   "fansipan-hoc-vien-tren-song-nui-gallery-4x3.jpg": "Một học viên chắp tay giữa sống núi mờ sương trên Fansipan",
-  "kinabalu-doan-cot-moc-dinh-gallery-4x3.jpg": "Các thành viên trong đoàn bên biển chỉ dẫn trên núi Kinabalu",
+  "kinabalu-t7-thanh-duong-trai-tim-gallery-4x3.jpg": "Cả đoàn vòng tay tạo hình trái tim trước thánh đường mái vòm xanh ở Kota Kinabalu",
   "kinabalu-doan-san-bay-gallery-4x3.jpg": "Cả đoàn mặc áo đồng phục chụp ảnh chung tại sân bay trong chuyến đi Kinabalu",
   "kinabalu-nghi-tren-da-gallery-4x3.jpg": "Thành viên đoàn ngồi nghỉ trên tảng đá lớn trên đường leo Kinabalu",
   "kinabalu-vuot-vach-da-gallery-4x3.jpg": "Thành viên đoàn giơ cao gậy leo núi trên vách đá gần đỉnh Kinabalu, phía xa là biển mây",

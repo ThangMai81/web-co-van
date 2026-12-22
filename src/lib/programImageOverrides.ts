@@ -51,7 +51,7 @@ const PROGRAM_IMAGE_OVERRIDES: Record<string, ProgramImageOverride> = {
     cover: "/images/programs/community/kinabalu-doan-dinh-cover-4x3.jpg",
     gallery: [
       "/images/programs/community/kinabalu-vuot-vach-da-gallery-4x3.jpg",
-      "/images/programs/community/kinabalu-doan-cot-moc-dinh-gallery-4x3.jpg",
+      "/images/programs/community/kinabalu-t7-thanh-duong-trai-tim-gallery-4x3.jpg",
       "/images/programs/community/kinabalu-nghi-tren-da-gallery-4x3.jpg",
       "/images/programs/community/kinabalu-doan-san-bay-gallery-4x3.jpg",
     ],

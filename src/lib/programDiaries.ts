@@ -4,6 +4,7 @@
  * biểu mẫu thông tin đoàn (chỉ đếm số người), phiếu khảo sát sau chuyến đi (chỉ số liệu tổng hợp, không trích lời ai)
  * và bảng lịch 21 buổi Zoom sau chuyến đi. Không thêm chi tiết nào ngoài các nguồn đó.
  * Chuyến tháng 8/2026: thư mục Drive "NHAT KY HANH TRINH FANSIPAN - anh da chon" (tên file ghi sẵn 6 chặng) và "fansipan ảnh (tour)".
+ * Chuyến Kinabalu tháng 7/2026: thư mục Drive "Kinabalu T7 2026 c Quỳnh Trang"; chỉ tả những gì thấy trong ảnh.
  */
 export type DiaryStat = { value: string; label: string };
 export type DiaryImage = { src: string; alt: string };
@@ -12,6 +13,7 @@ export type ProgramDiary = { intro: string; stats: DiaryStat[]; chapters: DiaryC
 
 const T12 = "/images/programs/community/fansipan-t12-";
 const T8 = "/images/programs/community/fansipan-t8-";
+const KINABALU = "/images/programs/community/kinabalu-t7-";
 
 export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
   "chinh-phuc-fansipan-thang-12-2026": {
@@ -129,6 +131,45 @@ export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
         images: [
           { src: `${T8}dinh-co-to-quoc-2x1.jpg`, alt: "Hai thành viên cầm cờ đỏ sao vàng bên chóp Fansipan trong sương mù" },
           { src: `${T8}dinh-nam-tay-2x1.jpg`, alt: "Hai thành viên nắm tay nhau trước chóp Fansipan" },
+        ],
+      },
+    ],
+  },
+  "kinabalu-gap-go-chinh-minh": {
+    intro: "Tháng 7/2026: những vách đá xám trên biển mây, tấm biển Low’s Peak và một buổi chiều thảnh thơi ở Kota Kinabalu.",
+    // Số liệu chuyến đi đã có ở khối thống kê của trang nên không lặp lại ở đây.
+    stats: [],
+    chapters: [
+      {
+        label: "Vách đá",
+        title: "Đứng trên biển mây",
+        text: "Qua khỏi rừng cây là cả một sườn đá xám trải rộng. Mây nằm thấp phía dưới, còn trước mắt là trời xanh.",
+        images: [
+          { src: `${KINABALU}da-granite-chi-tay-2x1.jpg`, alt: "Một thành viên đeo ba lô xanh giơ ngón cái trên sườn đá Kinabalu, phía dưới là biển mây" },
+        ],
+      },
+      {
+        label: "Đỉnh núi",
+        title: "Low’s Peak 4.095m",
+        text: "Bên tấm biển của Vườn quốc gia Kinabalu, mọi người tựa vào nhau chụp tấm ảnh trên điểm cao nhất của ngọn núi.",
+        images: [
+          { src: `${KINABALU}bien-dinh-lows-peak-2x1.jpg`, alt: "Năm thành viên chụp ảnh chung bên tấm biển Low’s Peak trên đỉnh Kinabalu" },
+        ],
+      },
+      {
+        label: "Hồ nước",
+        title: "Lá cờ soi bóng",
+        text: "Giữa sườn đá có một vũng nước lặng như gương. Cả nhóm căng lá cờ đỏ sao vàng và thấy chính mình trong mặt nước.",
+        images: [
+          { src: `${KINABALU}ho-nuoc-co-to-quoc-2x1.jpg`, alt: "Cả nhóm căng cờ đỏ sao vàng trên sườn đá, soi bóng xuống mặt nước" },
+        ],
+      },
+      {
+        label: "Thành phố",
+        title: "Chiều ở Kota Kinabalu",
+        text: "Rời núi, thay áo gió bằng váy áo rực rỡ, cả đoàn dạo bên thánh đường mái vòm xanh của thành phố Kota Kinabalu.",
+        images: [
+          { src: `${KINABALU}thanh-duong-giang-tay-2x1.jpg`, alt: "Cả đoàn giang tay chụp ảnh trước thánh đường mái vòm xanh ở Kota Kinabalu" },
         ],
       },
     ],

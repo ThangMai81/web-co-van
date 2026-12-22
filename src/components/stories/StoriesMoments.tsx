@@ -8,7 +8,7 @@ const COMMUNITY = "/images/programs/community/";
 /** Ảnh thật từ các chương trình; mỗi ảnh dẫn tới đúng chương trình của nó. Ảnh đầu là ô lớn. */
 const MOMENTS = [
   { file: "fansipan-t12-dinh-ca-doan-gallery-4x3.jpg", label: "Fansipan, tháng 12/2026", href: "/programs/chinh-phuc-fansipan-thang-12-2026#program-diary" },
-  { file: "kinabalu-doan-dinh-cover-4x3.jpg", label: "Kinabalu", href: "/programs/kinabalu-gap-go-chinh-minh" },
+  { file: "kinabalu-doan-dinh-cover-4x3.jpg", label: "Kinabalu, tháng 7/2026", href: "/programs/kinabalu-gap-go-chinh-minh#program-diary" },
   { file: "off-chua-lanh-doan-suoi-cover-4x3.jpg", label: "Off chữa lành", href: "/programs/off-chua-lanh-thang-6" },
   { file: "fansipan-doan-chum-tay-gallery-4x3.jpg", label: "Fansipan, tháng 8/2026", href: "/programs/chinh-phuc-fansipan-noc-nha-dong-duong#program-diary" },
   { file: "trai-he-thieu-nhi-cover-4x3.jpg", label: "Trại hè", href: "/programs/trai-he-khai-tam-2027" },
