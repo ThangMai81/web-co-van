@@ -3,6 +3,7 @@ import { Reveal } from "@/components/animation/Reveal";
 import { Quote } from "@/lib/icons";
 import { getCachedApiJson } from "@/lib/apiCache";
 import { nameInitial } from "@/lib/nameInitial";
+import { storyAnchorId } from "@/lib/storyAnchor";
 
 type Testimonial = {
   _id: string;
@@ -47,7 +48,7 @@ export async function TestimonialsCollage() {
           {testimonials.map((t, i) => (
             <Reveal key={t._id} direction="up" delay={(i % 3) * 100}>
               <Link
-                href="/stories"
+                href={`/stories#${storyAnchorId(t._id)}`}
                 className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-blue/10 bg-white p-8 shadow-lg shadow-blue/5 transition-all duration-500 hover:-translate-y-1.5 hover:border-yellow/70 hover:shadow-2xl hover:shadow-blue/15"
               >
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-yellow to-yellow/0 transition-transform duration-700 group-hover:scale-x-100" />
@@ -78,7 +79,7 @@ export async function TestimonialsCollage() {
         <Reveal direction="up" delay={300}>
           <div className="mt-14 text-center">
             <Link
-              href="/stories"
+              href="/stories#cau-chuyen"
               className="inline-block rounded-full border-2 border-blue px-8 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:bg-blue hover:text-white"
             >
               Xem tất cả câu chuyện

@@ -201,7 +201,7 @@ async function getOtherCourses(slug: string, related: RelatedCourse[]): Promise<
 const STORY_LINKS: Record<string, { href: string; label: string }> = {
   "khoa-hoc-khai-phong-ban-than": { href: "/#voices", label: "Đọc hai câu chuyện của học viên khóa này" },
 };
-const DEFAULT_STORY_LINK = { href: "/stories", label: "Đọc câu chuyện của học viên Sunshine" };
+const DEFAULT_STORY_LINK = { href: "/stories#cau-chuyen", label: "Đọc câu chuyện của học viên Sunshine" };
 
 export default async function CourseDetailPage({ slug }: { slug: string }) {
   const data = await getCourseDetail(slug);

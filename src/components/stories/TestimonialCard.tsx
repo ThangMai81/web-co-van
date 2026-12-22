@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import styles from "./Stories.module.css";
 import { nameInitial } from "@/lib/nameInitial";
+import { storyAnchorId } from "@/lib/storyAnchor";
 
 type Testimonial = {
   _id: string;
@@ -12,6 +13,11 @@ type Testimonial = {
   story?: string;
 };
 
+function subscribeHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
 export function TestimonialCard({
   testimonial,
   index,
@@ -19,13 +25,22 @@ export function TestimonialCard({
   testimonial: Testimonial;
   index: number;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const anchorId = storyAnchorId(testimonial._id);
+  // Khách bấm lời kể này ở trang chủ (…/stories#cau-chuyen-…): mở sẵn câu chuyện, khỏi bấm "Đọc thêm" lần nữa.
+  const linkedHere = useSyncExternalStore(
+    subscribeHash,
+    () => window.location.hash === `#${anchorId}`,
+    () => false,
+  );
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const expanded = toggled ?? linkedHere;
   const storyId = useId();
   const hasMore = !!testimonial.story && testimonial.story.length > 0;
 
   return (
     <div
-      className={`${styles.card} flex h-full flex-col rounded-2xl border border-white/10 p-6 sm:p-7 ${
+      id={anchorId}
+      className={`${styles.card} scroll-mt-28 flex h-full flex-col rounded-2xl border border-white/10 p-6 sm:p-7 ${
         index % 3 === 1 ? "bg-white/[0.09]" : "bg-white/5"
       } hover:bg-white/8`}
     >
@@ -53,7 +68,7 @@ export function TestimonialCard({
       {hasMore && (
         <button
           type="button"
-          onClick={() => setExpanded((v) => !v)}
+          onClick={() => setToggled(!expanded)}
           aria-expanded={expanded}
           aria-controls={storyId}
           className="-mt-2 mb-3 self-start py-2 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
