@@ -277,6 +277,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                     className="scroll-mt-40"
                   >
                     <CourseCurriculum
+                      courseTitle={course.title}
                       curriculum={detail.curriculum}
                       totalDurationLabel={detail.totalDurationLabel}
                     />

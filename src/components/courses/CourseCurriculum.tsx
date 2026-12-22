@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Chapter, Lesson } from "@/types/course";
+import { contactHref, courseAskAbout } from "@/lib/contactHref";
 import CurriculumAccordionItem from "./CurriculumAccordionItem";
 
 function formatDate(dateStr?: string) {
@@ -25,13 +27,20 @@ const readNow = () => (clientNow ??= Date.now()); // cố định trong lần t�
 const serverNow = () => null;
 
 export default function CourseCurriculum({
+  courseTitle,
   curriculum,
   totalDurationLabel,
 }: {
+  courseTitle: string;
   curriculum: Chapter[];
   totalDurationLabel?: string;
 }) {
   const now = useSyncExternalStore(noSubscribe, readNow, serverNow);
+  // Mọi buổi có ngày đều đã qua: mời khách hỏi lịch đợt tới thay vì dừng ở lịch cũ.
+  const scheduledTimes = curriculum
+    .flatMap((chapter) => chapter.lessons)
+    .flatMap((lesson) => (lesson.scheduledAt ? [new Date(lesson.scheduledAt).getTime()] : []));
+  const allSessionsPast = now !== null && scheduledTimes.length > 0 && scheduledTimes.every((time) => time < now);
   const totalLessons = curriculum.reduce((sum, c) => sum + c.lessons.length, 0);
   const onlineLessonCount = curriculum.reduce(
     (sum, chapter) =>
@@ -370,6 +379,17 @@ export default function CourseCurriculum({
             </CurriculumAccordionItem>
           );
         })}
+        {allSessionsPast && (
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 bg-yellow/10 px-5 py-3 text-sm font-medium text-blue">
+            Các buổi trên thuộc đợt học trước.
+            <Link
+              href={contactHref({ askAbout: `lịch đợt tới của ${courseAskAbout(courseTitle) ?? "khóa học"}` })}
+              className="inline-flex min-h-11 items-center font-bold underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-blue"
+            >
+              Hỏi lịch đợt tới
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );
