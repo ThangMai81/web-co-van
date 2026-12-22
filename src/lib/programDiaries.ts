@@ -13,9 +13,9 @@ const T12 = "/images/programs/community/fansipan-t12-";
 
 export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
   "chinh-phuc-fansipan-thang-12-2026": {
-    intro: "Từ tối 09/12 đến sáng 14/12/2026: những ngày cùng nhau ở Sa Pa, lên đỉnh Fansipan và trở về với nhiều câu chuyện để kể.",
+    intro: "Từ tối 09/12 đến 14/12/2026: những ngày cùng nhau ở Sa Pa, lên đỉnh Fansipan và trở về với nhiều câu chuyện để kể.",
     stats: [
-      { value: "09–14/12", label: "Năm ngày cùng nhau, khởi hành từ Hà Nội" },
+      { value: "09–14/12", label: "Khởi hành tối 09/12 từ Hà Nội" },
       { value: "64", label: "Thành viên đăng ký đoàn" },
       { value: "18/18", label: "Người trả lời khảo sát sẵn lòng giới thiệu chương trình" },
       { value: "21", label: "Buổi Zoom đồng hành sau chuyến đi" },
