@@ -463,7 +463,7 @@ export default function CourseCard({ course }: { course: CourseListItem }) {
         </div>
 
         <div className={`flex flex-1 flex-col gap-2.5 p-5 md:p-6 ${styles.cardCopy}`}>
-          <h3 className="min-h-[3.5rem] text-lg font-bold leading-snug text-blue">
+          <h3 className="sm:min-h-[3.5rem] text-lg font-bold leading-snug text-blue">
             {course.title}
           </h3>
 

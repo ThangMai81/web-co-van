@@ -55,7 +55,7 @@ export default function ProgramCard({ program }: { program: Program }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
-        <h3 className="line-clamp-2 min-h-[3.25rem] text-lg font-bold leading-snug text-blue sm:text-xl">
+        <h3 className="line-clamp-2 sm:min-h-[3.25rem] text-lg font-bold leading-snug text-blue sm:text-xl">
           {program.title}
         </h3>
 
