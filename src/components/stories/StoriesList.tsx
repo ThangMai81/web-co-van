@@ -89,6 +89,16 @@ export async function StoriesList() {
               ))}
             </div>
           )}
+
+          <p className="mt-14 text-center text-white/70">
+            Muốn xem một hành trình gần đây qua ảnh thật?{" "}
+            <Link
+              href="/programs/chinh-phuc-fansipan-thang-12-2026#program-diary"
+              className="inline-block py-1 font-semibold text-yellow underline decoration-yellow/40 underline-offset-4 transition hover:decoration-yellow"
+            >
+              Xem nhật ký chuyến Fansipan tháng 12/2026 →
+            </Link>
+          </p>
         </div>
       </section>
 
