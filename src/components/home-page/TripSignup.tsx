@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { DEPARTURE, TripCountdown } from "./TripCountdown";
@@ -26,6 +27,42 @@ export function TripEyebrow() {
 /** Tiêu đề hộp bên phải: sau ngày khởi hành không còn mời "đăng ký" chuyến đã đi. */
 export function TripSignupTitle() {
   return <>{useTripDeparted() ? "Đồng hành chuyến tiếp theo" : "Đăng ký đồng hành"}</>;
+}
+
+const TRIP_MOMENTS = [
+  { src: "/images/programs/community/fansipan-t12-dinh-le-thuong-co-2x1.jpg", alt: "Cả đoàn dự lễ thượng cờ trên đỉnh Fansipan giữa biển mây" },
+  { src: "/images/programs/community/fansipan-t12-duong-len-nam-tay-2x1.jpg", alt: "Các thành viên nắm tay nhau giơ cao trên sườn núi" },
+  { src: "/images/programs/community/fansipan-t12-lan-rung-ca-doan-2x1.jpg", alt: "Cả đoàn đeo vòng hoa hướng dương chụp ảnh chung ở Lan Rừng Retreat" },
+];
+
+/** Sau ngày khởi hành: ba ảnh thật của chuyến đi, bấm vào để xem nhật ký hành trình. */
+export function TripMoments() {
+  if (!useTripDeparted()) return null;
+  return (
+    <div className="mt-6">
+      <div className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
+        Khoảnh khắc chuyến đi
+      </div>
+      <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+        {TRIP_MOMENTS.map((m) => (
+          <li key={m.src}>
+            <Link
+              href="/programs/chinh-phuc-fansipan-thang-12-2026#program-diary"
+              className="group relative block aspect-[4/3] overflow-hidden rounded-lg ring-1 ring-white/10 transition hover:ring-yellow/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+            >
+              <Image
+                src={m.src}
+                alt={m.alt}
+                fill
+                sizes="(min-width: 1024px) 12rem, 30vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 /**

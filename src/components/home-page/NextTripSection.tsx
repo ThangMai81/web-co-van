@@ -1,5 +1,5 @@
 import { Reveal } from "../animation/Reveal";
-import { TripEyebrow, TripSignup, TripSignupTitle } from "./TripSignup";
+import { TripEyebrow, TripMoments, TripSignup, TripSignupTitle } from "./TripSignup";
 import { CalendarDays, Compass, Flag, Mountain, type LucideIcon } from "lucide-react";
 import { telHref } from "@/lib/phone";
 
@@ -56,6 +56,7 @@ export function NextTripSection() {
                     </div>
                   ))}
                 </div>
+                <TripMoments />
               </div>
             </Reveal>
 
