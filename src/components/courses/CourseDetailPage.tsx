@@ -108,7 +108,6 @@ function isRelatedCourse(value: unknown): boolean {
     typeof value.slug === "string" &&
     typeof value.format === "string" &&
     isOptionalString(value.thumbnail) &&
-    isFiniteNumber(value.price) &&
     isFiniteNumber(value.ratingAverage) &&
     isFiniteNumber(value.ratingCount) &&
     hasOptionalStringFields(value.instructor, ["name"])
@@ -125,10 +124,8 @@ function isCourseDetailResponseData(
   const validDetail =
     detail === null ||
     (isRecord(detail) &&
-      isFiniteNumber(detail.price) &&
       isFiniteNumber(detail.ratingAverage) &&
       isFiniteNumber(detail.ratingCount) &&
-      isOptionalNumber(detail.originalPrice) &&
       isOptionalString(detail.thumbnail) &&
       isOptionalString(detail.videoUrl) &&
       isOptionalString(detail.durationLabel) &&

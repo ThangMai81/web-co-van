@@ -1,5 +1,6 @@
 // Server-side helper imported only by the course and program Server Components.
 import { swrCached } from "./apiCache";
+import { stripPrices } from "./stripPrices";
 type FailureKind =
   | "network"
   | "timeout"
@@ -165,7 +166,7 @@ async function fetchDetailRouteDataUncached<T>(
       } else {
         let payload: unknown = undefined;
         try {
-          payload = await response.json();
+          payload = stripPrices(await response.json());
         } catch {
           retryableFailure = {
             kind: timedOut ? "timeout" : "non-json",

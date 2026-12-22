@@ -28,8 +28,6 @@ export interface CourseDetail {
   thumbnail?: string;
   videoUrl?: string;
   instructor?: { name: string; title?: string; avatar?: string };
-  price: number;
-  originalPrice?: number;
   durationLabel?: string;
   totalDurationLabel?: string;
   descriptionBullets: string[];
@@ -58,7 +56,6 @@ export interface RelatedCourse {
   slug: string;
   format: string;
   thumbnail?: string;
-  price: number;
   instructor?: { name: string };
   ratingAverage: number;
   ratingCount: number;
@@ -83,7 +80,6 @@ export interface CourseListItem {
   targetAudience?: string;
   thumbnail?: string;
   category?: string;
-  price: number;
   instructor?: { name: string; avatar?: string };
   ratingAverage: number;
   ratingCount: number;

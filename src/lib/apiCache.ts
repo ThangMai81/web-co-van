@@ -9,6 +9,8 @@
 // Bộ nhớ nằm trong tiến trình Node của front-end, nên sẽ trống lại khi server khởi động lại;
 // `backendWarmup` sẽ nạp sẵn các danh sách chính ngay lúc khởi động.
 
+import { stripPrices } from "./stripPrices";
+
 const FRESH_MS = 60_000;
 const MAX_ENTRIES = 300;
 const DEFAULT_TIMEOUT_MS = 45_000; // đủ cho back-end Render Free thức dậy (~1 phút) ở lần đầu
@@ -92,7 +94,7 @@ export async function fetchApiJson(
       signal: controller.signal,
     });
     if (res.status !== 200) throw new Error(`HTTP ${res.status} for ${path}`);
-    return (await res.json()) as unknown;
+    return stripPrices(await res.json());
   } finally {
     clearTimeout(timer);
   }

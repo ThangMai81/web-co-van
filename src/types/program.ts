@@ -12,7 +12,6 @@ export interface ProgramStat {
 
 export interface ProgramRegistration {
   isOpen: boolean;
-  price?: number;
   seatsTotal?: number;
   seatsTaken?: number;
   deadline?: string;
