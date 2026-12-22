@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import type { ProgramStat } from "@/types/program";
 import ProgramStats from "./ProgramStats";
 import styles from "./ProgramHighlights.module.css";
@@ -12,14 +13,24 @@ const preparationSteps = [
   "Xem lại lịch trình và địa điểm ở đầu trang để sắp xếp thời gian cho phù hợp.",
 ];
 
+// Chương trình đã diễn ra: không còn gì để "cân nhắc" hay "sắp xếp thời gian", mời khách đón lần tới.
+const pastSteps = [
+  "Xem ảnh và các điểm nổi bật để hình dung trải nghiệm.",
+  "Nghĩ xem bạn mong muốn điều gì nhất ở một chương trình như thế này.",
+  "Để lại thông tin để được báo khi có lịch mới.",
+];
+
 export default function ProgramHighlights({
   highlights,
   stats,
   contactPhone,
+  notifyHref,
 }: {
   highlights: string[];
   stats: ProgramStat[];
   contactPhone?: string;
+  /** Có giá trị khi chương trình đã diễn ra: link tới form để nhận thông báo lần tới. */
+  notifyHref?: string;
 }) {
   const hasHighlights = highlights.length > 0;
   const hasStats = stats.length > 0;
@@ -112,10 +123,10 @@ export default function ProgramHighlights({
             id="program-preparation-heading"
             className="border-l-4 border-yellow pl-4 font-editorial text-xl font-bold text-white"
           >
-            Gợi ý cân nhắc
+            {notifyHref ? "Muốn tham gia lần tới?" : "Gợi ý cân nhắc"}
           </h3>
           <ol className="relative mt-5 grid gap-5 before:absolute before:bottom-3 before:left-[0.95rem] before:top-3 before:w-px before:bg-gradient-to-b before:from-yellow before:to-yellow/10">
-            {preparationSteps.map((step, index) => (
+            {(notifyHref ? pastSteps : preparationSteps).map((step, index) => (
               <li key={step} className="relative grid grid-cols-[2rem_minmax(0,1fr)] gap-4">
                 <span
                   aria-hidden="true"
@@ -127,6 +138,15 @@ export default function ProgramHighlights({
               </li>
             ))}
           </ol>
+
+          {notifyHref && (
+            <Link
+              href={notifyHref}
+              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-yellow px-6 py-3 text-sm font-bold text-blue transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Nhận thông báo lịch mới
+            </Link>
+          )}
 
           {validContactPhone && (
             <p className="mt-6 border-t border-white/20 pt-5 text-base leading-relaxed text-white/90">

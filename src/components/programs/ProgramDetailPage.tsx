@@ -21,6 +21,7 @@ import {
   getProgramGalleryImages,
 } from "@/lib/programImageOverrides";
 import { editorialFont } from "@/lib/editorialFont";
+import { contactHref } from "@/lib/contactHref";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -215,6 +216,14 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                 highlights={highlights}
                 stats={stats}
                 contactPhone={contactPhoneForGuide}
+                notifyHref={
+                  program.status === "past"
+                    ? contactHref({
+                        concern: "chuyen_di_trai_nghiem",
+                        askAbout: `lịch mới, tương tự chương trình ${program.title}`,
+                      })
+                    : undefined
+                }
               />
             </div>
           </section>
