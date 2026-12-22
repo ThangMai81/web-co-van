@@ -253,7 +253,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
         <form
           {...viValidationProps}
           onSubmit={handleSubmit} onFocus={warmUpApi}
-          className="order-3 w-full rounded-3xl border-2 border-blue/15 bg-white p-6 shadow-xl shadow-blue/10 sm:p-10"
+          className="order-3 w-full [&_input]:scroll-mt-32 [&_textarea]:scroll-mt-32 rounded-3xl border-2 border-blue/15 bg-white p-6 shadow-xl shadow-blue/10 sm:p-10"
         >
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Field
