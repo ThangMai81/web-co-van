@@ -136,7 +136,7 @@ export default async function CoursesPage({
                   <div className="font-display text-3xl font-extrabold text-yellow">
                     {stat.value}
                   </div>
-                  <div className="mt-1 text-[11px] font-semibold uppercase leading-snug tracking-wide text-white/60 sm:text-xs">
+                  <div className="mt-1 text-[12px] font-semibold uppercase leading-snug tracking-wide text-white/60 sm:text-xs">
                     {stat.label}
                   </div>
                 </div>

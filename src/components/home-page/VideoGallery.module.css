@@ -240,7 +240,7 @@
   background: #142850;
   padding: 0.15rem 0.6rem;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #fff;
 }
@@ -261,7 +261,7 @@
   border-radius: 999px;
   background: #fece01;
   padding: 0.2rem 0.7rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;

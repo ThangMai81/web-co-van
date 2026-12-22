@@ -150,7 +150,7 @@ export function ResetPassword({ token }: { token: string }) {
 
                   <form {...viValidationProps} onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <label className="flex flex-col gap-1">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
+                      <span className="font-mono text-[12px] uppercase tracking-wider text-blue/70">
                         Mật khẩu mới
                       </span>
                       <span className="relative flex">
@@ -177,7 +177,7 @@ export function ResetPassword({ token }: { token: string }) {
                     </label>
 
                     <label className="flex flex-col gap-1">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
+                      <span className="font-mono text-[12px] uppercase tracking-wider text-blue/70">
                         Nhập lại mật khẩu
                       </span>
                       <span className="relative flex">

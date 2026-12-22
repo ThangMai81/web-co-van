@@ -71,7 +71,7 @@ export function TestimonialCard({
         <div>
           <div className="text-sm font-bold text-white">{testimonial.name}</div>
           {testimonial.role && (
-            <div className="mt-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-yellow/70">
+            <div className="mt-0.5 font-mono text-[12px] font-bold uppercase tracking-wider text-yellow/70">
               {testimonial.role}
             </div>
           )}

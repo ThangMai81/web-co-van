@@ -87,7 +87,7 @@ export default function CourseHeader({
           )}
           <span className="leading-tight">
             {detail.instructor.title && (
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-white/55">
+              <span className="block text-[12px] font-semibold uppercase tracking-wider text-white/55">
                 {detail.instructor.title}
               </span>
             )}

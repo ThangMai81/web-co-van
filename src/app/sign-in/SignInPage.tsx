@@ -312,7 +312,7 @@ export function SignIn() {
 
               <div className="mb-3 flex items-center gap-3">
                 <div className="h-px flex-1 bg-blue/15" />
-                <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
+                <span className="font-mono text-[12px] uppercase tracking-wider text-blue/70">
                   Hoặc dùng email
                 </span>
                 <div className="h-px flex-1 bg-blue/15" />
@@ -424,7 +424,7 @@ export function SignIn() {
               </p>
             </div>
 
-            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-blue/70">
+            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12px] font-medium text-blue/70">
               <li className="inline-flex items-center gap-1.5"><ShieldCheck size={13} className="text-yellow" aria-hidden="true" />Thông tin được bảo mật</li>
               <li className="inline-flex items-center gap-1.5"><Lock size={13} className="text-yellow" aria-hidden="true" />Kết nối mã hóa</li>
             </ul>
@@ -463,7 +463,7 @@ function Field({
   const errorId = `${name}-error`;
   return (
     <label className={`flex flex-col gap-1 ${className}`.trim()}>
-      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
+      <span className="font-mono text-[12px] uppercase tracking-wider text-blue/70">
         {label}
       </span>
       <span className="relative flex">
@@ -492,7 +492,7 @@ function Field({
         )}
       </span>
       {error && (
-        <span id={errorId} className="flex items-center gap-1 text-[11px] text-red-700">
+        <span id={errorId} className="flex items-center gap-1 text-[12px] text-red-700">
           <span className="flex h-3.5 w-3.5 flex-shrink-0 items-center justify-center rounded-full bg-red-500/10">
             <svg width="7" height="7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path

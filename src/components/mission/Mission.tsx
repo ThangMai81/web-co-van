@@ -35,7 +35,7 @@ export function Mission() {
           <Reveal direction="right">
             <figure className={styles.plaque}>
               <span aria-hidden="true" className={styles.plaqueCorner} />
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[.22em] text-yellow">
+              <p className="font-mono text-[12px] font-bold uppercase tracking-[.22em] text-yellow">
                 Tiêu chí của chúng tôi
               </p>
               <div className="mt-4 flex items-end gap-4">

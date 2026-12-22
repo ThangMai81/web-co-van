@@ -100,7 +100,7 @@ export function VideoDemo() {
                     <beat.icon size={22} strokeWidth={1.8} aria-hidden="true" />
                   </span>
                   <div>
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-yellow/80">
+                    <div className="font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-yellow/80">
                       Nhịp 0{i + 1}
                     </div>
                     <h3 className="mt-1 font-display text-xl font-bold">{beat.title}</h3>

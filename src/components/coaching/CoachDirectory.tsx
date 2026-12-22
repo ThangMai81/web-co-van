@@ -652,7 +652,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
                       </div>
                       <div className={styles.portraitCopy}>
                         <span className={`${styles.portraitName} font-sans text-2xl font-bold text-blue`}>{coach.name}</span>
-                        <span className={`${styles.portraitDetail} text-[10px] font-bold uppercase tracking-[0.16em] text-blue/70`}>
+                        <span className={`${styles.portraitDetail} text-[12px] font-bold uppercase tracking-[0.16em] text-blue/70`}>
                           {coach.focusAreas.length > 1
                             ? coach.focusAreas.slice(0, 2).join(" · ")
                             : [coach.focusAreas[0], coach.title].filter(Boolean).join(" · ")}
@@ -684,7 +684,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
               data-direction={profileDirection > 0 ? "next" : "previous"}
             >
               <div className={styles.detailsIdentity}>
-                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue/70">{currentCoach.title}</div>
+                <div className="text-[12px] font-bold uppercase tracking-[0.16em] text-blue/70">{currentCoach.title}</div>
                 <h3 className={`mt-2 font-display text-2xl font-bold text-blue ${styles.detailsName}`}>{currentCoach.name}</h3>
                 {currentCoach.isDemo && <p className={styles.detailsDemo}>Hồ sơ demo</p>}
               </div>
@@ -699,7 +699,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
                 )}
               </div>
               <div className={styles.detailsFooter}>
-                {currentCoach.focusAreas.length > 0 && <ul className={styles.detailsFocusAreas} aria-label="Lĩnh vực đồng hành">{currentCoach.focusAreas.map((area) => <li key={area} className="rounded-full bg-blue/5 px-3 py-1 text-[10px] font-semibold text-blue/75">{area}</li>)}</ul>}
+                {currentCoach.focusAreas.length > 0 && <ul className={styles.detailsFocusAreas} aria-label="Lĩnh vực đồng hành">{currentCoach.focusAreas.map((area) => <li key={area} className="rounded-full bg-blue/5 px-3 py-1 text-[12px] font-semibold text-blue/75">{area}</li>)}</ul>}
                 <Link ref={profileLinkRef} href={`/coaching/${currentCoach.slug}`} className={`inline-flex min-h-11 items-center gap-3 rounded-full border border-yellow bg-blue px-5 py-3 text-sm font-bold text-yellow transition hover:brightness-95 ${styles.detailsAction}`}>Xem hồ sơ <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
             </div>

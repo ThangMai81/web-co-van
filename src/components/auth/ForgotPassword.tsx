@@ -180,7 +180,7 @@ export function ForgotPassword() {
 
                   <form {...viValidationProps} onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <label className="flex flex-col gap-1">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-blue/70">
+                      <span className="font-mono text-[12px] uppercase tracking-wider text-blue/70">
                         Email
                       </span>
                       <input

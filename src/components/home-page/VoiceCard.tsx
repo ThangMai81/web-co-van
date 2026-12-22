@@ -54,7 +54,7 @@ export function VoiceCard({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-blue/90 via-blue/10 to-transparent" />
           <div className="absolute inset-x-5 bottom-4">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-yellow">
+            <div className="font-mono text-[12px] font-bold uppercase tracking-widest text-yellow">
               Người chia sẻ
             </div>
             <div className="font-display text-xl font-bold text-white">

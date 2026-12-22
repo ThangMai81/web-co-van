@@ -93,7 +93,7 @@ export function Founder() {
                 “Bạn đến với cuộc đời này bạn là một mặt trời, và cuộc đời cần bạn và nguồn ánh
                 sáng chỉ riêng bạn mới có mà thôi.”
               </blockquote>
-              <figcaption className="mt-3 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-yellow">
+              <figcaption className="mt-3 font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-yellow">
                 — Shining Coach Yến Lê
               </figcaption>
             </figure>

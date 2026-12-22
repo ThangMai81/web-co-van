@@ -33,7 +33,7 @@ function Unit({ value, label }: { value: number; label: string }) {
           {text}
         </span>
       </div>
-      <span className="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
+      <span className="mt-1.5 font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-white/55">
         {label}
       </span>
     </div>

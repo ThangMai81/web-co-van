@@ -40,7 +40,7 @@ export function TripMoments() {
   if (!useTripDeparted()) return null;
   return (
     <div className="mt-6">
-      <div className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
+      <div className="mb-3 font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-white/60">
         Khoảnh khắc chuyến đi
       </div>
       <ul className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -110,7 +110,7 @@ export function TripSignup() {
   return (
     <>
       <div className="mb-5">
-        <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
+        <div className="mb-2 font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-white/60">
           Còn lại đến ngày khởi hành
         </div>
         <TripCountdown />

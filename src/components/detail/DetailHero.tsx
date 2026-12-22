@@ -129,7 +129,7 @@ export function MetaStrip({ items, className = "" }: { items: MetaItem[]; classN
             .filter(Boolean)
             .join(" ")}
         >
-            <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-white/55">
+            <dt className="font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-white/55">
               <span className="absolute left-5 top-4 mt-0.5 grid h-9 w-9 place-items-center rounded-full bg-yellow/15 text-yellow ring-1 ring-yellow/30">
                 {item.icon}
               </span>

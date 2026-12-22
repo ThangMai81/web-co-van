@@ -501,7 +501,7 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue">
+      <span className="font-mono text-[12px] font-bold uppercase tracking-wider text-blue">
         {label}
       </span>
       <input

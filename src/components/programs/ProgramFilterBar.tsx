@@ -29,7 +29,7 @@ export default function ProgramFilterBar({
     <div className="flex min-w-0 flex-col gap-4 xl:flex-row xl:flex-wrap xl:items-end xl:justify-between">
       <div className="grid min-w-0 gap-3 md:grid-cols-2 xl:flex xl:flex-wrap">
         <div className="grid min-w-0 gap-1.5">
-          <span id="program-filter-category-label" className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-blue/70">Loại chương trình</span>
+          <span id="program-filter-category-label" className="px-1 text-[12px] font-bold uppercase tracking-[0.14em] text-blue/70">Loại chương trình</span>
           {/* role=group + nhãn: khi Tab qua "Tất cả", "Leo núi"… máy đọc màn hình biết đang ở nhóm lọc nào. */}
           <div role="group" aria-labelledby="program-filter-category-label" className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-yellow/40 bg-yellow/[0.08] p-1">
           <CategoryPill
@@ -50,7 +50,7 @@ export default function ProgramFilterBar({
         </div>
 
         <div className="grid min-w-0 gap-1.5">
-          <span id="program-filter-status-label" className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-blue/70">Thời gian</span>
+          <span id="program-filter-status-label" className="px-1 text-[12px] font-bold uppercase tracking-[0.14em] text-blue/70">Thời gian</span>
           <div role="group" aria-labelledby="program-filter-status-label" className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-blue/15 bg-blue/[0.04] p-1">
           <StatusPill
             href={buildHref(activeCategory, undefined, activeSort)}

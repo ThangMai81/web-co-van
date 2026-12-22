@@ -153,7 +153,7 @@ export function AboutSection() {
             <span aria-hidden="true" className={styles.sunHalo} />
             <span aria-hidden="true" className={styles.sunRays} />
             <div>
-              <div className="mb-6 flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-yellow">
+              <div className="mb-6 flex items-center gap-3 font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-yellow">
                 <span className="h-px w-5 bg-yellow" />
                 Hồ sơ doanh nghiệp
               </div>
@@ -169,7 +169,7 @@ export function AboutSection() {
               <h3 className="font-display text-xl font-bold leading-snug text-white sm:text-2xl">
                 Công ty TNHH Mặt Trời Tỏa Sáng The Sunshine
               </h3>
-              <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-yellow">
+              <p className="mt-2 font-mono text-[12px] font-bold uppercase tracking-[0.15em] text-yellow">
                 Giá trị tạo nên thương hiệu
               </p>
             </div>
@@ -196,7 +196,7 @@ export function AboutSection() {
                 } ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
                 style={{ transitionDelay: `${420 + index * 60}ms` }}
               >
-                  <dt className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue/70">
+                  <dt className="font-mono text-[12px] font-bold uppercase tracking-wider text-blue/70">
                     <span className="absolute left-6 top-5 mt-0.5 grid h-10 w-10 place-items-center rounded-xl bg-blue/5 text-blue transition-colors duration-500 group-hover:bg-yellow group-hover:text-blue sm:left-7">
                       <item.icon size={18} strokeWidth={1.8} aria-hidden="true" />
                     </span>
