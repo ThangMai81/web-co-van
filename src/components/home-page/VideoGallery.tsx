@@ -108,14 +108,14 @@ export function VideoGallery() {
   }, [videos.length]);
 
   if (loadedVideos === null) {
-    // Giữ chỗ gần bằng chiều cao thật (đo prod 20/12, 6 video: ~1.340px điện thoại, ~1.090px 768, ~1.030px 1024,
+    // Giữ chỗ gần bằng chiều cao thật (đo 22/12, 7 video: ~1.320px điện thoại, ~1.390px 640, ~1.330px 768, ~1.035px 1024,
     // ~1.175px từ 1280) để phần bên dưới không bị đẩy xuống ~850px khi danh sách về. Đặt thấp hơn một chút:
     // ít video hơn thì trang chỉ co lại nhẹ.
     return (
       <section
         id="videos"
         aria-busy="true"
-        className="min-h-[1250px] bg-blue/5 py-28 sm:min-h-[1080px] md:min-h-[1030px] lg:min-h-[980px] xl:min-h-[1100px]"
+        className="min-h-[1250px] bg-blue/5 py-28 sm:min-h-[1360px] md:min-h-[1300px] lg:min-h-[980px] xl:min-h-[1100px]"
       />
     );
   }
@@ -185,10 +185,10 @@ export function VideoGallery() {
                       alt=""
                       fill
                       // Khớp bố cục thật: điện thoại 2 cột (chỉ thẻ nổi bật và thẻ toàn hàng trải hết bề ngang),
-                      // 640–1023px mỗi thẻ 1/2, từ 1024px thẻ nổi bật 1/2, thẻ toàn hàng 4/4, còn lại 1/4.
+                      // 640–1023px mỗi thẻ 1/2 (thẻ nổi bật trải cả hàng khi số video lẻ), từ 1024px thẻ nổi bật 1/2, thẻ toàn hàng 4/4, còn lại 1/4.
                       sizes={
                         featured
-                          ? "(min-width: 640px) 50vw, 100vw"
+                          ? `(min-width: 1024px) 50vw, ${videos.length % 2 === 1 ? "100vw" : "(min-width: 640px) 50vw, 100vw"}`
                           : span === 4
                             ? "(min-width: 1024px) 100vw, (min-width: 640px) 50vw, 100vw"
                             : "(min-width: 1024px) 25vw, 50vw"

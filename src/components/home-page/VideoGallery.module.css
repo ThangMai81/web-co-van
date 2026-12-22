@@ -47,6 +47,13 @@
   }
 }
 
+/* Máy tính bảng, số video lẻ: thẻ nổi bật trải cả hàng để không còn một video lẻ loi ở cuối */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .featured:nth-last-child(odd) {
+    grid-column: span 2;
+  }
+}
+
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

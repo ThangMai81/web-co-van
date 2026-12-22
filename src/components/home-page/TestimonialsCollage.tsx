@@ -46,7 +46,13 @@ export async function TestimonialsCollage() {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t, i) => (
-            <Reveal key={t._id} direction="up" delay={(i % 3) * 100}>
+            <Reveal
+              key={t._id}
+              direction="up"
+              delay={(i % 3) * 100}
+              // Máy tính bảng xếp 2 cột: thẻ lẻ cuối cùng trải cả hàng.
+              className={i === testimonials.length - 1 && i % 2 === 0 ? "sm:col-span-2 lg:col-span-1" : ""}
+            >
               <Link
                 href={`/stories#${storyAnchorId(t._id)}`}
                 className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-blue/10 bg-white p-8 shadow-lg shadow-blue/5 transition-all duration-500 hover:-translate-y-1.5 hover:border-yellow/70 hover:shadow-2xl hover:shadow-blue/15"
