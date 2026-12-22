@@ -169,10 +169,10 @@ export default function ProgramHighlights({
           )}
 
           {validContactPhone && (
-            <p className="mt-6 border-t border-white/20 pt-5 text-base leading-relaxed text-white/90">
+            <p className="-mb-3 mt-6 border-t border-white/20 pt-2 text-base leading-relaxed text-white/90">
               <a
                 href={telHref(validContactPhone)}
-                className="underline decoration-yellow underline-offset-4 hover:text-yellow focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-block py-3 underline decoration-yellow underline-offset-4 hover:text-yellow focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {notifyHref ? "Còn câu hỏi? Gọi" : "Gọi hỏi"} Sunshine Center: <span className="whitespace-nowrap font-bold">{formatPhone(validContactPhone)}</span>
               </a>
