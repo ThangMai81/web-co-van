@@ -10,6 +10,7 @@ import CourseCategoryIcon from "./CourseCategoryIcon";
 import type { Course, CourseDetail } from "@/types/course";
 import enter from "./CourseHeaderEntrance.module.css";
 import { formatLabel } from "@/lib/formatLabel";
+import { DashTitle } from "@/components/detail/DashTitle";
 
 export default function CourseHeader({
   course,
@@ -52,7 +53,7 @@ export default function CourseHeader({
       <h1
         className={`font-editorial text-4xl font-bold leading-[1.08] tracking-[-0.01em] text-white sm:text-5xl lg:text-[3.4rem] ${enter.enterItem} ${enter.enterTitle}`}
       >
-        {course.title}
+        <DashTitle>{course.title}</DashTitle>
       </h1>
       {course.slogan && (
         <p

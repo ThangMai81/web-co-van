@@ -16,6 +16,7 @@ import styles from "./ProgramHero.module.css";
 import enter from "./ProgramHeroEntrance.module.css";
 import Image from "next/image";
 import type { Program } from "@/types/program";
+import { DashTitle } from "@/components/detail/DashTitle";
 
 export default function ProgramHero({
   program,
@@ -91,7 +92,7 @@ export default function ProgramHero({
 
             <div className={`${enter.enterItem} ${enter.enterTitle}`}>
               <h1 className="font-editorial text-4xl font-bold leading-[1.08] tracking-[-0.01em] text-white sm:text-5xl lg:text-6xl">
-                {program.title}
+                <DashTitle>{program.title}</DashTitle>
               </h1>
               {program.theme && (
                 <p className="mt-4 max-w-[34ch] font-editorial text-xl italic leading-snug text-yellow sm:text-2xl">
