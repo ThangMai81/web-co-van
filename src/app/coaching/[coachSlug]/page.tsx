@@ -28,6 +28,13 @@ const SESSION_BASICS = [
   { icon: MapPin, title: "Trực tiếp hoặc trực tuyến", desc: "Gặp tại Đà Nẵng hoặc gọi video trực tuyến." },
 ];
 
+/** "Lê Thị Kim Yến" → "cô Yến" khi chính lời giới thiệu gọi như vậy ("Cô Yến cùng bạn…"); nếu không thì chỉ lấy tên. */
+function coachShortName(name: string, bio: string) {
+  const given = name.trim().split(/\s+/).at(-1) ?? name;
+  const honorific = ["cô", "thầy"].find((word) => bio.toLowerCase().includes(`${word} ${given.toLowerCase()}`));
+  return honorific ? `${honorific} ${given}` : given;
+}
+
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export async function generateMetadata({
@@ -52,6 +59,7 @@ export default async function CoachProfilePage({
   const { coachSlug } = await params;
   const coach = await getCoach(coachSlug);
   if (!coach) notFound();
+  const shortName = coachShortName(coach.name, coach.bio);
   // Chỉ mời "Xem các coach khác" khi thật sự có người khác; nếu không, khách bấm vào lại gặp đúng coach này.
   const hasOtherCoaches = (await getCoaches()).some((other) => other.slug !== coachSlug);
   const hasKineticCoachName = coachSlug === "le-thi-kim-yen";
@@ -177,7 +185,7 @@ export default async function CoachProfilePage({
               <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Hành trình của người đồng hành</p>
               <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-blue md:text-5xl">
                 <span className="mr-1 inline-block align-[-.08em] font-serif text-7xl italic text-[#8a6300] md:text-8xl">C</span>
-                âu chuyện của {coach.name.split(" ").slice(-1)[0]}
+                âu chuyện của {shortName}
               </h2>
               {coach.detailsNeedConfirmation && (
                 <p className="mt-5 inline-flex rounded-full border border-yellow/70 bg-yellow/15 px-4 py-2 text-xs font-semibold text-blue">
@@ -235,7 +243,7 @@ export default async function CoachProfilePage({
           <div className="mx-auto max-w-[var(--page-w)]">
             <div data-cd-reveal className={`${m.reveal} mb-10 max-w-3xl`}>
               <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Thông tin phiên khai vấn</p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-blue md:text-5xl">Một phiên cùng {coach.name.split(" ").slice(-1)[0]}</h2>
+              <h2 className="mt-3 font-display text-3xl font-bold text-blue md:text-5xl">Một phiên cùng {shortName}</h2>
               <p className="mt-4 leading-7 text-blue/70">{coach.isDemo || coach.detailsNeedConfirmation ? "Phí và thời gian được hiển thị trước để bạn chủ động sắp xếp. Các hồ sơ minh họa cần được Sunshine Center xác nhận trước khi nhận đăng ký thật." : "Phí và khung giờ dưới đây giúp bạn chủ động sắp xếp. Sau khi bạn gửi yêu cầu, Sunshine Center sẽ gọi lại để chốt lịch phù hợp."}</p>
             </div>
 
