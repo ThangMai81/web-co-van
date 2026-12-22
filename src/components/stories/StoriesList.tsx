@@ -3,6 +3,7 @@ import { Reveal } from "@/components/animation/Reveal";
 import { TestimonialCard } from "./TestimonialCard";
 import { StoriesHero } from "./StoriesHero";
 import { StoriesJourney } from "./StoriesJourney";
+import { StoriesMoments } from "./StoriesMoments";
 import styles from "./Stories.module.css";
 import { getCachedApiJson } from "@/lib/apiCache";
 
@@ -89,18 +90,10 @@ export async function StoriesList() {
               ))}
             </div>
           )}
-
-          <p className="mt-14 text-center text-white/70">
-            Muốn xem một hành trình gần đây qua ảnh thật?{" "}
-            <Link
-              href="/programs/chinh-phuc-fansipan-thang-12-2026#program-diary"
-              className="inline-block py-1 font-semibold text-yellow underline decoration-yellow/40 underline-offset-4 transition hover:decoration-yellow"
-            >
-              Xem nhật ký chuyến Fansipan tháng 12/2026 →
-            </Link>
-          </p>
         </div>
       </section>
+
+      <StoriesMoments />
 
       {/* Kết */}
       <section className={`${styles.ctaBand} bg-yellow px-6 py-16 md:py-20`}>
