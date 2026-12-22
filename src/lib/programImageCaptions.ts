@@ -13,7 +13,7 @@ const CAPTIONS: Record<string, string> = {
   "fansipan-t12-thac-tinh-yeu-cover-4x3.jpg": "Cả nhóm mặc trang phục dân tộc chụp ảnh trước thác Tình Yêu, Sa Pa",
   "fansipan-t12-thac-tinh-yeu-card-2x1.jpg": "Cả nhóm mặc trang phục dân tộc chụp ảnh trước thác Tình Yêu, Sa Pa",
   "fansipan-t12-cat-cat-bac-thang-gallery-4x3.jpg": "Các học viên trong trang phục dân tộc ngồi cười nói trên bậc thang gỗ ở bản Cát Cát",
-  "fansipan-t12-suoi-cat-cat-gallery-4x3.jpg": "Một học viên mặc váy dân tộc đỏ đứng trên đá bên dòng suối bản Cát Cát",
+  "fansipan-t12-dinh-ca-doan-gallery-4x3.jpg": "Cả đoàn đứng nghiêm dự lễ thượng cờ trên đỉnh Fansipan, phía sau là biển mây",
   "fansipan-t12-gala-san-khau-gallery-4x3.jpg": "Các thành viên vẫy tay chào trên sân khấu đêm Gala Fansipan",
   "fansipan-t12-gala-banh-kem-gallery-4x3.jpg": "Cả nhóm cầm hoa, cười rạng rỡ quanh chiếc bánh kem trong đêm Gala Fansipan",
   "fansipan-coach-yen-gallery-4x3.jpg": "Coach Yến tạo hình trái tim giữa núi rừng trên hành trình chinh phục Fansipan",
