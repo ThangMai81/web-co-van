@@ -197,6 +197,12 @@ async function getOtherCourses(slug: string, related: RelatedCourse[]): Promise<
   }
 }
 
+/** Khóa có lời kể của chính học viên khóa đó (trang chủ, khối "Từ những người đã đi cùng") thì dẫn thẳng tới. */
+const STORY_LINKS: Record<string, { href: string; label: string }> = {
+  "khoa-hoc-khai-phong-ban-than": { href: "/#voices", label: "Đọc hai câu chuyện của học viên khóa này" },
+};
+const DEFAULT_STORY_LINK = { href: "/stories", label: "Đọc câu chuyện của học viên Sunshine" };
+
 export default async function CourseDetailPage({ slug }: { slug: string }) {
   const data = await getCourseDetail(slug);
   if (!data) notFound();
@@ -359,6 +365,7 @@ export default async function CourseDetailPage({ slug }: { slug: string }) {
                   ratingCount={detail?.ratingCount ?? 0}
                   breakdown={ratingBreakdown}
                   reviews={reviews}
+                  storyLink={STORY_LINKS[course.slug] ?? DEFAULT_STORY_LINK}
                 />
               </div>
 

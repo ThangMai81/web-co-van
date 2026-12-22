@@ -20,6 +20,12 @@ function formatDate(dateStr?: string) {
   });
 }
 
+/** Tên buổi nhập kiểu "BUỔI 1" → "Buổi 1" (không thành "Bài giảng 1: BUỔI 1"); tên có nội dung thì giữ nguyên. */
+function lessonLabel(title: string, index: number) {
+  const session = /^buổi\s*(\d+)$/i.exec(title.normalize("NFC").trim());
+  return session ? `Buổi ${session[1]}` : `Bài giảng ${index + 1}: ${title}`;
+}
+
 // "Bây giờ" chỉ đọc ở trình duyệt (server trả null) → không lệch HTML lúc hydrate; đủ chính xác theo lần tải trang.
 const noSubscribe = () => () => {};
 let clientNow: number | undefined;
@@ -357,7 +363,7 @@ export default function CourseCurriculum({
                       className="flex flex-wrap items-center gap-3 px-5 py-3"
                     >
                       <span className="font-bold text-blue">
-                        Bài giảng {lessonIndex + 1}: {lesson.title}
+                        {lessonLabel(lesson.title, lessonIndex)}
                       </span>
                       <span className="rounded-full bg-blue px-2 py-0.5 text-xs font-bold text-white">
                         {lesson.format === "online" ? "Trực tuyến" : "Trực tiếp"}

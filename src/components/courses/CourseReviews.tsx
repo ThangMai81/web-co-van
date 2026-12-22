@@ -20,12 +20,15 @@ export default function CourseReviews({
   ratingCount,
   breakdown,
   reviews,
+  storyLink,
 }: {
   courseId: string;
   ratingAverage: number;
   ratingCount: number;
   breakdown: RatingBreakdownItem[];
   reviews: Review[];
+  /** Lời kể của học viên, hiện khi khóa chưa có đánh giá. */
+  storyLink: { href: string; label: string };
 }) {
   const [localReviews, setLocalReviews] = useState(reviews);
   const [rating, setRating] = useState(5);
@@ -114,6 +117,13 @@ export default function CourseReviews({
             <p className="mt-0.5 text-sm text-blue/70">
               Nếu bạn đã tham gia, hãy chia sẻ cảm nhận để giúp người đến sau.
             </p>
+            {/* Chưa có đánh giá nhưng đã có lời kể thật của học viên: dẫn khách tới đó. */}
+            <Link
+              href={storyLink.href}
+              className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-blue underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-blue"
+            >
+              {storyLink.label}&nbsp;→
+            </Link>
           </div>
         </div>
       )}
