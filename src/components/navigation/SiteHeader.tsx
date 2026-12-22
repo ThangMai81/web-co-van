@@ -124,7 +124,7 @@ export function SiteHeader() {
           scrolled ? "shadow-[0_2px_20px_rgba(20,40,80,0.08)]" : ""
         }`}
       >
-        <div className="mx-auto flex max-w-[var(--page-w)] items-center justify-between px-6 py-4 max-[359px]:px-4">
+        <div className="mx-auto flex max-w-[var(--page-w)] items-center justify-between px-6 py-4 max-md:py-[16px] max-[359px]:px-4">
           <Link href="/" aria-label="Sunshine Center — Trang chủ" className="flex items-center gap-3 max-[359px]:gap-2">
             <Image
               src="/images/Sunshine_brand_without_slogan.png"
@@ -134,7 +134,8 @@ export function SiteHeader() {
               loading="eager"
             />
             <div className="leading-tight">
-              <div className="whitespace-nowrap font-display text-lg font-bold text-blue-900 max-[359px]:text-base">
+              {/* Chặn theo bề rộng màn hình: khách đặt cỡ chữ máy to thì tên không đè lên nút menu. */}
+              <div className="whitespace-nowrap font-display text-[length:min(var(--text-lg),5.4vw)]/[var(--text-lg--line-height)] font-bold text-blue-900 max-[359px]:text-[length:min(var(--text-base),5.4vw)]/[var(--text-base--line-height)]">
                 SUNSHINE CENTER
               </div>
               <div lang="en" className="font-mono text-[10px] uppercase tracking-widest text-yellow-400 text-center">

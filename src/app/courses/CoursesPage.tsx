@@ -100,7 +100,7 @@ export default async function CoursesPage({
           Khóa học
         </div>
         <HeroLineMaskReveal>
-          <h1 className="max-w-[20ch] font-display text-4xl font-bold text-white sm:text-5xl">
+          <h1 className="max-w-[20ch] font-display text-[min(2.25rem,11vw)]/[1.11] font-bold text-white sm:text-5xl">
             {/* &nbsp; giữ liền "cùng bạn" và "từng bước một" khi xuống dòng. */}
             Đồng hành cùng&nbsp;bạn, từng&nbsp;bước&nbsp;một
           </h1>
