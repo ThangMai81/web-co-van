@@ -54,9 +54,11 @@ export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
       {
         label: "Chặng 4",
         title: "Chia sẻ và nhận chứng nhận",
-        text: "Tại Lan Rừng Retreat, mọi người ngồi lại kể câu chuyện của mình sau hành trình và nhận giấy chứng nhận chinh phục Fansipan.",
+        text: "Tại Lan Rừng Retreat, mọi người ngồi lại kể câu chuyện của mình sau hành trình và nhận giấy chứng nhận chinh phục Fansipan. Ngoài ban công, nắng lên và mây còn vương trên sườn núi.",
         images: [{ src: `${T12}chung-nhan-trao-tay-2x1.jpg`, alt: "Thành viên đeo vòng hoa hướng dương nhận giấy chứng nhận chinh phục Fansipan tận tay" },
           { src: `${T12}lan-rung-ca-doan-2x1.jpg`, alt: "Cả đoàn đeo vòng hoa hướng dương chụp ảnh chung trước màn hình chúc mừng ở Lan Rừng Retreat" },
+          { src: `${T12}chung-nhan-gio-cao-2x1.jpg`, alt: "Các thành viên giơ cao giấy chứng nhận, reo vui trên sân khấu Lan Rừng Retreat" },
+          { src: `${T12}ban-cong-may-2x1.jpg`, alt: "Chín thành viên vẫy tay trên ban công nhìn ra núi và mây dưới trời xanh" },
         ],
       },
       {
