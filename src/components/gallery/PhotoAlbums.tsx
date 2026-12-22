@@ -62,8 +62,8 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
                 style={
                   {
                     "--ratio": photo.ratio,
-                    "--tablet": widths[albumIndex].tablet[index],
-                    "--desktop": widths[albumIndex].desktop[index],
+                    "--tablet": widths[albumIndex].tablet[index].width,
+                    "--desktop": widths[albumIndex].desktop[index].width,
                     aspectRatio: photo.ratio,
                   } as CSSProperties
                 }
@@ -85,7 +85,13 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes={`(min-width: 1024px) 36rem, (min-width: 640px) 50vw, ${index === 0 || (index === album.photos.length - 1 && index % 2 === 1) ? "95vw" : "50vw"}`}
+                    // Đúng phần bề ngang ảnh chiếm trong hàng (khung trang tối đa 90rem) để không tải ảnh to gấp đôi cần thiết.
+                    sizes={[
+                      `(min-width: 1440px) ${Math.ceil(widths[albumIndex].desktop[index].share * 87)}rem`,
+                      `(min-width: 1024px) ${Math.ceil(widths[albumIndex].desktop[index].share * 96)}vw`,
+                      `(min-width: 640px) ${Math.ceil(widths[albumIndex].tablet[index].share * 96)}vw`,
+                      index === 0 || (index === album.photos.length - 1 && index % 2 === 1) ? "95vw" : "50vw",
+                    ].join(", ")}
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </button>

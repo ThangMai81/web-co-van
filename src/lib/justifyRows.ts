@@ -1,9 +1,9 @@
 /**
  * Chia ảnh thành các hàng kín bề ngang, giữ nguyên tỉ lệ từng ảnh và thứ tự ảnh. `target` là tổng tỉ lệ
  * (rộng/cao) mong muốn mỗi hàng: càng lớn thì hàng càng thấp. Chọn cách chia có các hàng đều nhau nhất, nên không
- * còn một ảnh lẻ nhỏ ở cuối. Trả về bề rộng CSS cho từng ảnh.
+ * còn một ảnh lẻ nhỏ ở cuối. Trả về cho từng ảnh: `width` là bề rộng CSS, `share` là phần bề ngang hàng (0–1).
  */
-export function justifyRows(ratios: number[], target: number, gap: string): string[] {
+export function justifyRows(ratios: number[], target: number, gap: string): { width: string; share: number }[] {
   const count = ratios.length;
   // best[i]: chi phí thấp nhất để xếp i ảnh đầu; from[i]: ảnh mở đầu hàng cuối trong cách xếp đó.
   const best = [0, ...ratios.map(() => Infinity)];
@@ -20,13 +20,14 @@ export function justifyRows(ratios: number[], target: number, gap: string): stri
     }
   }
 
-  const widths = new Array<string>(count);
+  const widths = new Array<{ width: string; share: number }>(count);
   for (let end = count; end > 0; end = from[end]) {
     const start = from[end];
     const sum = ratios.slice(start, end).reduce((total, ratio) => total + ratio, 0);
     for (let i = start; i < end; i += 1) {
+      const share = ratios[i] / sum;
       // Bớt 0.5px để sai số làm tròn không đẩy ảnh cuối hàng xuống dòng; flex-grow lấp lại phần này.
-      widths[i] = `calc((100% - ${end - start - 1} * ${gap}) * ${(ratios[i] / sum).toFixed(5)} - 0.5px)`;
+      widths[i] = { width: `calc((100% - ${end - start - 1} * ${gap}) * ${share.toFixed(5)} - 0.5px)`, share };
     }
   }
   return widths;
