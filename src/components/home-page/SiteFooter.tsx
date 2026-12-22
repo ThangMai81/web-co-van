@@ -28,7 +28,7 @@ const ADDRESS =
 
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden border-t-4 border-yellow bg-blue text-white">
+    <footer className="relative isolate overflow-clip border-t-4 border-yellow bg-blue text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-yellow/10 blur-3xl" />
 
       {/* Dải kêu gọi */}

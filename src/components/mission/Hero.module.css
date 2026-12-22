@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   padding: 88px 24px 48px;
   background: var(--color-blue);
   isolation: isolate;

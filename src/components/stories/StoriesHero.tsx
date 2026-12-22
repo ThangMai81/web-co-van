@@ -11,7 +11,7 @@ export function StoriesHero({ count }: { count: number }) {
   const words = HEADLINE.split(" ");
 
   return (
-    <section className="relative isolate overflow-hidden bg-blue px-6 pb-24 pt-[88px] md:pt-[128px] lg:pt-[120px]">
+    <section className="relative isolate overflow-clip bg-blue px-6 pb-24 pt-[88px] md:pt-[128px] lg:pt-[120px]">
       <div aria-hidden="true" className={styles.heroRays} />
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-yellow/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-yellow/8 blur-2xl" />

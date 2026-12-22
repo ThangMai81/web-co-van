@@ -184,7 +184,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                     aria-labelledby="program-description-heading"
                     className="mt-8 scroll-mt-40"
                   >
-                    <div className="relative overflow-hidden rounded-[2rem] bg-white px-7 py-9 shadow-[0_30px_60px_-40px_rgb(20_40_80/0.45)] ring-1 ring-blue/5 md:px-12 md:py-12">
+                    <div className="relative overflow-clip rounded-[2rem] bg-white px-7 py-9 shadow-[0_30px_60px_-40px_rgb(20_40_80/0.45)] ring-1 ring-blue/5 md:px-12 md:py-12">
                       <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-yellow/15 blur-2xl" />
                       <span aria-hidden="true" className="pointer-events-none absolute right-8 top-2 select-none font-editorial text-[9rem] font-bold leading-none text-yellow/25 md:right-12 md:text-[11rem]">
                         &ldquo;
@@ -209,7 +209,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
         )}
 
         {hasStructuredContent && (
-          <section className="relative isolate overflow-hidden bg-blue text-white">
+          <section className="relative isolate overflow-clip bg-blue text-white">
             <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-yellow/10 blur-3xl" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(90deg,transparent_40%,#000)]" />
             <div

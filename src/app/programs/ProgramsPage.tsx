@@ -91,7 +91,7 @@ export default async function ProgramsPage({
       <main className="min-h-svh bg-white">
       {isLoaded && <JsonLd data={jsonLd} />}
 
-      <header className="relative overflow-hidden bg-blue pb-12 pt-[88px] sm:pb-14">
+      <header className="relative overflow-clip bg-blue pb-12 pt-[88px] sm:pb-14">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-yellow/20 blur-3xl" />
         {isLoaded && <ProgramJourneyCurve items={journeyPrograms} />}
         <div

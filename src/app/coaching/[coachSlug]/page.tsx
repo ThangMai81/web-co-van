@@ -91,7 +91,7 @@ export default async function CoachProfilePage({
       <SiteHeader />
       <main>
         <CoachDetailMotion />
-        <section className="relative overflow-hidden bg-blue pb-24 pt-[88px] text-white">
+        <section className="relative overflow-clip bg-blue pb-24 pt-[88px] text-white">
           <div className="pointer-events-none absolute -right-28 -top-24 h-96 w-96 rounded-full bg-yellow/20 blur-3xl" />
           <div className="relative mx-auto max-w-[var(--page-w)] px-6">
             <Breadcrumb

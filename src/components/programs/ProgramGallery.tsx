@@ -426,7 +426,7 @@ export default function ProgramGallery({
   return (
     <section
       aria-labelledby="program-gallery-heading"
-      className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#fff6d6] via-white to-[#e9f0fb] p-5 ring-1 ring-blue/10 md:p-8"
+      className="relative isolate overflow-clip rounded-[2rem] bg-gradient-to-br from-[#fff6d6] via-white to-[#e9f0fb] p-5 ring-1 ring-blue/10 md:p-8"
     >
       <span
         aria-hidden="true"

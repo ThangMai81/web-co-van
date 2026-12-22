@@ -38,7 +38,7 @@ export default function HeroSection({
 
   return (
     <header
-      className={`relative isolate overflow-hidden border-b-4 border-yellow bg-blue ${hasSideColumn || leadingContent ? "pt-[88px]" : "pt-32"}`}
+      className={`relative isolate overflow-clip border-b-4 border-yellow bg-blue ${hasSideColumn || leadingContent ? "pt-[88px]" : "pt-32"}`}
     >
       {/* Lớp 2: lưới chấm mờ dần về bên phải */}
       <div

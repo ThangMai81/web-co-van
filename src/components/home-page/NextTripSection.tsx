@@ -14,7 +14,7 @@ export function NextTripSection() {
   return (
     <section id="trip" className="bg-white py-28">
       <div className="mx-auto max-w-[var(--page-w)] px-6">
-        <div className="relative overflow-hidden rounded-2xl bg-blue p-8 lg:p-10">
+        <div className="relative overflow-clip rounded-2xl bg-blue p-8 lg:p-10">
           {/* Background glow */}
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-yellow/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-yellow/5 blur-2xl" />

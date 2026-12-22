@@ -60,7 +60,7 @@ export function Hero({ bookingHref }: { bookingHref: string }) {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-blue px-6 pb-36 pt-[88px] text-white">
+    <section className="relative overflow-clip bg-blue px-6 pb-36 pt-[88px] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(255,204,0,.16),transparent_30%)]" />
       <div className="relative z-10 mx-auto max-w-[var(--page-w)] px-6">
         <Breadcrumb

@@ -33,7 +33,7 @@ export function ClosingPaths({
   return (
     <section
       aria-labelledby={id}
-      className="relative isolate overflow-hidden bg-cream px-6 py-16 md:py-20"
+      className="relative isolate overflow-clip bg-cream px-6 py-16 md:py-20"
     >
       <div aria-hidden="true" className={styles.sun} />
       <div

@@ -32,7 +32,7 @@ export default function Page() {
       <JsonLd data={breadcrumbSchema([{ name: "Thư viện ảnh", path: "/gallery" }])} />
       <SiteHeader />
       <main>
-        <header className="relative overflow-hidden bg-blue pb-12 pt-[88px] sm:pb-14">
+        <header className="relative overflow-clip bg-blue pb-12 pt-[88px] sm:pb-14">
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-yellow/20 blur-3xl" />
           <div className="relative mx-auto max-w-[var(--page-w)] px-6">
             <Breadcrumb variant="light" items={[{ label: "Trang chủ", href: "/" }, { label: "Thư viện ảnh" }]} />

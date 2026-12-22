@@ -37,7 +37,7 @@ export function VideoDemo() {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-blue px-6 py-20 text-white md:py-28">
+    <section className="relative isolate overflow-clip bg-blue px-6 py-20 text-white md:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-10 -z-10 h-96 w-96 rounded-full bg-yellow/10 blur-3xl" />
 
       <div className="mx-auto max-w-[var(--page-w)]">

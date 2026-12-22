@@ -53,7 +53,7 @@ export function MissionClosing() {
     <section
       ref={ref}
       aria-labelledby="mission-closing-heading"
-      className={`${styles.section} relative overflow-hidden bg-blue px-6 pb-16 pt-[15rem] md:pb-24 md:pt-[17rem]`}
+      className={`${styles.section} relative overflow-clip bg-blue px-6 pb-16 pt-[15rem] md:pb-24 md:pt-[17rem]`}
     >
       <div aria-hidden="true" className={styles.sky}>
         <span className={styles.sun} />
