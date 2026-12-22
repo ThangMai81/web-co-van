@@ -29,6 +29,7 @@ import {
 } from "@/components/detail/DetailHero";
 import { editorialFont } from "@/lib/editorialFont";
 import { formatLabel } from "@/lib/formatLabel";
+import { spellOutCourseTerms } from "@/lib/courseTerms";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -161,10 +162,19 @@ function isCourseDetailResponseData(
 export async function getCourseDetail(
   slug: string,
 ): Promise<CourseDetailResponse | null> {
-  return fetchDetailRouteData(
+  const data = await fetchDetailRouteData(
     (process.env.NEXT_PUBLIC_API_URL ?? "") + "/api/courses/" + slug,
     isCourseDetailResponseData,
   );
+  if (!data?.course.description) return data;
+  const { course, detail } = data;
+  // Tạo bản mới, không sửa đối tượng đang nằm trong bộ nhớ đệm. Gạch đầu dòng sửa cùng cách với mô tả
+  // để CourseDescription vẫn nhận ra và bỏ câu trùng.
+  return {
+    ...data,
+    course: { ...course, description: spellOutCourseTerms(course.description ?? "") },
+    detail: detail && { ...detail, descriptionBullets: detail.descriptionBullets.map(spellOutCourseTerms) },
+  };
 }
 
 /**
