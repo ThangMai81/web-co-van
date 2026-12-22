@@ -207,8 +207,11 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
       />
 
       <div className="mx-auto max-w-[var(--page-w)] px-6">
-        <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-28">
+        <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        {/* Điện thoại: form đứng ngay sau tiêu đề và nút gọi (các ô cam kết xuống dưới form) để khách bấm
+            "Nhận thông báo", "Hỏi lịch"… thấy form ngay. Từ lg: cột trái như cũ. */}
+        <div className="contents lg:sticky lg:top-28 lg:block">
+          <div className="order-1">
           <div className="mb-4 flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-widest text-[#8a6300]">
             <span className="block h-px w-6 bg-yellow" />
             Bắt đầu hành trình của bạn
@@ -222,7 +225,8 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
               ? "Chia sẻ điều bạn đang cần. Sunshine Center sẽ liên hệ để trao đổi và xác nhận thời gian phù hợp cho phiên riêng với người đồng hành bạn đã chọn."
               : "Chỉ vài dòng ngắn — chúng tôi sẽ liên hệ để cùng bạn tìm hướng phù hợp nhất."}
           </p>
-          <ul className="mt-8 grid gap-4">
+          </div>
+          <ul className="order-4 grid gap-4 lg:mt-8">
             {REASSURANCES.map(({ icon: Icon, title, body }) => (
               <li key={title} className="flex items-start gap-4 rounded-2xl border border-blue/10 bg-white p-4 shadow-sm shadow-blue/5">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue text-yellow">
@@ -237,7 +241,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
           </ul>
           <a
             href={telHref("0935626186")}
-            className="mt-6 inline-flex items-center gap-3 rounded-full border-2 border-blue/15 bg-white px-5 py-3 font-bold text-blue transition-colors hover:border-yellow"
+            className="order-2 inline-flex items-center gap-3 justify-self-start rounded-full border-2 border-blue/15 lg:mt-6 bg-white px-5 py-3 font-bold text-blue transition-colors hover:border-yellow"
           >
             <Phone size={16} aria-hidden="true" className="text-yellow" />
             <span>
@@ -249,7 +253,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
         <form
           {...viValidationProps}
           onSubmit={handleSubmit} onFocus={warmUpApi}
-          className="w-full rounded-3xl border-2 border-blue/15 bg-white p-6 shadow-xl shadow-blue/10 sm:p-10"
+          className="order-3 w-full rounded-3xl border-2 border-blue/15 bg-white p-6 shadow-xl shadow-blue/10 sm:p-10"
         >
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Field
@@ -344,7 +348,7 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
           )}
 
           {programOfInterest ? (
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-yellow/15 px-4 py-3 text-sm text-blue">
+            <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-yellow/15 px-4 py-3 text-sm text-blue">
               <span>
                 Bạn đang hỏi về <strong className="font-bold">{programOfInterest}</strong>
               </span>
