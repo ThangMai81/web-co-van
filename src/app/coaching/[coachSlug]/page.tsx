@@ -186,6 +186,20 @@ export default async function CoachProfilePage({
                   Hồ sơ demo · thông tin và hình ảnh minh họa
                 </p>
               )}
+              {!coach.isDemo && coach.storyPhoto && (
+                <figure className="mt-8 max-w-sm">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blue/10 shadow-[0_24px_48px_-32px_rgb(20_40_80/0.6)]">
+                    <Image
+                      src={coach.storyPhoto.src}
+                      alt={coach.storyPhoto.alt}
+                      fill
+                      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 24rem, 90vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-sm leading-relaxed text-blue/70">{coach.storyPhoto.caption}</figcaption>
+                </figure>
+              )}
             </div>
             <div className="space-y-5 text-lg leading-8 text-blue/75">
               {coach.story.map((paragraph, index) => (

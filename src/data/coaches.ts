@@ -21,6 +21,8 @@ export type Coach = {
   responseTime: string;
   bookingNoticeHours: number | null;
   detailsNeedConfirmation: boolean;
+  /** Ảnh thật của coach trong một hoạt động (hiện ở phần "Câu chuyện"); chỉ thêm khi đã xác nhận đúng người. */
+  storyPhoto?: { src: string; alt: string; caption: string };
   /** Có khi lấy từ API (MongoDB timestamps); dữ liệu dự phòng không có. */
   updatedAt?: string;
 };
@@ -45,6 +47,12 @@ export const demoCoaches: Coach[] = [
     outcomes: ["Làm rõ điều bạn đang cần", "Nhìn thấy thế mạnh và nguồn lực sẵn có", "Chọn bước tiếp theo phù hợp với hoàn cảnh của bạn"],
     responseTime: "Gọi lại trong 1–2 ngày làm việc",
     bookingNoticeHours: 24, detailsNeedConfirmation: false,
+    // Drive Sunshine, "Ảnh tại hội trường" (HND00244); người dùng xác nhận là cô Yến ngày 22/12/2026.
+    storyPhoto: {
+      src: "/images/coaching/co-yen-chia-se-fansipan-4x5.jpg",
+      alt: "Cô Yến cầm micro chia sẻ trước màn hình chúc mừng đoàn chinh phục Fansipan",
+      caption: "Cô Yến chia sẻ cùng đoàn tại Lan Rừng Retreat sau chuyến chinh phục Fansipan tháng 12/2026.",
+    },
   },
   {
     slug: "nguyen-mai-phuong-demo", name: "Nguyễn Mai Phương", title: "Người đồng hành · Hồ sơ demo",
