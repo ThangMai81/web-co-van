@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/animation/Reveal";
 import { TestimonialCard } from "./TestimonialCard";
+import { ShareStoryCard, shareStorySpan } from "./ShareStoryCard";
 import { StoriesHero } from "./StoriesHero";
 import { StoriesJourney } from "./StoriesJourney";
 import { StoriesMoments } from "./StoriesMoments";
@@ -88,6 +89,9 @@ export async function StoriesList() {
                   <TestimonialCard testimonial={t} index={i} />
                 </Reveal>
               ))}
+              <Reveal direction="up" delay={160} className={shareStorySpan(testimonials.length)}>
+                <ShareStoryCard />
+              </Reveal>
             </div>
           )}
         </div>
