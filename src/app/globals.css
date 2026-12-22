@@ -296,7 +296,7 @@ h1[data-coach-name-kinetic="true"] .coach-profile-name-kinetic__word:nth-of-type
 
 /* Tiêu đề section: chia dòng cân đối, tránh một chữ mồ côi ở dòng cuối (vd. "...đường học / tập") */
 @layer base {
-  h1.font-editorial,
+  h1,
   h2,
   h3 {
     text-wrap: balance;

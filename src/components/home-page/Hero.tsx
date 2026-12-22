@@ -169,7 +169,7 @@ export function Hero() {
           </div>
 
           <h1
-            className={`${styles.heroEntry} ${styles.heroHeading} max-w-[13ch] font-display text-[clamp(36px,5.6vw,78px)] font-bold leading-[1.03] text-white [text-shadow:0_2px_22px_rgba(9,27,57,0.4)] sm:max-w-[18ch] md:max-w-[24ch] lg:max-w-[18ch]`}
+            className={`${styles.heroEntry} ${styles.heroHeading} max-w-[17ch] font-display text-[clamp(36px,5.6vw,78px)] font-bold leading-[1.03] text-white [text-shadow:0_2px_22px_rgba(9,27,57,0.4)] sm:max-w-[18ch] md:max-w-[24ch] lg:max-w-[18ch]`}
           >
             <svg
               className={styles.heroLineDetail}
@@ -187,8 +187,8 @@ export function Hero() {
             <em className="text-white not-italic md:block lg:inline">
               SUNSHINE CENTER
             </em>{" "}
-            &quot;Đánh
-            thức ánh sáng bên trong – Kiến tạo cuộc đời bạn mong muốn&quot;
+            {/* &nbsp; giữ liền các cụm từ khi xuống dòng (dấu gạch cũng không đứng đầu dòng). */}
+            &quot;Đánh&nbsp;thức ánh&nbsp;sáng bên&nbsp;trong&nbsp;– Kiến&nbsp;tạo cuộc&nbsp;đời bạn mong&nbsp;muốn&quot;
           </h1>
 
           <div
