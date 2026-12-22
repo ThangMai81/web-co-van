@@ -9,11 +9,12 @@ import { InquiryForm } from "@/components/home-page/InquiryForm";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { CoachingJourney } from "@/components/coaching/CoachingJourney";
 import { StoryQuoteTrace } from "@/components/coaching/StoryQuoteTrace";
-import { getCoach } from "@/data/coaches";
+import { getCoach, getCoaches } from "@/data/coaches";
 import { CoachDetailMotion } from "@/components/coaching/CoachDetailMotion";
 import m from "@/components/coaching/CoachDetailMotion.module.css";
 import { Clock3, MapPin, UsersRound } from "lucide-react";
 import { metaDescription } from "@/lib/metaText";
+import { telHref } from "@/lib/phone";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { siteUrl } from "@/lib/siteUrl";
@@ -51,6 +52,8 @@ export default async function CoachProfilePage({
   const { coachSlug } = await params;
   const coach = await getCoach(coachSlug);
   if (!coach) notFound();
+  // Chỉ mời "Xem các coach khác" khi thật sự có người khác; nếu không, khách bấm vào lại gặp đúng coach này.
+  const hasOtherCoaches = (await getCoaches()).some((other) => other.slug !== coachSlug);
   const hasKineticCoachName = coachSlug === "le-thi-kim-yen";
 
   return (
@@ -296,12 +299,16 @@ export default async function CoachProfilePage({
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-xs leading-5 text-blue/70">Kết quả phụ thuộc vào mục tiêu, hoàn cảnh và mức độ tham gia của từng người; nội dung này không phải cam kết bảo đảm kết quả.</p>
+              <p className="mt-4 text-sm leading-6 text-blue/70">Kết quả phụ thuộc vào mục tiêu, hoàn cảnh và mức độ tham gia của từng người; nội dung này không phải cam kết bảo đảm kết quả.</p>
             </div>
 
             <div data-cd-reveal className={`${m.reveal} mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl border border-yellow/50 bg-yellow/15 p-6 md:flex-row md:items-center md:p-8`}>
-              <div><h3 className="font-display text-xl font-bold text-blue">Muốn tìm hiểu trước khi gửi yêu cầu?</h3><p className="mt-2 text-sm leading-6 text-blue/70">Liên hệ Sunshine Center qua thông tin ở cuối trang để xác nhận phí, lịch trống và thời gian phản hồi.</p></div>
-              <Link href="/coaching#companions" className="inline-flex shrink-0 items-center rounded-full bg-yellow px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:-translate-y-0.5 hover:bg-white">Xem các coach khác</Link>
+              <div><h3 className="font-display text-xl font-bold text-blue">Muốn tìm hiểu trước khi gửi yêu cầu?</h3><p className="mt-2 text-sm leading-6 text-blue/70">Liên hệ Sunshine Center để hỏi trước về phí, lịch trống và thời gian phản hồi.</p></div>
+              {hasOtherCoaches ? (
+                <Link href="/coaching#companions" className="inline-flex shrink-0 items-center rounded-full bg-yellow px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:-translate-y-0.5 hover:bg-white">Xem các coach khác</Link>
+              ) : (
+                <a href={telHref("0935626186")} className="inline-flex shrink-0 items-center rounded-full bg-yellow px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:-translate-y-0.5 hover:bg-white">Gọi 0935 626 186</a>
+              )}
             </div>
           </div>
         </section>

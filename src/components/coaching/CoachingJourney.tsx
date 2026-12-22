@@ -289,10 +289,11 @@ export function CoachingJourney({ coach }: { coach: Coach }) {
         <div ref={readingColumnRef} className={["relative z-10 min-w-0", wideLayout && !stickyEligible ? "col-span-2" : ""].join(" ")}>
           <p className="font-mono text-sm font-bold uppercase tracking-[.17em] text-[#8a6300]">Phiên coaching 1:1 cùng {coach.name}</p>
           <h2 className="mt-3 max-w-xl font-display text-3xl font-bold leading-tight text-blue md:text-4xl xl:text-4xl">Một không gian riêng dành cho bạn</h2>
-          <p ref={bioRef} className={["mt-3 max-w-xl leading-6 text-blue/70 md:leading-7 xl:mt-2", stickyEligible ? "md:pointer-fine:motion-safe:line-clamp-3 xl:pointer-fine:motion-safe:line-clamp-2" : ""].join(" ")}>{coach.bio}</p>
-          <p ref={approachRef} className={["mt-2 max-w-xl text-sm leading-6 text-blue/70 md:text-base xl:mt-1", stickyEligible ? "md:pointer-fine:motion-safe:line-clamp-2 xl:pointer-fine:motion-safe:line-clamp-1" : ""].join(" ")}>{coach.approach}</p>
+          {/* Không cắt "…": stickyEligible chỉ bật khi cột chữ đầy đủ đã vừa màn hình. */}
+          <p ref={bioRef} className="mt-3 max-w-xl leading-6 text-blue/70 md:leading-7 xl:mt-2">{coach.bio}</p>
+          <p ref={approachRef} className="mt-2 max-w-xl text-sm leading-6 text-blue/70 md:text-base">{coach.approach}</p>
           <div className="mt-3 flex flex-wrap gap-2 xl:mt-2">
-            {coach.focusAreas.map((area) => <span key={area} className="rounded-full bg-yellow/20 px-3 py-1.5 text-[11px] font-bold text-blue">{area}</span>)}
+            {coach.focusAreas.map((area) => <span key={area} className="rounded-full bg-yellow/20 px-3 py-1.5 text-[12px] font-bold text-blue">{area}</span>)}
           </div>
 
           <div className="mt-4 space-y-2 xl:mt-3 xl:space-y-1.5">
