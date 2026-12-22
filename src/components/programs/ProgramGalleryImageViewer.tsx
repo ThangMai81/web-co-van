@@ -41,10 +41,14 @@ export default function ProgramGalleryImageViewer({
   const imageSrc = activeIndex === null ? null : images[activeIndex];
   const isDemoPlaceholder =
     activeIndex !== null && placeholderImages[activeIndex] === true;
+  const caption =
+    activeIndex === null || isDemoPlaceholder
+      ? undefined
+      : captions?.[activeIndex] || programImageCaption(imageSrc) || undefined;
   const imageLabel =
     activeIndex === null
       ? ""
-      : (!isDemoPlaceholder && (captions?.[activeIndex] || programImageCaption(imageSrc))) ||
+      : caption ||
         `${programTitle} — ${isDemoPlaceholder ? "ảnh minh họa" : "ảnh"} ${activeIndex + 1}`;
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
   const imageFailed = imageSrc !== null && failedImageSrc === imageSrc;
@@ -246,6 +250,17 @@ export default function ProgramGalleryImageViewer({
               </p>
             )}
           </div>
+
+          {/* Giữ chỗ hai dòng trên điện thoại để ảnh không nhảy cỡ khi lời mô tả dài ngắn khác nhau.
+              Đã là alt của ảnh nên ẩn với máy đọc màn hình. */}
+          {caption && (
+            <p
+              aria-hidden="true"
+              className="mx-auto flex min-h-10 max-w-[70ch] shrink-0 items-center text-balance text-center text-sm leading-5 text-white/90 sm:min-h-6 sm:text-base sm:leading-6 phone-landscape:hidden"
+            >
+              {caption}
+            </p>
+          )}
 
           <div
             className={`flex shrink-0 items-center gap-3 phone-landscape:pointer-events-none phone-landscape:absolute phone-landscape:inset-x-4 phone-landscape:bottom-4 ${
