@@ -38,7 +38,7 @@ function diaryAlbum(slug: ProgramDiarySlug, note: string, lead: DiaryImage[], mo
 export const PHOTO_ALBUMS: PhotoAlbum[] = [
   diaryAlbum(
     "chinh-phuc-fansipan-thang-12-2026",
-    "Bản Cát Cát, biển mây trên đỉnh và đêm Gala ở Sa Pa.",
+    "Biển mây trên đỉnh, đêm Gala và ngày dạo bản Cát Cát ở Sa Pa.",
     [extra("fansipan-t12-ban-cong-nhom-ban-2x1.jpg", "Bảy thành viên giơ tay cười rạng rỡ trên ban công, phía sau là núi và mây")],
     [
       extra("fansipan-t12-thac-nhom-bay-nguoi-4x3.jpg", "Bảy thành viên mặc trang phục vùng cao giơ tay tươi cười bên chân thác ở bản Cát Cát"),
