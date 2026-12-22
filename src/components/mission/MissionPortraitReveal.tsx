@@ -89,9 +89,9 @@ export function MissionPortraitReveal() {
           alt="Shining Coach Yến Lê tại Sunshine Center"
           fill
           preload
-          // Khớp bề rộng thật (Hero.module.css): điện thoại tối đa 172px, 768–1023px ~24vw,
-          // từ 1024px ~27–29vw và dừng ở ~378px. Trước ghi 86vw/40vw → điện thoại tải w=750 cho ảnh rộng 170px.
-          sizes="(max-width: 767px) 172px, (max-width: 1023px) 25vw, (max-width: 1279px) 30vw, 380px"
+          // Khớp bề rộng thật (Hero.module.css): điện thoại tối đa 248px, 768–1023px ~24vw,
+          // từ 1024px ~27–29vw và dừng ở ~378px. Trước ghi 86vw/40vw → điện thoại tải w=750 cho ảnh rộng 248px.
+          sizes="(max-width: 767px) 248px, (max-width: 1023px) 25vw, (max-width: 1279px) 30vw, 380px"
           className={styles.portraitImage}
         />
         <figcaption className={styles.caption}>

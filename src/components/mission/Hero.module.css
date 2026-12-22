@@ -437,6 +437,13 @@
   backdrop-filter: blur(10px);
 }
 
+/* Ảnh nhỏ (điện thoại, máy tính bảng): nhãn che mất mặt cô Yến; tên đã ghi ngay dưới câu trích dẫn. */
+@media (max-width: 1023px) {
+  .caption {
+    display: none;
+  }
+}
+
 .caption span {
   color: var(--color-yellow);
   font-family: var(--font-mono);
@@ -593,7 +600,7 @@
   }
 
   .supportPortrait {
-    width: min(100%, 172px);
+    width: min(100%, 248px);
   }
 
   .portrait {
