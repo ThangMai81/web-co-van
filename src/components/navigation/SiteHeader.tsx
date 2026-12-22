@@ -17,6 +17,12 @@ const NAV_LINKS = [
   { href: "/mission", label: "SỨ MỆNH" },
 ];
 
+/** Chỉ trong menu điện thoại (máy tính có ở chân trang): hai trang có nhiều ảnh và chuyện thật nhất. */
+const MORE_LINKS = [
+  { href: "/gallery", label: "Thư viện ảnh" },
+  { href: "/stories", label: "Câu chuyện" },
+];
+
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -275,6 +281,22 @@ export function SiteHeader() {
                 );
               })(),
             )}
+            <div className="grid grid-cols-2 gap-2">
+              {MORE_LINKS.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => closeMenu(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex min-h-11 items-center justify-center rounded-xl border px-2 py-2 text-center text-sm font-semibold transition-colors hover:border-yellow hover:text-blue ${isActive ? "border-yellow bg-yellow text-blue" : "border-blue/10 bg-blue/5 text-ink"}`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </div>
           </nav>
 
           <div className="mt-1 border-t border-blue/10 pt-3">
