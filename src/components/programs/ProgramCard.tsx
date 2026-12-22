@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { CATEGORY_LABELS, STATUS_LABELS } from "@/lib/programLabels";
-import { Calendar, MapPin } from "@/lib/icons";
+import { Calendar, Camera, MapPin } from "@/lib/icons";
 import CategoryIcon from "./CategoryIcon";
 import ProgramCardThumbnail from "./ProgramCardThumbnail";
 import ViewDetailLabel from "@/components/ui/ViewDetailLabel";
 import { getProgramCardImage } from "@/lib/programImageOverrides";
+import { hasProgramDiary } from "@/lib/programDiarySlugs";
 import type { Program } from "@/types/program";
 
 export default function ProgramCard({ program }: { program: Program }) {
@@ -45,6 +46,12 @@ export default function ProgramCard({ program }: { program: Program }) {
           )}
           {STATUS_LABELS[program.status]}
         </span>
+        {hasProgramDiary(program.slug) && (
+          <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-white/40 bg-blue/90 px-3 py-1 text-xs font-bold text-white shadow-sm">
+            <Camera size={14} />
+            Có nhật ký ảnh
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">

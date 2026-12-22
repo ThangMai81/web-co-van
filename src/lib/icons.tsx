@@ -19,6 +19,7 @@ export {
   Quote,
   Play,
   Building2,
+  Camera,
   Check,
   Send,
   X,

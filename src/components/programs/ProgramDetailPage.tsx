@@ -3,6 +3,7 @@ import ProgramHero from "./ProgramHero";
 import ProgramVideo from "./ProgramVideo";
 import { PROGRAM_VIDEOS, realVideoUrl } from "@/lib/programVideos";
 import { PROGRAM_DIARIES } from "@/lib/programDiaries";
+import { hasProgramDiary } from "@/lib/programDiarySlugs";
 import ProgramDiary from "./ProgramDiary";
 import ProgramHighlights from "./ProgramHighlights";
 import ProgramGallery from "./ProgramGallery";
@@ -94,7 +95,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
   const hasStats = stats.length > 0;
   const hasStructuredContent = hasHighlights || hasStats;
   const hasGallery = galleryImages.length > 0;
-  const diary = PROGRAM_DIARIES[slug];
+  const diary = hasProgramDiary(slug) ? PROGRAM_DIARIES[slug] : undefined;
   const hasRegistration = program.registration?.isOpen === true;
   const contactPhone = program.registration?.contactPhone;
   const contactPhoneForGuide =

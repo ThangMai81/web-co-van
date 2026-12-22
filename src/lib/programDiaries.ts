@@ -6,6 +6,8 @@
  * Chuyến tháng 8/2026: thư mục Drive "NHAT KY HANH TRINH FANSIPAN - anh da chon" (tên file ghi sẵn 6 chặng) và "fansipan ảnh (tour)".
  * Chuyến Kinabalu tháng 7/2026: thư mục Drive "Kinabalu T7 2026 c Quỳnh Trang"; chỉ tả những gì thấy trong ảnh.
  */
+import type { ProgramDiarySlug } from "@/lib/programDiarySlugs";
+
 export type DiaryStat = { value: string; label: string };
 export type DiaryImage = { src: string; alt: string };
 export type DiaryChapter = { label: string; title: string; text: string; images: DiaryImage[] };
@@ -15,7 +17,7 @@ const T12 = "/images/programs/community/fansipan-t12-";
 const T8 = "/images/programs/community/fansipan-t8-";
 const KINABALU = "/images/programs/community/kinabalu-t7-";
 
-export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
+export const PROGRAM_DIARIES: Record<ProgramDiarySlug, ProgramDiary> = {
   "chinh-phuc-fansipan-thang-12-2026": {
     intro: "Từ tối 09/12 đến 14/12/2026: những ngày cùng nhau ở Sa Pa, lên đỉnh Fansipan và trở về với nhiều câu chuyện để kể.",
     stats: [
