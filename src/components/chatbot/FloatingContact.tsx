@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { FACEBOOK_URL, YOUTUBE_URL } from "@/lib/social";
 
@@ -23,12 +23,38 @@ function DesktopPortal({ children }: { children: ReactNode }) {
   return desktop ? createPortal(children, document.body) : children;
 }
 
+/**
+ * Màn lớn: true khi form liên hệ đang nằm dưới cột nút, để nút không che mép form và nút gửi. Màn đủ rộng thì cột
+ * nút nằm ngoài lề form nên vẫn hiện.
+ */
+function useCoversForm() {
+  const [covers, setCovers] = useState(false);
+  useEffect(() => {
+    const form = document.querySelector("#lien-he form");
+    if (!form || typeof IntersectionObserver === "undefined") return;
+    // Chỉ xét dải màn hình có cột nút (phần dưới, trừ 100px cuối).
+    const observer = new IntersectionObserver(
+      ([entry]) =>
+        setCovers(
+          entry.isIntersecting &&
+            isDesktop() &&
+            entry.boundingClientRect.right > document.documentElement.clientWidth - 88,
+        ),
+      { rootMargin: "-60% 0px -100px 0px" },
+    );
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, []);
+  return covers;
+}
+
 export function FloatingContact({ motionActive }: { motionActive: boolean }) {
+  const coversForm = useCoversForm();
   return (
     <DesktopPortal>
     {/* Điện thoại xoay ngang: chữ tiêu đề lấp kín chiều cao nên nút để góc trái trên sẽ che chữ → dời sang mép phải, dưới nút tạm dừng.
         Màn lớn: đặt cao hơn nút "Về đầu trang" (bottom-8, cao 48px) để không bị nút đó che. */}
-    <div className="absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-28 lg:left-auto lg:right-6 lg:top-auto phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3">
+    <div className={`absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-28 lg:left-auto lg:right-6 lg:top-auto phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3 transition-[opacity,visibility] duration-300 ${coversForm ? "lg:invisible lg:opacity-0" : ""}`}>
       <a
         href={FACEBOOK_URL}
         target="_blank"
