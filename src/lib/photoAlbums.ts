@@ -39,6 +39,8 @@ export const PHOTO_ALBUMS: PhotoAlbum[] = [
     "Bản Cát Cát, biển mây trên đỉnh và đêm Gala ở Sa Pa.",
     [extra("fansipan-t12-ban-cong-nhom-ban-2x1.jpg", "Bảy thành viên giơ tay cười rạng rỡ trên ban công, phía sau là núi và mây")],
     [
+      extra("fansipan-t12-thac-nhom-bay-nguoi-4x3.jpg", "Bảy thành viên mặc trang phục vùng cao giơ tay tươi cười bên chân thác ở bản Cát Cát"),
+      extra("fansipan-t12-suoi-da-nhom-4x3.jpg", "Sáu thành viên mặc trang phục vùng cao cười tươi, đứng thành hàng trên những tảng đá giữa suối"),
       extra("fansipan-t12-bua-com-chung-2x1.jpg", "Các thành viên quây quần trò chuyện quanh bàn ăn"),
       extra("fansipan-t12-ca-doan-nhan-qua-2x1.jpg", "Cả đoàn đeo vòng hoa hướng dương, cầm giấy chứng nhận và túi quà ở Lan Rừng Retreat"),
       ...captioned([
