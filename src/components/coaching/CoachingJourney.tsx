@@ -6,7 +6,7 @@ import type { Coach } from "@/data/coaches";
 import motionStyles from "./CoachingJourney.module.css";
 
 const STEPS = [
-  { number: "01", title: "Gửi yêu cầu với coach bạn chọn", body: "Chia sẻ điều bạn đang cần qua biểu mẫu riêng ngay trên hồ sơ của coach." },
+  { number: "01", title: "Gửi yêu cầu cho coach", body: "Chia sẻ điều bạn đang cần qua biểu mẫu riêng ngay trên hồ sơ của coach." },
   { number: "02", title: "Xác nhận thông tin và lịch", body: "Sunshine Center liên hệ để làm rõ nhu cầu và thống nhất thời gian, hình thức phù hợp." },
   { number: "03", title: "Bắt đầu phiên coaching 1:1", body: "Bạn và coach thống nhất nội dung, mục tiêu và lịch cho phiên đầu tiên." },
 ];

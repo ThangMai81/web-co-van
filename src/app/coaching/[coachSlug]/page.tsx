@@ -60,6 +60,8 @@ export default async function CoachProfilePage({
   const coach = await getCoach(coachSlug);
   if (!coach) notFound();
   const shortName = coachShortName(coach.name, coach.bio);
+  // "Trao đổi khi đặt lịch" không phải con số: đừng mời khách "Xem phí" rồi không có phí để xem.
+  const hasListedFee = /\d/.test(coach.sessionFee ?? "");
   // Chỉ mời "Xem các coach khác" khi thật sự có người khác; nếu không, khách bấm vào lại gặp đúng coach này.
   const hasOtherCoaches = (await getCoaches()).some((other) => other.slug !== coachSlug);
   const hasKineticCoachName = coachSlug === "le-thi-kim-yen";
@@ -162,17 +164,17 @@ export default async function CoachProfilePage({
                   style={delay(1000)}
                 >
                   <a
-                    href="#session-details"
+                    href="#booking"
                     className="rounded-full bg-yellow px-7 py-4 font-mono text-xs font-bold uppercase tracking-wider text-blue transition hover:-translate-y-1 hover:bg-white"
                   >
-                    Xem phí & lịch khai vấn
+                    Đặt phiên với {shortName}
                   </a>
-                  <Link
-                    href="#story"
+                  <a
+                    href="#session-details"
                     className="rounded-full border border-white/40 px-7 py-4 font-mono text-xs uppercase tracking-wider text-white transition hover:border-yellow hover:text-yellow"
                   >
-                    Đọc câu chuyện
-                  </Link>
+                    {hasListedFee ? "Xem phí & lịch khai vấn" : "Xem lịch nhận phiên"}
+                  </a>
                 </div>
               </div>
             </div>
@@ -244,7 +246,7 @@ export default async function CoachProfilePage({
             <div data-cd-reveal className={`${m.reveal} mb-10 max-w-3xl`}>
               <p className="font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Thông tin phiên khai vấn</p>
               <h2 className="mt-3 font-display text-3xl font-bold text-blue md:text-5xl">Một phiên cùng {shortName}</h2>
-              <p className="mt-4 leading-7 text-blue/70">{coach.isDemo || coach.detailsNeedConfirmation ? "Phí và thời gian được hiển thị trước để bạn chủ động sắp xếp. Các hồ sơ minh họa cần được Sunshine Center xác nhận trước khi nhận đăng ký thật." : "Phí và khung giờ dưới đây giúp bạn chủ động sắp xếp. Sau khi bạn gửi yêu cầu, Sunshine Center sẽ gọi lại để chốt lịch phù hợp."}</p>
+              <p className="mt-4 leading-7 text-blue/70">{coach.isDemo || coach.detailsNeedConfirmation ? "Phí và thời gian được hiển thị trước để bạn chủ động sắp xếp. Các hồ sơ minh họa cần được Sunshine Center xác nhận trước khi nhận đăng ký thật." : `${hasListedFee ? "Phí và khung giờ" : "Khung giờ"} dưới đây giúp bạn chủ động sắp xếp. Sau khi bạn gửi yêu cầu, Sunshine Center sẽ gọi lại để chốt lịch phù hợp.`}</p>
             </div>
 
             <div className="grid gap-5 lg:grid-cols-[.8fr_1.2fr]">

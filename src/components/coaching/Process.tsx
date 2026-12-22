@@ -15,7 +15,7 @@ import { PROCESS_SCENE_IMAGES, ProcessScene } from "./ProcessScene";
 const PROCESS = [
   {
     step: "01",
-    title: "Gửi yêu cầu với coach bạn chọn",
+    title: "Gửi yêu cầu cho coach",
     body: "Chia sẻ điều bạn đang cần qua biểu mẫu riêng ngay trên hồ sơ của coach.",
     image: "/images/coaching/quy-trinh-buoc-01-thu-nho.webp",
   },
