@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { useSwipe } from "@/lib/useSwipe";
 import type { CourseGalleryItem } from "./courseGalleryData";
 
 /**
@@ -53,6 +54,10 @@ export default function CourseGallery({
       dialog.removeEventListener("keydown", onKey);
     };
   }, [step]);
+
+  const swipe = useSwipe((direction) => {
+    if (items.length > 1) step(direction);
+  });
 
   if (items.length === 0) return null;
   const current = active === null ? null : items[active];
@@ -117,7 +122,7 @@ export default function CourseGallery({
         className="m-auto max-h-[94vh] supports-[height:100dvh]:max-h-[94dvh] w-[min(96vw,72rem)] overflow-visible bg-transparent p-0 backdrop:bg-blue/85 backdrop:backdrop-blur-sm"
       >
         {current && (
-          <figure className="relative flex flex-col items-center">
+          <figure className="relative flex touch-pan-y touch-pinch-zoom flex-col items-center" {...swipe}>
             <Image
               key={current.src}
               src={current.src}
