@@ -96,6 +96,15 @@ export default function ProgramDiary({ diary, slug }: { diary: Diary; slug: Prog
         ))}
       </ol>
 
+      <p className="mt-10 pl-6 md:pl-10">
+        <Link
+          href={`/gallery#${PROGRAM_DIARY_CARDS[slug].albumId}`}
+          className="inline-block py-1.5 font-semibold text-blue underline decoration-yellow decoration-2 underline-offset-4 transition hover:decoration-blue focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue"
+        >
+          Xem thêm ảnh của chuyến này trong thư viện&nbsp;→
+        </Link>
+      </p>
+
       <nav aria-labelledby="other-diaries-heading" className="mt-14 border-t border-blue/10 pt-8">
         <h3 id="other-diaries-heading" className="font-display text-xl font-bold text-blue md:text-2xl">
           Xem tiếp nhật ký khác

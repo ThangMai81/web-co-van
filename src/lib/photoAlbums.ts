@@ -20,10 +20,10 @@ const captioned = (files: string[]): DiaryImage[] =>
 
 const extra = (file: string, alt: string): DiaryImage => ({ src: COMMUNITY + file, alt });
 
-function diaryAlbum(slug: ProgramDiarySlug, id: string, note: string, lead: DiaryImage[], more: DiaryImage[]): PhotoAlbum {
+function diaryAlbum(slug: ProgramDiarySlug, note: string, lead: DiaryImage[], more: DiaryImage[]): PhotoAlbum {
   const diaryImages = PROGRAM_DIARIES[slug].chapters.flatMap((chapter) => chapter.images);
   return {
-    id,
+    id: PROGRAM_DIARY_CARDS[slug].albumId,
     title: PROGRAM_DIARY_CARDS[slug].label,
     note,
     href: `/programs/${slug}#program-diary`,
@@ -35,7 +35,6 @@ function diaryAlbum(slug: ProgramDiarySlug, id: string, note: string, lead: Diar
 export const PHOTO_ALBUMS: PhotoAlbum[] = [
   diaryAlbum(
     "chinh-phuc-fansipan-thang-12-2026",
-    "fansipan-thang-12",
     "Bản Cát Cát, biển mây trên đỉnh và đêm Gala ở Sa Pa.",
     [extra("fansipan-t12-ban-cong-nhom-ban-2x1.jpg", "Bảy thành viên giơ tay cười rạng rỡ trên ban công, phía sau là núi và mây")],
     [
@@ -53,7 +52,6 @@ export const PHOTO_ALBUMS: PhotoAlbum[] = [
   ),
   diaryAlbum(
     "chinh-phuc-fansipan-noc-nha-dong-duong",
-    "fansipan-thang-8",
     "Đường rừng, mùa hoa và những gốc cây cổ thụ trên đường lên đỉnh.",
     captioned(["fansipan-doan-dong-co-cover-4x3.jpg"]),
     [
@@ -66,7 +64,6 @@ export const PHOTO_ALBUMS: PhotoAlbum[] = [
   ),
   diaryAlbum(
     "kinabalu-gap-go-chinh-minh",
-    "kinabalu-thang-7",
     "Vách đá granite, đỉnh Low’s Peak và chiều ở Kota Kinabalu.",
     captioned(["kinabalu-doan-dinh-cover-4x3.jpg"]),
     captioned(["kinabalu-vuot-vach-da-gallery-4x3.jpg", "kinabalu-nghi-tren-da-gallery-4x3.jpg", "kinabalu-t7-thanh-duong-trai-tim-gallery-4x3.jpg", "kinabalu-doan-san-bay-gallery-4x3.jpg"]),

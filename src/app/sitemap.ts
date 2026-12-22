@@ -4,6 +4,7 @@ import { siteUrl } from "@/lib/siteUrl";
 import { getCoaches } from "@/data/coaches";
 import { getProgramCoverImage } from "@/lib/programImageOverrides";
 import { getCourseDisplayImage } from "@/components/courses/courseThumbnails";
+import { PHOTO_ALBUMS } from "@/lib/photoAlbums";
 import { PROGRAM_VIDEOS, realVideoUrl } from "@/lib/programVideos";
 
 // Tạo lại sitemap tối đa mỗi giờ một lần.
@@ -81,7 +82,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getCoaches().catch(() => []),
   ]);
   return [
-    ...STATIC_ROUTES.map(({ path, priority }) => ({ url: `${base}${path}`, changeFrequency: "weekly" as const, priority })),
+    ...STATIC_ROUTES.map(({ path, priority }) => ({
+      url: `${base}${path}`,
+      changeFrequency: "weekly" as const,
+      priority,
+      // Mọi ảnh thật của trang Thư viện ảnh, để Google Images tìm thấy.
+      ...(path === "/gallery"
+        ? { images: PHOTO_ALBUMS.flatMap((album) => album.photos.flatMap((photo) => sitemapImages(base, photo.src).images ?? [])) }
+        : {}),
+    })),
     ...programs.map(({ slug, updatedAt, item }) => ({
       url: `${base}/programs/${slug}`,
       ...(updatedAt ? { lastModified: updatedAt } : {}),

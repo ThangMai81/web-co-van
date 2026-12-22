@@ -61,6 +61,12 @@ export function TripMoments() {
           </li>
         ))}
       </ul>
+      <Link
+        href="/gallery"
+        className="mt-3 inline-block py-1.5 text-sm font-semibold text-white underline decoration-yellow decoration-2 underline-offset-4 transition hover:text-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+      >
+        Xem cả thư viện ảnh&nbsp;→
+      </Link>
     </div>
   );
 }
