@@ -3,6 +3,8 @@ export type ProgramLocalVideo = {
   src: string;
   poster: string;
   title: string;
+  /** Phụ đề rời (WebVTT): trình duyệt tự đẩy lên trên thanh điều khiển nên không bị che như chữ in sẵn vào hình. */
+  captions?: string;
   /** Ngày video lên website (lần đầu commit file) và độ dài, cho schema.org VideoObject. */
   uploadDate: string;
   duration: string;
@@ -18,12 +20,13 @@ export const PROGRAM_VIDEOS: Record<string, ProgramLocalVideo> = {
     duration: "PT56S",
   },
   "chinh-phuc-fansipan-thang-12-2026": {
-    // Dựng từ "Video Fan 12.2026.mov" (Drive Sunshine): cảnh thật, chữ, nhạc nền, không lời đọc
-    src: "/videos/chuong-trinh-fansipan-thang-12.mp4",
+    // Dựng từ "Video Fan 12.2026.mov" (Drive Sunshine): cảnh thật, tiếng người thật trong chuyến đi, nhạc nền tự soạn
+    src: "/videos/chuong-trinh-fansipan-thang-12.mp4?v=2",
+    captions: "/videos/chuong-trinh-fansipan-thang-12.vtt?v=2",
     poster: "/images/programs/video-fansipan-t12-poster.jpg",
     title: "Video hành trình Chinh Phục Fansipan tháng 12/2026",
     uploadDate: "2026-12-22",
-    duration: "PT47S",
+    duration: "PT65S",
   },
   "kinabalu-gap-go-chinh-minh": {
     src: "/videos/chuong-trinh-kinabalu.mp4?v=3",

@@ -42,7 +42,9 @@ export default function ProgramVideo({
           playsInline
           preload="metadata"
           className="aspect-video w-full bg-black object-cover"
-        />
+        >
+          {local.captions && <track kind="captions" src={local.captions} srcLang="vi" label="Tiếng Việt" default />}
+        </video>
       ) : null}
     </div>
   );
