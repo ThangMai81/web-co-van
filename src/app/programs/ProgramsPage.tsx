@@ -5,6 +5,7 @@ import { contactHref } from "@/lib/contactHref";
 import { CATEGORY_LABELS } from "@/lib/programLabels";
 import { JsonLd } from "@/components/seo/JsonLd";
 import ProgramGrid from "@/components/programs/ProgramGrid";
+import NextTripPromoCard from "@/components/programs/NextTripPromoCard";
 import GalleryPromoCard from "@/components/programs/GalleryPromoCard";
 import {
   ProgramJourneyCurve,
@@ -187,6 +188,7 @@ export default async function ProgramsPage({
                   dotClassName="bg-yellow"
                   items={upcoming}
                   journeyBridgeTarget={upcoming.length > 0}
+                  endCard={!category || category === "leo-nui" ? <NextTripPromoCard itemCount={upcoming.length} /> : null}
                 />
               )}
               {past.length > 0 && (
