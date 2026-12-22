@@ -186,13 +186,14 @@ export default function ProgramGalleryImageViewer({
       }}
     >
       {activeIndex !== null && imageSrc && (
-        <div className="flex h-full min-h-0 w-full flex-col gap-3 p-3 sm:gap-4 sm:p-5">
-          <div className="flex shrink-0 items-start justify-between gap-3">
+        /* Điện thoại xoay ngang (phone-landscape): một dòng tiêu đề, nút Trước/Tiếp nằm hai góc cạnh ảnh để ảnh được to nhất. */
+        <div className="relative flex h-full min-h-0 w-full flex-col gap-3 p-3 sm:gap-4 sm:p-5 phone-landscape:gap-2 phone-landscape:p-2">
+          <div className="flex shrink-0 items-start justify-between gap-3 phone-landscape:items-center">
             <div className="min-w-0 flex-1">
               <h2 id={titleId} className="text-sm font-bold sm:text-base">
                 {programTitle} — {isDemoPlaceholder ? "ảnh minh họa" : "ảnh"} {activeIndex + 1} / {images.length}
               </h2>
-              <p id={instructionsId} className="mt-1 text-xs leading-relaxed text-white/75">
+              <p id={instructionsId} className="mt-1 text-xs leading-relaxed text-white/75 phone-landscape:hidden">
                 <span className="pointer-coarse:hidden">
                   {images.length > 1
                     ? "Dùng phím mũi tên để duyệt ảnh, Escape để đóng; ảnh gốc luôn có thể mở riêng."
@@ -247,7 +248,7 @@ export default function ProgramGalleryImageViewer({
           </div>
 
           <div
-            className={`flex shrink-0 items-center gap-3 ${
+            className={`flex shrink-0 items-center gap-3 phone-landscape:pointer-events-none phone-landscape:absolute phone-landscape:inset-x-4 phone-landscape:bottom-4 ${
               images.length > 1 ? "justify-between" : "justify-center"
             }`}
           >
@@ -261,13 +262,13 @@ export default function ProgramGalleryImageViewer({
                 onClick={() => {
                   if (activeIndex > 0) onSelect(activeIndex - 1);
                 }}
-                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
+                className="min-h-11 rounded-lg border border-white/25 px-4 phone-landscape:pointer-events-auto phone-landscape:bg-blue/80 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
               >
                 Ảnh trước
               </button>
             )}
             {/* aria-label trên span thường không được máy đọc màn hình đọc khi vùng live đổi: đọc chữ ẩn thay vào. */}
-            <span aria-live="polite" aria-atomic="true" className="text-sm font-semibold text-white/75">
+            <span aria-live="polite" aria-atomic="true" className="text-sm font-semibold text-white/75 phone-landscape:opacity-0">
               <span aria-hidden="true">
                 {activeIndex + 1} / {images.length}
               </span>
@@ -283,7 +284,7 @@ export default function ProgramGalleryImageViewer({
                 onClick={() => {
                   if (activeIndex < images.length - 1) onSelect(activeIndex + 1);
                 }}
-                className="min-h-11 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
+                className="min-h-11 rounded-lg border border-white/25 px-4 phone-landscape:pointer-events-auto phone-landscape:bg-blue/80 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
               >
                 Ảnh tiếp
               </button>
