@@ -79,11 +79,11 @@ export const PHOTO_ALBUMS: PhotoAlbum[] = [
     href: "/programs/chinh-phuc-fansipan-thang-12-2026#program-diary",
     linkLabel: "Đọc nhật ký chuyến đi",
     photos: [
-      extra("fansipan-t12-gala-lua-trai-vong-tay-2x1.jpg", "Cả đoàn nắm tay nhau múa quanh đống lửa trại trước nhà hàng, người xem vỗ tay cổ vũ"),
+      extra("fansipan-t12-gala-lua-trai-nam-tay-2x1.jpg", "Hàng người nắm tay nhau cười vui bên ngọn lửa trại"),
       extra("fansipan-t12-gala-ca-doan-nhay-mua-2x1.jpg", "Các thành viên giơ tay nhảy múa trước sân khấu Gala Fansipan"),
       extra("fansipan-t12-gala-hat-cung-nhau-2x1.jpg", "Mọi người giơ cao tay, cười vui và hát cùng nhau trên sân khấu đêm Gala"),
       extra("fansipan-t12-gala-dan-hang-san-khau-2x1.jpg", "Các thành viên dàn hàng tạo dáng vui nhộn trên sân khấu Gala Fansipan"),
-      extra("fansipan-t12-gala-lua-trai-nam-tay-2x1.jpg", "Hàng người nắm tay nhau cười vui bên ngọn lửa trại"),
+      extra("fansipan-t12-lua-trai-2x1.jpg", "Cả đoàn nắm tay nhau quanh đống lửa trại trong đêm ở Sa Pa"),
       extra("fansipan-t12-gala-lua-trai-tu-tren-2x1.jpg", "Vòng tròn quanh lửa trại nhìn từ trên cao"),
       extra("fansipan-t12-gala-lua-trai-san-nha-hang-2x1.jpg", "Cả đoàn đứng thành vòng quanh lửa trại, phía sau là màn hình Gala Fansipan"),
       extra("fansipan-t12-gala-ngoi-vong-hoi-truong-2x1.jpg", "Các thành viên đeo vòng hoa hướng dương ngồi quây quần trong hội trường"),

@@ -10,7 +10,8 @@ import type { ProgramDiarySlug } from "@/lib/programDiarySlugs";
 
 export type DiaryStat = { value: string; label: string };
 export type DiaryImage = { src: string; alt: string };
-export type DiaryChapter = { label: string; title: string; text: string; images: DiaryImage[] };
+/** album: mốc album ở trang /gallery có thêm ảnh của riêng chặng này (xem photoAlbums.ts). */
+export type DiaryChapter = { label: string; title: string; text: string; images: DiaryImage[]; album?: { id: string; label: string } };
 export type ProgramDiary = { intro: string; stats: DiaryStat[]; chapters: DiaryChapter[] };
 
 const T12 = "/images/programs/community/fansipan-t12-";
@@ -30,6 +31,7 @@ export const PROGRAM_DIARIES: Record<ProgramDiarySlug, ProgramDiary> = {
       {
         label: "Chặng 1 · 10/12",
         title: "Đường lên đỉnh",
+        album: { id: "fansipan-thang-12-duong-leo", label: "Xem thêm ảnh trên đường leo" },
         text: "Buổi sáng, cả đoàn chụp chung một tấm ảnh rồi lên đường. Hành trình đi qua rừng cây, vách đá và sườn núi đầy nắng, chỗ nào khó thì có bạn đưa tay đỡ.",
         images: [{ src: `${T12}duong-len-ca-doan-xuat-phat-2x1.jpg`, alt: "Cả đoàn chụp ảnh chung với băng rôn Chinh Phục Fansipan ở điểm xuất phát" },
           { src: `${T12}duong-len-nam-tay-2x1.jpg`, alt: "Sáu thành viên áo vàng nắm tay nhau giơ cao trên sườn núi Hoàng Liên Sơn" },
@@ -68,9 +70,10 @@ export const PROGRAM_DIARIES: Record<ProgramDiarySlug, ProgramDiary> = {
       {
         label: "Chặng 5 · Tối 12/12",
         title: "Gala Fansipan và lửa trại",
+        album: { id: "fansipan-thang-12-gala", label: "Xem thêm ảnh đêm Gala và lửa trại" },
         text: "Đêm Gala Fansipan và vòng lửa trại: mọi người nắm tay nhau, lắng nghe cảm xúc của chính mình và của đồng đội.",
         images: [{ src: `${T12}gala-san-nhay-2x1.jpg`, alt: "Mọi người giơ tay nhảy múa rộn ràng trước màn hình Gala Fansipan" },
-          { src: `${T12}lua-trai-2x1.jpg`, alt: "Cả đoàn nắm tay nhau quanh đống lửa trại trong đêm ở Sa Pa" },
+          { src: `${T12}gala-lua-trai-vong-tay-2x1.jpg`, alt: "Cả đoàn nắm tay nhau múa quanh đống lửa trại, người xem vỗ tay cổ vũ" },
         ],
       },
       {

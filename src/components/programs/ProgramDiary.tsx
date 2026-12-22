@@ -92,6 +92,14 @@ export default function ProgramDiary({ diary, slug }: { diary: Diary; slug: Prog
                 })}
               </div>
             )}
+            {chapter.album && (
+              <Link
+                href={`/gallery#${chapter.album.id}`}
+                className="mt-4 inline-block py-1.5 font-semibold text-blue underline decoration-yellow decoration-2 underline-offset-4 transition hover:decoration-blue focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue"
+              >
+                {chapter.album.label}&nbsp;→
+              </Link>
+            )}
           </li>
         ))}
       </ol>
