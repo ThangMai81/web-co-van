@@ -11,7 +11,7 @@ export function CTA() {
       <HomeHeroBackdrop
         variant="coaching"
         videoSource="/videos/home-forest-loop.mp4"
-        posterSource="/images/home-forest-poster.jpg"
+        posterSource="/images/home-forest-poster.webp"
         controlPlacement="section-bottom"
       />
       <div className="relative z-10">

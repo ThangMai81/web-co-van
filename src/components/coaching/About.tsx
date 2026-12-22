@@ -12,7 +12,7 @@ export async function About() {
       <HomeHeroBackdrop
         variant="coaching"
         videoSource="/videos/home-fansipan-loop.mp4"
-        posterSource="/images/home-fansipan-poster.jpg"
+        posterSource="/images/home-fansipan-poster.webp"
       />
       <div className="relative z-10 mx-auto max-w-[var(--page-w)]">
         <Reveal preset="soft" className="mb-12 max-w-3xl">

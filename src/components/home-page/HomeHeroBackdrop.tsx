@@ -12,7 +12,7 @@ const SMALL_SCREEN_QUERY = "(max-width: 767px)";
 // (x 444–849 của khung 960×540, vừa mọi tỉ lệ dọc tới 3:4) — 0,64MB thay vì 1,4MB, cùng cảnh quay.
 const MOBILE_PORTRAIT_VIDEO_SOURCE = "/videos/home-fansipan-0147-loop-540-portrait.mp4";
 const PORTRAIT_SMALL_SCREEN_QUERY = "(max-width: 767px) and (max-aspect-ratio: 3/4)";
-const POSTER_SOURCE = "/images/home-fansipan-0147-poster.jpg";
+const POSTER_SOURCE = "/images/home-fansipan-0147-poster.webp";
 const SECTION_CONTROL_SIZE_REM = 2.75;
 const SECTION_CONTROL_INSET_REM = 1;
 const HEADER_BOTTOM_PX = 74;
@@ -898,7 +898,7 @@ export function HomeHeroBackdrop({
             <object
               className={styles.posterFallback}
               data={posterSource}
-              type="image/jpeg"
+              type="image/webp"
               aria-hidden="true"
               tabIndex={-1}
             >
