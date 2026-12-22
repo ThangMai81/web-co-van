@@ -44,7 +44,7 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
               <h2 id={`${album.id}-heading`} className="font-display text-2xl font-bold text-blue md:text-4xl">
                 {album.title}
               </h2>
-              <p className="mt-2 max-w-[60ch] text-blue/75">{album.note}</p>
+              <p className="mt-2 max-w-[60ch] text-pretty text-blue/75">{album.note}</p>
             </div>
             <Link
               href={album.href}

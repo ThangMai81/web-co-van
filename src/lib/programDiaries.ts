@@ -42,6 +42,7 @@ export const PROGRAM_DIARIES: Record<ProgramDiarySlug, ProgramDiary> = {
       {
         label: "Chặng 2 · 11/12",
         title: "Chạm đỉnh 3.143m",
+        album: { id: "fansipan-thang-12-dinh", label: "Xem thêm ảnh trên đỉnh và biển mây" },
         text: "Cả đoàn cùng nhau lên tới nóc nhà Đông Dương, dự lễ thượng cờ và ngắm bình minh trên biển mây.",
         images: [{ src: `${T12}dinh-le-thuong-co-2x1.jpg`, alt: "Cả đoàn đứng nghiêm dự lễ thượng cờ trên sàn đỉnh Fansipan, phía sau là biển mây" },
           { src: `${T12}dinh-binh-minh-bien-may-2x1.jpg`, alt: "Bình minh trên biển mây nhìn từ đỉnh Fansipan" },
