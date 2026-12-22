@@ -38,6 +38,9 @@ const nextConfig: NextConfig = {
   images: {
     // Ảnh đã tối ưu (WebP, đúng kích thước) được giữ 31 ngày thay vì tạo lại thường xuyên.
     formats: ["image/webp"],
+    // Bỏ hai cỡ mặc định 2048 và 3840: gần như mọi ảnh gốc rộng tối đa ~1600px nên hai cỡ đó chỉ tạo lại cùng một ảnh,
+    // mỗi lần mất khoảng 3 giây trên máy chủ gói miễn phí.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     minimumCacheTTL: 2_678_400,
     remotePatterns: [
       { protocol: "https", hostname: "lh3.googleusercontent.com" },

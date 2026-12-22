@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
+import { shareImageMeta } from "@/lib/shareImage";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import ProgramsPage from "./ProgramsPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
@@ -39,6 +41,11 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const parts = [category && CATEGORY_LABELS[category], status && STATUS_LABELS[status]].filter(Boolean);
   return {
     alternates: { canonical: "/programs" },
+    openGraph: {
+      ...OPEN_GRAPH_BASE,
+      url: "/programs",
+      images: [shareImageMeta("/images/programs/community/fansipan-doan-dong-co-card-2x1.jpg", "Đoàn Sunshine Center mặc áo vàng chụp ảnh chung trong chuyến leo Fansipan")!],
+    },
     title: [...parts, "Chương trình"].join(" · "),
     description:
       "Những hành trình trải nghiệm của Sunshine Center: leo núi Fansipan, Kinabalu, trại hè, workshop và Off chữa lành.",
