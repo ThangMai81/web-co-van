@@ -52,6 +52,7 @@ export const PROGRAM_DIARIES: Record<ProgramDiarySlug, ProgramDiary> = {
       {
         label: "Chặng 3 · Tối 11/12",
         title: "Về đích",
+        album: { id: "fansipan-thang-12-ve-dich", label: "Xem thêm ảnh đường về và đích đến" },
         text: "Trời tối dần khi từng nhóm xuống tới chân núi. Đón họ ở đó là những cái ôm và vòng hoa hướng dương.",
         images: [{ src: `${T12}ve-dich-ca-doan-2x1.jpg`, alt: "Cả đoàn đeo vòng hoa hướng dương chụp ảnh chung ở chân núi trong đêm" },
           { src: `${T12}ve-dich-om-nhau-2x1.jpg`, alt: "Các thành viên ôm nhau mừng rỡ khi gặp lại ở điểm về đích" },
