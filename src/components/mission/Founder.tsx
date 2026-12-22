@@ -102,7 +102,7 @@ export function Founder() {
                 href="/coaching/le-thi-kim-yen"
                 className="inline-flex items-center gap-2 rounded-full bg-yellow px-5 py-2.5 text-sm font-bold text-blue shadow-md shadow-yellow/30 transition-transform duration-300 hover:-translate-y-0.5"
               >
-                Xem hồ sơ của Yến
+                Xem hồ sơ cô Yến
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link
