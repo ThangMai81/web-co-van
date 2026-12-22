@@ -4,6 +4,8 @@ import CoursesPage from "./CoursesPage";
 import { SiteFooter } from "@/components/home-page/SiteFooter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
+import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
+import { shareImageMeta } from "@/lib/shareImage";
 import { COURSE_CATEGORY_LABELS } from "@/lib/courseLabels";
 
 // Chỉ các cách sắp xếp đang hiện trên giao diện: giá chưa công bố nên không nhận sort theo giá từ URL.
@@ -36,6 +38,11 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const parts = [category && COURSE_CATEGORY_LABELS[category], keyword && `Tìm “${keyword}”`].filter(Boolean);
   return {
     alternates: { canonical: "/courses" },
+    openGraph: {
+      ...OPEN_GRAPH_BASE,
+      url: "/courses",
+      images: [shareImageMeta("/images/courses/hero-co-yen-viet-bang-16x10.jpg", "Coach Yến Lê giảng bài bên bảng Bánh xe cuộc đời")!],
+    },
     title: [...parts, "Khóa học"].join(" · "),
     description:
       "Các khóa học của Sunshine Center giúp bạn hiểu mình, chữa lành và phát triển, đồng hành cùng bạn từng bước một.",
