@@ -8,20 +8,27 @@ import { ProcessVideo } from "@/components/coaching/ProcessVideo";
 import { About } from "@/components/coaching/About";
 import { CTA } from "@/components/coaching/CTA";
 import { FAQ } from "@/components/coaching/FAQ";
+import { getCoaches } from "@/data/coaches";
 
-export function CoachingPage() {
+export async function CoachingPage() {
+  const coaches = await getCoaches();
+  // Một coach: nút đặt lịch tới thẳng form ở hồ sơ coach (trước đây khách phải đi vòng đầu trang → cuối trang → hồ sơ).
+  // Nhiều coach: về danh sách để chọn người trước.
+  const onlyCoach = coaches.length === 1 ? coaches[0] : null;
+  const bookingHref = onlyCoach ? `/coaching/${onlyCoach.slug}#booking` : "#companions";
+
   return (
     <div className="min-h-screen">
       <SiteHeader />
       <main>
-        <Hero />
+        <Hero bookingHref={bookingHref} />
         <Audience />
         <VideoDemo />
         <Process />
         <ProcessVideo />
         <About />
         <FAQ />
-        <CTA />
+        <CTA bookingHref={bookingHref} hasChoice={!onlyCoach} />
       </main>
       <SiteFooter />
     </div>

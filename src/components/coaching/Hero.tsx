@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/animation/Reveal";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -17,7 +18,7 @@ function subscribeToMediaQuery(query: MediaQueryList, listener: () => void) {
   return () => query.removeListener(listener);
 }
 
-export function Hero() {
+export function Hero({ bookingHref }: { bookingHref: string }) {
   const [gravityInitialActive, setGravityInitialActive] = useState(false);
 
   useEffect(() => {
@@ -84,13 +85,13 @@ export function Hero() {
               lắng nghe, thấu hiểu và dẫn dắt đến đúng mục tiêu của chính mình.
             </p>
             <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:gap-4">
-              <a
-                href="#booking"
+              <Link
+                href={bookingHref}
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-yellow px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-blue shadow-lg shadow-yellow/20 transition-transform hover:-translate-y-1 hover:brightness-95"
               >
                 Đặt lịch tư vấn miễn phí
                 <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
+              </Link>
               <a
                 href="#process"
                 className="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 font-mono text-xs uppercase tracking-wider text-white transition-colors hover:border-yellow hover:text-yellow"
