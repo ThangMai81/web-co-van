@@ -12,8 +12,11 @@ export type PhotoAlbum = { id: string; title: string; note: string; href: string
 
 const COMMUNITY = "/images/programs/community/";
 
-// Tỉ lệ ảnh ghi sẵn ở cuối tên file: "-2x1" hoặc "-4x3".
-const withRatio = (image: DiaryImage): AlbumPhoto => ({ ...image, ratio: /-2x1\.\w+$/.test(image.src) ? 2 : 4 / 3 });
+// Tỉ lệ ảnh ghi sẵn ở cuối tên file: "-2x1", "-3x2" hoặc "-4x3".
+const withRatio = (image: DiaryImage): AlbumPhoto => {
+  const [, width, height] = /-(\d)x(\d)\.\w+$/.exec(image.src) ?? [];
+  return { ...image, ratio: width ? Number(width) / Number(height) : 4 / 3 };
+};
 
 const captioned = (files: string[]): DiaryImage[] =>
   files.map((file) => ({ src: COMMUNITY + file, alt: programImageCaption(file) ?? "Ảnh hoạt động của Sunshine Center" }));
@@ -50,6 +53,27 @@ export const PHOTO_ALBUMS: PhotoAlbum[] = [
       ]),
     ],
   ),
+  {
+    id: "fansipan-thang-12-duong-leo",
+    title: "Trên đường leo Fansipan, tháng 12/2026",
+    note: "Từ bài khởi động trước bình minh tới chân cột cờ trên đỉnh.",
+    href: "/programs/chinh-phuc-fansipan-thang-12-2026#program-video",
+    linkLabel: "Xem video chuyến đi",
+    photos: [
+      extra("fansipan-t12-leo-khoi-dong-san-3x2.jpg", "Cả đoàn giơ cao hai tay khởi động trên sân lúc trời còn tối"),
+      extra("fansipan-t12-leo-ca-doan-xuat-phat-3x2.jpg", "Cả đoàn chụp ảnh chung với băng rôn Chinh Phục Fansipan trước cánh rừng, sẵn sàng lên đường"),
+      extra("fansipan-t12-leo-doi-mu-do-3x2.jpg", "Đội mũ đỏ nắm tay quyết tâm trên bãi cỏ dưới trời xanh"),
+      extra("fansipan-t12-leo-nhom-giua-rung-3x2.jpg", "Một đội đông thành viên vẫy tay giữa rừng cây đầy nắng"),
+      extra("fansipan-t12-leo-vay-tay-trong-rung-3x2.jpg", "Các thành viên giơ tay chào khi đi qua cánh rừng"),
+      extra("fansipan-t12-leo-do-nhau-xuong-da-3x2.jpg", "Một thành viên đưa tay đỡ bạn cùng đoàn bước xuống vách đá"),
+      extra("fansipan-t12-leo-thang-sat-3x2.jpg", "Các thành viên tươi cười leo qua đoạn thang sắt giữa rừng trúc"),
+      extra("fansipan-t12-leo-tam-nguoi-truoc-nui-3x2.jpg", "Tám thành viên khoanh tay đứng thành hàng trước dãy núi"),
+      extra("fansipan-t12-leo-nhom-tren-da-3x2.jpg", "Một đội ngồi nghỉ bên sườn núi, hai người phía sau vẫy cờ"),
+      extra("fansipan-t12-leo-nam-nguoi-suon-nui-3x2.jpg", "Năm thành viên chống gậy, tạo dáng vui vẻ trên sườn núi"),
+      extra("fansipan-t12-leo-doi-dai-bang-lua-3x2.jpg", "Đội 1 Đại Bàng Lửa cầm băng rôn bên chóp Fansipan"),
+      extra("fansipan-t12-leo-chan-cot-co-3x2.jpg", "Các thành viên đứng dưới chân cột cờ, trước hàng chữ Fansipan 3.143m"),
+    ].map(withRatio),
+  },
   diaryAlbum(
     "chinh-phuc-fansipan-noc-nha-dong-duong",
     "Đường rừng, mùa hoa, những gốc cây cổ thụ và ruộng bậc thang mùa lúa.",
