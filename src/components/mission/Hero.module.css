@@ -127,7 +127,7 @@
 }
 
 .cta:hover .ctaArrow {
-  transform: translate(2px, -2px);
+  transform: translateY(2px);
 }
 
 .kicker {

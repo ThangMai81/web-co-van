@@ -59,7 +59,7 @@ export function Hero() {
           <a className={styles.cta} href="#mission">
             Khám phá sứ mệnh
             <span className={styles.ctaArrow} aria-hidden="true">
-              ↗
+              ↓
             </span>
           </a>
         </div>

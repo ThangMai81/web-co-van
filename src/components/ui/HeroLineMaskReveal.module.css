@@ -5,6 +5,9 @@
 @media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .mask:not(.releaseOverflowAfterReveal) {
     overflow: hidden;
+    /* Chừa chỗ cho đuôi chữ g, p và dấu nặng ở dòng cuối: khung ôm sát dòng chữ sẽ cắt mất ("một" thành "môt"). */
+    padding-bottom: 14px;
+    margin-bottom: -14px;
   }
 
   .mask:not(.releaseOverflowAfterReveal) > * {
@@ -20,7 +23,7 @@
 
 @keyframes hero-line-mask-rise {
   from {
-    transform: translateY(100%);
+    transform: translateY(calc(100% + 14px));
   }
 
   to {
