@@ -3,6 +3,7 @@ import { siteUrl } from "@/lib/siteUrl";
 import { contactHref } from "@/lib/contactHref";
 import { JsonLd } from "@/components/seo/JsonLd";
 import CourseGrid from "@/components/courses/CourseGrid";
+import { CourseFAQ } from "@/components/courses/CourseFAQ";
 import { CourseGuide } from "@/components/courses/CourseGuide";
 import { CourseClosingCTA } from "@/components/courses/CourseClosingCTA";
 import CourseFilterBar from "@/components/courses/CourseFilterBar";
@@ -222,6 +223,7 @@ export default async function CoursesPage({
 
       {/* === VÙNG 4: GỢI Ý CHỌN KHÓA HỌC === */}
       <CourseGuide activeCategory={category} />
+      <CourseFAQ />
       <CourseClosingCTA />
     </main>
   );
