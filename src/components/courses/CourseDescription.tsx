@@ -12,17 +12,20 @@ function sameText(a: string, b: string) {
 }
 
 // Lợi ích thường được nhập lại thành bản rút gọn của một "Nội dung nổi bật" (vd. "Tạo tính tự lập, chủ động").
-// Coi là trùng khi ≥85% số từ của lợi ích nằm trong cùng một điểm nổi bật (đo trên 5 khóa: trùng 0,9–1, khác ≤0,64).
+// Coi là trùng khi ≥85% số từ của lợi ích đã có trong các điểm nổi bật cộng lại (đo trên 5 khóa: trùng 0,9–1, khác ≤0,73).
 function words(value: string) {
   return value.normalize("NFC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 function coveredBy(item: string, candidates: string[]) {
   const itemWords = words(item);
   if (itemWords.length === 0) return false;
-  return candidates.some((candidate) => {
-    const pool = new Set(words(candidate));
-    return itemWords.filter((word) => pool.has(word)).length / itemWords.length >= 0.85;
-  });
+  const pool = new Set(candidates.flatMap(words));
+  return itemWords.filter((word) => pool.has(word)).length / itemWords.length >= 0.85;
+}
+
+/** Tới 8 dòng thì hiện hết (đây là phần khách cần đọc nhất, giấu vài dòng ngắn chỉ thêm một lần bấm); dài hơn mới thu gọn còn 4. */
+function shownCount(items: string[]) {
+  return items.length <= 8 ? items.length : 4;
 }
 
 export default function CourseDescription({
@@ -37,11 +40,13 @@ export default function CourseDescription({
   const bullets = (detail?.descriptionBullets ?? []).filter(
     (line) => line.trim() && !sameText(line, description),
   );
-  const extraBullets = bullets.slice(2);
+  const shownBullets = shownCount(bullets);
+  const extraBullets = bullets.slice(shownBullets);
   const extraBulletsId = useId();
   const [expanded, setExpanded] = useState(false);
   const highlights = course.highlights.filter((item) => item.trim() && !sameText(item, description));
-  const extraHighlights = highlights.slice(2);
+  const shownHighlights = shownCount(highlights);
+  const extraHighlights = highlights.slice(shownHighlights);
   const extraHighlightsId = useId();
   const [highlightsExpanded, setHighlightsExpanded] = useState(false);
   const benefits = (detail?.benefits ?? []).filter(
@@ -70,7 +75,7 @@ export default function CourseDescription({
 
           {bullets.length > 0 && (
             <ul className={`list-disc space-y-2 pl-5 font-medium text-blue/90 ${description ? "mt-5" : ""}`}>
-              {bullets.slice(0, 2).map((line, idx) => (
+              {bullets.slice(0, shownBullets).map((line, idx) => (
                 <li key={idx}>{line}</li>
               ))}
             </ul>
@@ -86,7 +91,7 @@ export default function CourseDescription({
                 className={`${styles.extraBulletsInner} list-disc space-y-2 pl-5 font-medium text-blue/90`}
               >
                 {extraBullets.map((line, idx) => (
-                  <li key={idx + 2}>{line}</li>
+                  <li key={idx + shownBullets}>{line}</li>
                 ))}
               </ul>
             </div>
@@ -116,7 +121,7 @@ export default function CourseDescription({
             Nội dung nổi bật
           </h3>
           <ul className="list-disc space-y-1 pl-5 font-medium text-blue/90">
-            {highlights.slice(0, 2).map((item, idx) => (
+            {highlights.slice(0, shownHighlights).map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
           </ul>
@@ -131,7 +136,7 @@ export default function CourseDescription({
                 className={`${styles.extraBulletsInner} list-disc space-y-1 pl-5 font-medium text-blue/90`}
               >
                 {extraHighlights.map((item, idx) => (
-                  <li key={idx + 2}>{item}</li>
+                  <li key={idx + shownHighlights}>{item}</li>
                 ))}
               </ul>
             </div>

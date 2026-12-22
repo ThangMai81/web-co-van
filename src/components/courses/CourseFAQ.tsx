@@ -14,7 +14,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Con tôi có thể học khóa nào?",
-    a: "Khai Tâm Định Vị là khóa dành cho trẻ, học sáng Chủ nhật: giúp con xây gốc rễ giá trị sống, biết đặt và theo đuổi mục tiêu.",
+    a: "Khai Tâm Định Vị là khóa dành cho trẻ từ 7–14 tuổi, học sáng Chủ nhật: giúp con xây gốc rễ giá trị sống, biết đặt và theo đuổi mục tiêu.",
     link: { href: "/courses/khai-tam-dinh-vi", label: "Xem khóa Khai Tâm Định Vị" },
   },
   {

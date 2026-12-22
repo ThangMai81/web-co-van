@@ -95,9 +95,12 @@ export default function CourseGallery({
                 item.kind === "poster" ? "rounded-xl" : ""
               }`}
             />
-            <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-blue shadow">
-              {item.kind === "poster" ? "Poster chính thức" : "Ảnh thực tế"}
-            </span>
+            {/* Không gắn nhãn lên poster: nhãn che logo hoặc số điện thoại in sẵn, mà nhìn là biết poster. */}
+            {item.kind === "photo" && (
+              <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-blue shadow">
+                Ảnh thực tế
+              </span>
+            )}
             <span className="pointer-events-none absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-yellow text-blue opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
               <Expand size={16} aria-hidden="true" />
             </span>
