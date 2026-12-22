@@ -60,7 +60,7 @@ export function Founder() {
               {FOUNDER_STATS.map((stat) => (
                 <div
                   key={stat.label}
-                  className="group relative flex-1 overflow-hidden rounded-2xl border border-blue/10 bg-white p-5 text-left shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-yellow/60 hover:shadow-lg hover:shadow-blue/10 sm:p-6"
+                  className="group relative flex-1 overflow-hidden rounded-2xl border border-blue/10 bg-white p-5 max-[359px]:p-4 text-left shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-yellow/60 hover:shadow-lg hover:shadow-blue/10 sm:p-6"
                 >
                   <span
                     aria-hidden="true"
@@ -73,7 +73,7 @@ export function Founder() {
                   <stat.icon size={20} className="relative mb-3 text-blue/70" strokeWidth={1.8} aria-hidden="true" />
                   <div
                     data-founder-stat-value={stat.key}
-                    className="relative font-display text-3xl font-extrabold text-blue sm:text-4xl"
+                    className="relative font-display text-[length:min(var(--text-3xl),8.2vw)]/[1.2] font-extrabold text-blue sm:text-4xl"
                   >
                     {stat.value}
                   </div>
