@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 /** Ngày khởi hành chuyến leo núi #3 (giờ Việt Nam) — trùng với ngày đang hiển thị trên site. */
-export const DEPARTURE = new Date("2026-12-09T19:30:00+07:00").getTime();
-/** Hết ngày về của chuyến (9 Th12 — 14 Th12, 2026): sau mốc này chuyến đã kết thúc, không còn "đang đi". */
-export const RETURN_END = new Date("2026-12-14T23:59:59+07:00").getTime();
+export const DEPARTURE = new Date("2026-12-10T00:00:00+07:00").getTime();
+/** Hết ngày về của chuyến (10 Th12 — 13 Th12, 2026): sau mốc này chuyến đã kết thúc, không còn "đang đi". */
+export const RETURN_END = new Date("2026-12-13T23:59:59+07:00").getTime();
 
 type Parts = { days: number; hours: number; minutes: number; seconds: number };
 

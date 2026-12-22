@@ -6,7 +6,7 @@ import { telHref } from "@/lib/phone";
 const TRIP_HIGHLIGHTS: { icon: LucideIcon; label: string; desc: string }[] = [
   { icon: Mountain, label: "3.143m", desc: "Độ cao đỉnh Fansipan" },
   { icon: Flag, label: "Lần thứ 3", desc: "Hành trình leo núi của Sunshine" },
-  { icon: CalendarDays, label: "9–14 Th12", desc: "Khởi hành tối 9/12 từ Hà Nội" },
+  { icon: CalendarDays, label: "10–13 Th12", desc: "Bốn ngày ở Sa Pa" },
   { icon: Compass, label: "Đồng hành", desc: "Cùng Coach Yến Lê" },
 ];
 
@@ -64,7 +64,7 @@ export function NextTripSection() {
             <Reveal direction="right">
               <div className="relative rounded-xl border-2 border-yellow/40 bg-white/5 p-6">
                 <div className="mb-1 font-mono text-xs font-bold text-white/70">
-                  9 Th12 – 14 Th12, 2026
+                  10 Th12 – 13 Th12, 2026
                 </div>
                 <div className="my-3 font-display text-xl font-bold text-white">
                   <TripSignupTitle />

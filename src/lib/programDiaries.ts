@@ -19,9 +19,9 @@ const KINABALU = "/images/programs/community/kinabalu-t7-";
 
 export const PROGRAM_DIARIES: Record<ProgramDiarySlug, ProgramDiary> = {
   "chinh-phuc-fansipan-thang-12-2026": {
-    intro: "Từ tối 09/12 đến 14/12/2026: những ngày cùng nhau ở Sa Pa, lên đỉnh Fansipan và trở về với nhiều câu chuyện để kể.",
+    intro: "Từ 10 đến 13/12/2026: những ngày cùng nhau ở Sa Pa, lên đỉnh Fansipan và trở về với nhiều câu chuyện để kể.",
     stats: [
-      { value: "09–14/12", label: "Khởi hành tối 09/12 từ Hà Nội" },
+      { value: "10–13/12", label: "Bốn ngày cùng nhau ở Sa Pa" },
       { value: "64", label: "Thành viên đăng ký đoàn" },
       { value: "18/18", label: "Người trả lời khảo sát sẵn lòng giới thiệu chương trình" },
       { value: "21", label: "Buổi Zoom đồng hành sau chuyến đi" },
