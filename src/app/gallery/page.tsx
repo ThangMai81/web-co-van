@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { breadcrumbSchema } from "@/lib/breadcrumbSchema";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
+import { SharePageButton } from "@/components/ui/SharePageButton";
 import { PHOTO_ALBUMS } from "@/lib/photoAlbums";
 import { shareImageMeta } from "@/lib/shareImage";
 
@@ -69,6 +70,7 @@ export default function Page() {
         <div className="mx-auto max-w-[var(--page-w)] px-6 pb-8">
           <PhotoAlbums albums={PHOTO_ALBUMS} />
           <JourneyVideos />
+          <SharePageButton title="Thư viện ảnh Sunshine Center" label="Gửi thư viện ảnh cho bạn bè" />
         </div>
       </main>
       <SiteFooter />

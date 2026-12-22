@@ -7,7 +7,7 @@ import { Check, Share2 } from "lucide-react";
  * Gửi trang đang xem cho người khác. Điện thoại/máy tính bảng: mở bảng chia sẻ của máy (Zalo, Messenger, tin nhắn…).
  * Máy tính hoặc máy không có bảng chia sẻ: sao chép link.
  */
-export function SharePageButton({ title }: { title: string }) {
+export function SharePageButton({ title, label = "Gửi trang này cho bạn bè" }: { title: string; label?: string }) {
   const [result, setResult] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -43,7 +43,7 @@ export function SharePageButton({ title }: { title: string }) {
         className="inline-flex min-h-11 items-center gap-2 rounded-full border border-blue/20 bg-white px-6 py-2.5 text-sm font-semibold text-blue transition-colors hover:border-blue/40 hover:bg-blue/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
       >
         <Icon className="h-4 w-4" aria-hidden="true" />
-        Gửi trang này cho bạn bè
+        {label}
       </button>
       <p role="status" className="mt-2 min-h-5 text-sm text-blue/70">
         {result === "copied" && "Đã sao chép link, bạn dán vào tin nhắn nhé."}
