@@ -13,6 +13,7 @@ const FOOT_LINKS = [
   { href: "/coaching", label: "Coaching 1:1" },
   { href: "/mission", label: "Sứ mệnh" },
   { href: "/stories", label: "Câu chuyện học viên" },
+  { href: "/gallery", label: "Thư viện ảnh" },
 ];
 
 const SOCIAL_LINKS = [

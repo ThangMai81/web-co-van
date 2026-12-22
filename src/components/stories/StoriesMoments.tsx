@@ -24,10 +24,10 @@ export function StoriesMoments() {
               Những ngày đi cùng nhau
             </h2>
             <Link
-              href="/programs/chinh-phuc-fansipan-thang-12-2026#program-diary"
+              href="/gallery"
               className="inline-block py-1 font-semibold text-blue underline decoration-yellow decoration-2 underline-offset-4 transition hover:decoration-blue"
             >
-              Xem nhật ký Fansipan tháng 12/2026&nbsp;→
+              Xem cả thư viện ảnh&nbsp;→
             </Link>
           </div>
         </Reveal>

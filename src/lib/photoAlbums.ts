@@ -1,0 +1,100 @@
+import { PROGRAM_DIARIES, type DiaryImage } from "@/lib/programDiaries";
+import { PROGRAM_DIARY_CARDS, type ProgramDiarySlug } from "@/lib/programDiarySlugs";
+import { programImageCaption } from "@/lib/programImageCaptions";
+
+/**
+ * Các album của trang "Thư viện ảnh" (/gallery). Ảnh trong nhật ký hành trình được lấy tự động; ở đây chỉ khai thêm
+ * ảnh thư viện chương trình (mô tả tra theo tên file trong programImageCaptions) và ảnh chỉ dùng cho trang này.
+ * Không đưa ảnh chụp màn hình Zoom vào vì có tên người tham gia.
+ */
+export type AlbumPhoto = DiaryImage & { ratio: number };
+export type PhotoAlbum = { id: string; title: string; note: string; href: string; linkLabel: string; photos: AlbumPhoto[] };
+
+const COMMUNITY = "/images/programs/community/";
+
+// Tỉ lệ ảnh ghi sẵn ở cuối tên file: "-2x1" hoặc "-4x3".
+const withRatio = (image: DiaryImage): AlbumPhoto => ({ ...image, ratio: /-2x1\.\w+$/.test(image.src) ? 2 : 4 / 3 });
+
+const captioned = (files: string[]): DiaryImage[] =>
+  files.map((file) => ({ src: COMMUNITY + file, alt: programImageCaption(file) ?? "Ảnh hoạt động của Sunshine Center" }));
+
+const extra = (file: string, alt: string): DiaryImage => ({ src: COMMUNITY + file, alt });
+
+function diaryAlbum(slug: ProgramDiarySlug, id: string, note: string, lead: DiaryImage[], more: DiaryImage[]): PhotoAlbum {
+  const diaryImages = PROGRAM_DIARIES[slug].chapters.flatMap((chapter) => chapter.images);
+  return {
+    id,
+    title: PROGRAM_DIARY_CARDS[slug].label,
+    note,
+    href: `/programs/${slug}#program-diary`,
+    linkLabel: "Đọc nhật ký chuyến đi",
+    photos: [...lead, ...diaryImages, ...more].map(withRatio),
+  };
+}
+
+export const PHOTO_ALBUMS: PhotoAlbum[] = [
+  diaryAlbum(
+    "chinh-phuc-fansipan-thang-12-2026",
+    "fansipan-thang-12",
+    "Bản Cát Cát, biển mây trên đỉnh và đêm Gala ở Sa Pa.",
+    [extra("fansipan-t12-ban-cong-nhom-ban-2x1.jpg", "Bảy thành viên giơ tay cười rạng rỡ trên ban công, phía sau là núi và mây")],
+    [
+      extra("fansipan-t12-bua-com-chung-2x1.jpg", "Các thành viên quây quần trò chuyện quanh bàn ăn"),
+      extra("fansipan-t12-ca-doan-nhan-qua-2x1.jpg", "Cả đoàn đeo vòng hoa hướng dương, cầm giấy chứng nhận và túi quà ở Lan Rừng Retreat"),
+      ...captioned([
+        "fansipan-t12-thac-tinh-yeu-cover-4x3.jpg",
+        "fansipan-t12-cat-cat-bac-thang-gallery-4x3.jpg",
+        "fansipan-t12-gala-san-khau-gallery-4x3.jpg",
+        "fansipan-t12-gala-banh-kem-gallery-4x3.jpg",
+      ]),
+    ],
+  ),
+  diaryAlbum(
+    "chinh-phuc-fansipan-noc-nha-dong-duong",
+    "fansipan-thang-8",
+    "Đường rừng, mùa hoa và những gốc cây cổ thụ trên đường lên đỉnh.",
+    captioned(["fansipan-doan-dong-co-cover-4x3.jpg"]),
+    [
+      extra("fansipan-t8-duong-rung-dang-tay-2x1.jpg", "Các thành viên dang tay chào trên đường rừng, phía sau là cả đoàn đang đi tới"),
+      extra("fansipan-t8-nghi-than-cay-2x1.jpg", "Năm thành viên ngồi nghỉ trên thân cây lớn giữa rừng"),
+      extra("fansipan-t8-doi-hoa-ba-ban-2x1.jpg", "Ba thành viên tươi cười trên sườn đồi đầy hoa rừng tím hồng"),
+      extra("fansipan-t8-rung-vay-tay-2x1.jpg", "Hai thành viên giơ tay vui cười giữa rừng cây"),
+      ...captioned(["fansipan-doan-chum-tay-gallery-4x3.jpg", "fansipan-doan-nghi-rung-gallery-4x3.jpg", "fansipan-coach-yen-gallery-4x3.jpg", "fansipan-hoc-vien-tren-song-nui-gallery-4x3.jpg"]),
+    ],
+  ),
+  diaryAlbum(
+    "kinabalu-gap-go-chinh-minh",
+    "kinabalu-thang-7",
+    "Vách đá granite, đỉnh Low’s Peak và chiều ở Kota Kinabalu.",
+    captioned(["kinabalu-doan-dinh-cover-4x3.jpg"]),
+    captioned(["kinabalu-vuot-vach-da-gallery-4x3.jpg", "kinabalu-nghi-tren-da-gallery-4x3.jpg", "kinabalu-t7-thanh-duong-trai-tim-gallery-4x3.jpg", "kinabalu-doan-san-bay-gallery-4x3.jpg"]),
+  ),
+  {
+    id: "off-chua-lanh",
+    title: "Off chữa lành",
+    note: "Suối mát, biển xanh và những vòng tròn chia sẻ.",
+    href: "/programs/off-chua-lanh-thang-6",
+    linkLabel: "Xem chương trình",
+    photos: captioned([
+      "off-chua-lanh-doan-suoi-cover-4x3.jpg",
+      "off-chua-lanh-tam-suoi-cover-4x3.jpg",
+      "off-chua-lanh-cheo-sup-gallery-4x3.jpg",
+      "off-chua-lanh-doan-bai-bien-gallery-4x3.jpg",
+      "off-chua-lanh-vong-tron-chia-se-gallery-4x3.jpg",
+    ]).map(withRatio),
+  },
+  {
+    id: "trai-he",
+    title: "Trại hè",
+    note: "Các bạn nhỏ cùng chơi, cùng đi rừng và cùng lớn lên.",
+    href: "/programs/trai-he-khai-tam-2027",
+    linkLabel: "Xem chương trình",
+    photos: captioned([
+      "trai-he-thieu-nhi-cover-4x3.jpg",
+      "trai-he-tro-choi-doan-doi-gallery-4x3.jpg",
+      "trai-he-co-yen-cung-cac-ban-gallery-4x3.jpg",
+      "trai-he-nhom-vuot-rung-gallery-4x3.jpg",
+      "trai-he-co-yen-bien-may-gallery-4x3.jpg",
+    ]).map(withRatio),
+  },
+];
