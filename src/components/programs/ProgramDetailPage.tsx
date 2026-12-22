@@ -8,6 +8,7 @@ import ProgramDiary from "./ProgramDiary";
 import ProgramHighlights from "./ProgramHighlights";
 import ProgramGallery from "./ProgramGallery";
 import ProgramRegistration from "./ProgramRegistration";
+import UpcomingPrograms from "./UpcomingPrograms";
 import { ProgramClosingCTA } from "./ProgramClosingCTA";
 import type { Program } from "@/types/program";
 import { fetchDetailRouteData } from "@/lib/detailRouteFetch";
@@ -268,6 +269,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
+        {program.status === "past" && <UpcomingPrograms />}
         <ProgramClosingCTA programTitle={program.title} isPast={program.status === "past"} />
       </main>
       <SiteFooter />
