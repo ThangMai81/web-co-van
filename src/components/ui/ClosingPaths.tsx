@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/animation/Reveal";
+import { SharePageButton } from "./SharePageButton";
 import styles from "./ClosingPaths.module.css";
 
 export type ClosingPath = {
@@ -19,12 +20,15 @@ export function ClosingPaths({
   title,
   lead,
   paths,
+  shareTitle,
 }: {
   id: string;
   icon: LucideIcon;
   title: string;
   lead: string;
   paths: ClosingPath[];
+  /** Trang chi tiết: tên khóa/chương trình để hiện nút gửi trang cho bạn bè. */
+  shareTitle?: string;
 }) {
   return (
     <section
@@ -97,6 +101,7 @@ export function ClosingPaths({
             );
           })}
         </ul>
+        {shareTitle && <SharePageButton title={shareTitle} />}
       </div>
     </section>
   );

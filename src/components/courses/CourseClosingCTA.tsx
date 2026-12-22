@@ -8,6 +8,7 @@ export function CourseClosingCTA({ courseTitle }: { courseTitle?: string } = {})
     <ClosingPaths
       id="course-closing-heading"
       icon={GraduationCap}
+      shareTitle={courseTitle}
       title="Bước tiếp theo trên hành trình học"
       lead="Chưa chắc khóa nào hợp với mình? Chọn một cách bên dưới — đội ngũ Sunshine Center sẽ gợi ý cùng bạn."
       paths={[

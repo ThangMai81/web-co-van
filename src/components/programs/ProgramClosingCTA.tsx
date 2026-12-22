@@ -8,6 +8,7 @@ export function ProgramClosingCTA({ programTitle, isPast = false }: { programTit
     <ClosingPaths
       id="program-closing-heading"
       icon={Compass}
+      shareTitle={programTitle}
       title="Hành trình tiếp theo đang chờ bạn"
       lead="Chọn một bước nhỏ để bắt đầu — đội ngũ Sunshine Center luôn sẵn sàng đồng hành cùng bạn."
       paths={[
