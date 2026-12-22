@@ -54,7 +54,8 @@ export function TripMoments() {
                 src={m.src}
                 alt={m.alt}
                 fill
-                sizes="(min-width: 1024px) 12rem, 30vw"
+                // Ảnh 2:1 cắt vào khung 4:3 nên cần rộng gấp 1,5 lần khung mới đủ nét.
+                sizes="(min-width: 1024px) 23rem, 45vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>

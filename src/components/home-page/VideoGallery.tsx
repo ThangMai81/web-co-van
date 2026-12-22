@@ -191,7 +191,9 @@ export function VideoGallery() {
                           ? `(min-width: 1024px) 50vw, ${videos.length % 2 === 1 ? "100vw" : "(min-width: 640px) 50vw, 100vw"}`
                           : span === 4
                             ? "(min-width: 1024px) 100vw, (min-width: 640px) 50vw, 100vw"
-                            : "(min-width: 1024px) 25vw, 50vw"
+                            : span === 2
+                              ? "50vw"
+                              : "(min-width: 1024px) 25vw, 50vw"
                       }
                       className={`${styles.thumbImg} object-cover`}
                     />

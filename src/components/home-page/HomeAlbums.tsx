@@ -40,7 +40,7 @@ export function HomeAlbums() {
                     // Tên album ngay dưới ảnh đã là chữ của link.
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    sizes="(min-width: 1024px) 28vw, 58vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </span>
