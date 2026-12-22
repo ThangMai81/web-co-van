@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent, TouchEvent as ReactTouchEvent } from "react";
 import { programImageCaption } from "@/lib/programImageCaptions";
+
+/** Vuốt ngang tối thiểu (px) để tính là chuyển ảnh. */
+const SWIPE_MIN_PX = 48;
 
 type ProgramGalleryImageViewerProps = {
   programTitle: string;
@@ -142,6 +145,35 @@ export default function ProgramGalleryImageViewer({
     }
   };
 
+  // Tải sẵn ảnh kế tiếp: vuốt hoặc bấm "Ảnh tiếp" là thấy ngay. Bật tiết kiệm dữ liệu thì thôi.
+  const nextSrc = activeIndex === null ? undefined : images[activeIndex + 1];
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!nextSrc || connection?.saveData) return;
+    const preload = new window.Image();
+    preload.src = nextSrc;
+  }, [nextSrc]);
+
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const handleTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
+    // Hai ngón, hoặc trang đang được chụm phóng to: khách đang xem chi tiết, không phải chuyển ảnh.
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.05;
+    const touch = event.touches[0];
+    touchStartRef.current =
+      event.touches.length === 1 && !zoomed ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+  const handleTouchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || activeIndex === null) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const target = activeIndex + (dx < 0 ? 1 : -1);
+    if (target >= 0 && target < images.length) onSelect(target);
+  };
+
   return (
     <dialog
       ref={dialogRef}
@@ -177,9 +209,16 @@ export default function ProgramGalleryImageViewer({
                 {programTitle} — {isDemoPlaceholder ? "ảnh minh họa" : "ảnh"} {activeIndex + 1} / {images.length}
               </h2>
               <p id={instructionsId} className="mt-1 text-xs leading-relaxed text-white/75">
-                {images.length > 1
-                  ? "Dùng phím mũi tên để duyệt ảnh, Escape để đóng; ảnh gốc luôn có thể mở riêng."
-                  : "Nhấn Escape để đóng; ảnh gốc luôn có thể mở riêng."}
+                <span className="pointer-coarse:hidden">
+                  {images.length > 1
+                    ? "Dùng phím mũi tên để duyệt ảnh, Escape để đóng; ảnh gốc luôn có thể mở riêng."
+                    : "Nhấn Escape để đóng; ảnh gốc luôn có thể mở riêng."}
+                </span>
+                <span className="hidden pointer-coarse:inline">
+                  {images.length > 1
+                    ? "Vuốt sang trái hoặc phải để xem ảnh khác."
+                    : "Mở ảnh gốc để phóng to."}
+                </span>
               </p>
             </div>
             <a
@@ -201,7 +240,14 @@ export default function ProgramGalleryImageViewer({
             </button>
           </div>
 
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-white/5">
+          <div
+            className="relative min-h-0 flex-1 touch-pan-y touch-pinch-zoom overflow-hidden rounded-xl bg-white/5"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={() => {
+              touchStartRef.current = null;
+            }}
+          >
             {!imageFailed && (
               <Image
                 src={imageSrc}
