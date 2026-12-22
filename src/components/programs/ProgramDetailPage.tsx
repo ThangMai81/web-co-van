@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import ProgramHero from "./ProgramHero";
 import ProgramVideo from "./ProgramVideo";
@@ -77,6 +78,12 @@ export async function getProgram(slug: string): Promise<Program | null> {
   );
 }
 
+/** Album chung theo loại (thư viện ảnh), cho trang chưa có nhật ký riêng. Ảnh trong album có thể thuộc nhiều đợt khác nhau. */
+const CATEGORY_ALBUMS: Partial<Record<Program["category"], { id: string; label: string }>> = {
+  "off-chua-lanh": { id: "off-chua-lanh", label: "Xem album Off chữa lành" },
+  "trai-he": { id: "trai-he", label: "Xem album Trại hè" },
+};
+
 export default async function ProgramDetailPage({ slug }: { slug: string }) {
   const program = await getProgram(slug);
   if (!program) notFound();
@@ -97,6 +104,7 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
   const hasStats = stats.length > 0;
   const hasStructuredContent = hasHighlights || hasStats;
   const hasGallery = galleryImages.length > 0;
+  const categoryAlbum = CATEGORY_ALBUMS[program.category];
   const diary = hasProgramDiary(slug) ? PROGRAM_DIARIES[slug] : undefined;
   const hasRegistration = program.registration?.isOpen === true;
   const contactPhone = program.registration?.contactPhone;
@@ -254,6 +262,16 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
                   revealAccent={slug === "chinh-phuc-fansipan-noc-nha-dong-duong"}
                   revealEntries={slug !== "chinh-phuc-fansipan-noc-nha-dong-duong"}
                 />
+                {categoryAlbum && !diary && (
+                  <p className="mt-6 text-center">
+                    <Link
+                      href={`/gallery#${categoryAlbum.id}`}
+                      className="inline-flex min-h-11 items-center text-sm font-bold text-blue underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-blue"
+                    >
+                      {categoryAlbum.label}&nbsp;→
+                    </Link>
+                  </p>
+                )}
               </div>
             </div>
           </section>
