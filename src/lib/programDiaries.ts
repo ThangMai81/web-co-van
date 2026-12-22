@@ -32,7 +32,7 @@ export const PROGRAM_DIARIES: Record<ProgramDiarySlug, ProgramDiary> = {
         label: "Chặng 1 · 10/12",
         title: "Đường lên đỉnh",
         album: { id: "fansipan-thang-12-duong-leo", label: "Xem thêm ảnh trên đường leo" },
-        text: "Buổi sáng, cả đoàn chụp chung một tấm ảnh rồi lên đường. Hành trình đi qua rừng cây, vách đá và sườn núi đầy nắng, chỗ nào khó thì có bạn đưa tay đỡ.",
+        text: "Buổi sáng, bốn đội Đại Bàng Lửa, Gia Đình, Khát Vọng và Tỏa Sáng cầm băng rôn chụp ảnh, rồi cả đoàn cùng lên đường. Hành trình đi qua rừng cây, vách đá và sườn núi đầy nắng, chỗ nào khó thì có bạn đưa tay đỡ.",
         images: [{ src: `${T12}duong-len-ca-doan-xuat-phat-2x1.jpg`, alt: "Cả đoàn chụp ảnh chung với băng rôn Chinh Phục Fansipan ở điểm xuất phát" },
           { src: `${T12}duong-len-nam-tay-2x1.jpg`, alt: "Sáu thành viên áo vàng nắm tay nhau giơ cao trên sườn núi Hoàng Liên Sơn" },
           { src: `${T12}duong-len-do-nhau-2x1.jpg`, alt: "Một thành viên đưa tay đỡ bạn cùng đoàn bước qua vách đá" },
