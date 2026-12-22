@@ -3,6 +3,7 @@
  * Nguồn: ảnh/video trên Drive Sunshine Center (thư mục chuyến đi, ảnh nhiếp ảnh chặng leo "Fansipan/Máy 1" và "Fansipan/Không Logo", video Highlight 12.12, ảnh hội trường "Ảnh tại hội trường", clip bình minh trên đỉnh),
  * biểu mẫu thông tin đoàn (chỉ đếm số người), phiếu khảo sát sau chuyến đi (chỉ số liệu tổng hợp, không trích lời ai)
  * và bảng lịch 21 buổi Zoom sau chuyến đi. Không thêm chi tiết nào ngoài các nguồn đó.
+ * Chuyến tháng 8/2026: thư mục Drive "NHAT KY HANH TRINH FANSIPAN - anh da chon" (tên file ghi sẵn 6 chặng) và "fansipan ảnh (tour)".
  */
 export type DiaryStat = { value: string; label: string };
 export type DiaryImage = { src: string; alt: string };
@@ -10,6 +11,7 @@ export type DiaryChapter = { label: string; title: string; text: string; images:
 export type ProgramDiary = { intro: string; stats: DiaryStat[]; chapters: DiaryChapter[] };
 
 const T12 = "/images/programs/community/fansipan-t12-";
+const T8 = "/images/programs/community/fansipan-t8-";
 
 export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
   "chinh-phuc-fansipan-thang-12-2026": {
@@ -68,6 +70,66 @@ export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
         title: "21 buổi Zoom đồng hành",
         images: [],
         text: "Hành trình không dừng ở đỉnh núi: từ 19/12/2026, đoàn tiếp tục gặp nhau qua 21 buổi Zoom buổi tối (20:00–21:30, thứ Ba đến Chủ nhật).",
+      },
+    ],
+  },
+  "chinh-phuc-fansipan-noc-nha-dong-duong": {
+    intro: "Tháng 8/2026: đi bộ xuyên rừng, qua suối, qua những sườn núi phủ mây để đứng bên chóp Fansipan 3.143m.",
+    // Số liệu chuyến đi đã có ở khối thống kê của trang nên không lặp lại ở đây.
+    stats: [],
+    chapters: [
+      {
+        label: "Chặng 1",
+        title: "Xuất phát",
+        text: "Ba lô lên vai, cả đoàn nối nhau thành một hàng dài trên con đường đá nhỏ dẫn vào rừng.",
+        images: [
+          { src: `${T8}xuat-phat-hang-dai-2x1.jpg`, alt: "Cả đoàn đeo ba lô nối nhau thành hàng dài trên con đường đá vào rừng" },
+        ],
+      },
+      {
+        label: "Chặng 2",
+        title: "Vượt suối, xuyên rừng",
+        text: "Bước qua bờ đá bên dòng suối rồi đi sâu vào rừng, giữa những thân cây phủ rêu và nắng xuyên qua tán lá.",
+        images: [
+          { src: `${T8}vuot-suoi-2x1.jpg`, alt: "Các thành viên bước trên bờ đá qua dòng suối giữa rừng" },
+          { src: `${T8}xuyen-rung-2x1.jpg`, alt: "Đoàn leo núi đi thành hàng trong khu rừng ngập nắng" },
+        ],
+      },
+      {
+        label: "Chặng 3",
+        title: "Mùa hoa",
+        text: "Dọc đường mòn, hoa rừng tím hồng nở rộ. Mọi người dừng chân, cười đùa và chụp cho nhau vài tấm ảnh.",
+        images: [
+          { src: `${T8}mua-hoa-dang-tay-2x1.jpg`, alt: "Các thành viên tươi cười dang tay bên khóm hoa rừng tím hồng" },
+          { src: `${T8}mua-hoa-nhom-ban-2x1.jpg`, alt: "Năm bạn trẻ áo vàng khoanh tay đứng cạnh nhau giữa rừng" },
+        ],
+      },
+      {
+        label: "Chặng 4",
+        title: "Rừng cổ thụ",
+        text: "Nghỉ chân bên những gốc cây lớn và thân gỗ bắc ngang suối, cả nhóm lấy lại sức cho chặng dốc phía trước.",
+        images: [
+          { src: `${T8}rung-co-thu-cau-go-2x1.jpg`, alt: "Cả nhóm giơ tay vui mừng trên thân cây lớn bắc ngang dòng suối" },
+          { src: `${T8}rung-co-thu-nhom-2x1.jpg`, alt: "Sáu thành viên tạo dáng dưới gốc cây cổ thụ" },
+        ],
+      },
+      {
+        label: "Chặng 5",
+        title: "Trên sườn núi",
+        text: "Ra khỏi rừng, đường dốc men theo sườn núi xanh. Mây tràn xuống thung lũng ngay dưới chân.",
+        images: [
+          { src: `${T8}suon-nui-hang-dai-2x1.jpg`, alt: "Đoàn leo núi nối nhau lên dốc giữa sườn núi xanh rậm" },
+          { src: `${T8}suon-nui-giang-tay-2x1.jpg`, alt: "Một thành viên giơ cao hai tay giữa thung lũng phủ mây" },
+        ],
+      },
+      {
+        label: "Chặng 6",
+        title: "Chạm đỉnh 3.143m",
+        text: "Đỉnh Fansipan ngày hôm ấy phủ kín sương mù. Bên chóp “Top of Indochina”, lá cờ đỏ sao vàng tung bay trong gió.",
+        images: [
+          { src: `${T8}dinh-co-to-quoc-2x1.jpg`, alt: "Hai thành viên cầm cờ đỏ sao vàng bên chóp Fansipan trong sương mù" },
+          { src: `${T8}dinh-nam-tay-2x1.jpg`, alt: "Hai thành viên nắm tay nhau trước chóp Fansipan" },
+        ],
       },
     ],
   },
