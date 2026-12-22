@@ -248,14 +248,14 @@ export default async function ProgramDetailPage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
-        {diary && (
+        {diary && hasProgramDiary(slug) && (
           <section
             id="program-diary"
             aria-labelledby="program-diary-heading"
             className="scroll-mt-24 bg-cream"
           >
             <div className="mx-auto max-w-[var(--page-w)] px-6 py-14 md:py-16">
-              <ProgramDiary diary={diary} />
+              <ProgramDiary diary={diary} slug={slug} />
             </div>
           </section>
         )}

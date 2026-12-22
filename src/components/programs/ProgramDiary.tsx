@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import type { ProgramDiary as Diary } from "@/lib/programDiaries";
+import { PROGRAM_DIARY_CARDS, PROGRAM_DIARY_SLUGS, type ProgramDiarySlug } from "@/lib/programDiarySlugs";
 import ProgramGalleryImageViewer from "./ProgramGalleryImageViewer";
 
 /** "Nhật ký hành trình": các chặng của một chuyến đi đã diễn ra, kèm ảnh thật và vài con số tổng hợp. */
-export default function ProgramDiary({ diary }: { diary: Diary }) {
+export default function ProgramDiary({ diary, slug }: { diary: Diary; slug: ProgramDiarySlug }) {
   // Mọi ảnh của các chặng xếp thành một dãy để trình xem ảnh lớn chuyển qua lại được giữa các chặng.
   const allImages = diary.chapters.flatMap((chapter) => chapter.images);
   const sources = allImages.map((image) => image.src);
@@ -93,6 +95,35 @@ export default function ProgramDiary({ diary }: { diary: Diary }) {
           </li>
         ))}
       </ol>
+
+      <nav aria-labelledby="other-diaries-heading" className="mt-14 border-t border-blue/10 pt-8">
+        <h3 id="other-diaries-heading" className="font-display text-xl font-bold text-blue md:text-2xl">
+          Xem tiếp nhật ký khác
+        </h3>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+          {PROGRAM_DIARY_SLUGS.filter((other) => other !== slug).map((other) => (
+            <li key={other}>
+              <Link
+                href={`/programs/${other}#program-diary`}
+                className="group block rounded-2xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue"
+              >
+                <span className="relative block aspect-[2/1] overflow-hidden rounded-2xl bg-blue/10">
+                  <Image
+                    src={PROGRAM_DIARY_CARDS[other].image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 896px) 27rem, (min-width: 640px) 45vw, 90vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                </span>
+                <span className="mt-3 block font-semibold text-blue underline decoration-yellow decoration-2 underline-offset-4">
+                  {PROGRAM_DIARY_CARDS[other].label}&nbsp;→
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <ProgramGalleryImageViewer
         programTitle="Nhật ký hành trình"

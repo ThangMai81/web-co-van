@@ -7,6 +7,22 @@ export const PROGRAM_DIARY_SLUGS = [
 
 export type ProgramDiarySlug = (typeof PROGRAM_DIARY_SLUGS)[number];
 
+/** Tên ngắn và ảnh nhỏ của mỗi nhật ký, dùng cho dải "Xem tiếp nhật ký khác". */
+export const PROGRAM_DIARY_CARDS: Record<ProgramDiarySlug, { label: string; image: string }> = {
+  "chinh-phuc-fansipan-thang-12-2026": {
+    label: "Fansipan, tháng 12/2026",
+    image: "/images/programs/community/fansipan-t12-ban-cong-may-2x1.jpg",
+  },
+  "chinh-phuc-fansipan-noc-nha-dong-duong": {
+    label: "Fansipan, tháng 8/2026",
+    image: "/images/programs/community/fansipan-t8-suon-nui-hang-dai-2x1.jpg",
+  },
+  "kinabalu-gap-go-chinh-minh": {
+    label: "Kinabalu, tháng 7/2026",
+    image: "/images/programs/community/kinabalu-t7-ho-nuoc-co-to-quoc-2x1.jpg",
+  },
+};
+
 export function hasProgramDiary(slug: string): slug is ProgramDiarySlug {
   return (PROGRAM_DIARY_SLUGS as readonly string[]).includes(slug);
 }
