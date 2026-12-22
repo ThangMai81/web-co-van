@@ -46,7 +46,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
       url: "/programs",
       images: [shareImageMeta("/images/programs/community/fansipan-doan-dong-co-card-2x1.jpg", "Đoàn Sunshine Center mặc áo vàng chụp ảnh chung trong chuyến leo Fansipan")!],
     },
-    title: [...parts, "Chương trình"].join(" · "),
+    title: parts.length > 0 ? [...parts, "Chương trình"].join(" · ") : "Chương trình leo núi, trại hè, workshop",
     description:
       "Những hành trình trải nghiệm của Sunshine Center: leo núi Fansipan, Kinabalu, trại hè, workshop và Off chữa lành.",
   };

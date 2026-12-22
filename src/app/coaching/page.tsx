@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: "/coaching",
     images: [shareImageMeta("/images/coaching/hero-co-yen-ke-sach-4x3.jpg", "Coach Yến Lê ngồi bên kệ sách, tay cầm một cuốn sách")!],
   },
-  title: "Dịch vụ coaching 1:1",
+  title: "Coaching 1:1 tại Đà Nẵng và trực tuyến",
   description:
     "Coaching 1:1 cùng Sunshine Center: lắng nghe, làm rõ điều đang vướng và chọn một bước đi vừa sức cho hành trình của riêng bạn.",
 };

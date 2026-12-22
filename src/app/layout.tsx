@@ -24,7 +24,7 @@ const SITE_DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Sunshine Center — Giá trị tạo nên thương hiệu",
+    default: "Sunshine Center Đà Nẵng — Khai vấn, khóa học, trải nghiệm",
     template: "%s — Sunshine Center",
   },
   description: SITE_DESCRIPTION,

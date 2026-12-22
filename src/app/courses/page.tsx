@@ -43,7 +43,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
       url: "/courses",
       images: [shareImageMeta("/images/courses/hero-co-yen-viet-bang-16x10.jpg", "Coach Yến Lê giảng bài bên bảng Bánh xe cuộc đời")!],
     },
-    title: [...parts, "Khóa học"].join(" · "),
+    title: parts.length > 0 ? [...parts, "Khóa học"].join(" · ") : "Khóa học coach, chữa lành và trẻ em",
     description:
       "Các khóa học của Sunshine Center giúp bạn hiểu mình, chữa lành và phát triển, đồng hành cùng bạn từng bước một.",
   };
