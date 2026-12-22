@@ -40,8 +40,15 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgb(20 40 80 / 0.15) 0%, rgb(20 40 80 / 0.55) 45%, rgb(20 40 80 / 0.95) 100%);
+    linear-gradient(180deg, rgb(20 40 80 / 0.1) 0%, rgb(20 40 80 / 0.72) 52%, rgb(20 40 80 / 0.95) 100%);
   transition: background-color 500ms ease;
+}
+
+/* Điện thoại: ảnh cao 13rem ở trên, mờ dần vào nền xanh trước khi tới chữ */
+@media (max-width: 767.98px) {
+  .overlay {
+    background: linear-gradient(180deg, transparent 6.5rem, var(--color-blue) 12.5rem);
+  }
 }
 
 .panel:hover .overlay {

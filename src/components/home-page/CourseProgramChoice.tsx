@@ -96,17 +96,20 @@ export function CourseProgramChoice() {
             <Link
               key={choice.href}
               href={choice.href}
-              className={`${styles.panel} group flex min-h-[24rem] flex-col justify-end rounded-3xl bg-blue focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-[#fffaf2] md:min-h-[32rem]`}
+              className={`${styles.panel} group flex min-h-[24rem] flex-col justify-end rounded-3xl bg-blue pt-40 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-[#fffaf2] md:min-h-[32rem] md:pt-0`}
               style={{ "--d": `${i * 180}ms` } as CSSProperties}
             >
-              <Image
-                src={choice.image}
-                alt={choice.alt}
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className={`${styles.panelImage} -z-10 object-cover`}
-                style={{ objectPosition: choice.imagePosition }}
-              />
+              {/* Điện thoại: ảnh nằm trên, chữ nằm trên nền xanh bên dưới (thẻ hẹp, chữ phủ kín ảnh nên đè lên mặt người). */}
+              <span className="absolute inset-x-0 top-0 -z-10 h-52 overflow-hidden md:h-full">
+                <Image
+                  src={choice.image}
+                  alt={choice.alt}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className={`${styles.panelImage} object-cover`}
+                  style={{ objectPosition: choice.imagePosition }}
+                />
+              </span>
               <span className={styles.overlay} aria-hidden="true" />
 
               <div className={`${styles.content} relative z-10 p-7 md:p-10`}>
