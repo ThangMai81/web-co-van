@@ -6,11 +6,12 @@ import { contactHref } from "@/lib/contactHref";
 const SM_SPAN = ["sm:col-span-2", "sm:col-span-1"] as const;
 const XL_SPAN = ["", "xl:col-span-2", "xl:col-span-1"] as const;
 
-/** Ô cuối nhóm "Sắp diễn ra": chưa có lịch leo núi mới nên mời để lại thông tin. Hàng đã đủ 3 thẻ thì không cần. */
+/** Ô cuối nhóm "Sắp diễn ra": chưa có lịch leo núi mới nên mời để lại thông tin. Hàng đã đủ 3 thẻ thì không cần.
+ *  itemCount = 0 (lọc "Leo núi" mà chưa có chuyến sắp tới): đứng riêng thành một khối trên nhóm "Đã diễn ra". */
 export default function NextTripPromoCard({ itemCount }: { itemCount: number }) {
-  if (itemCount % 3 === 0) return null;
+  if (itemCount > 0 && itemCount % 3 === 0) return null;
   return (
-    <div className={`${SM_SPAN[itemCount % 2]} ${XL_SPAN[itemCount % 3]}`}>
+    <div className={itemCount > 0 ? `${SM_SPAN[itemCount % 2]} ${XL_SPAN[itemCount % 3]}` : undefined}>
       <Link
         href={contactHref({ concern: "chuyen_di_trai_nghiem", askAbout: "chuyến leo núi tiếp theo" })}
         className="group flex h-full flex-col justify-center gap-3 rounded-2xl border-2 border-dashed border-blue/25 bg-cream p-6 text-blue transition-colors hover:border-blue/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 md:p-8"

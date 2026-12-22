@@ -191,6 +191,7 @@ export default async function ProgramsPage({
                   endCard={!category || category === "leo-nui" ? <NextTripPromoCard itemCount={upcoming.length} /> : null}
                 />
               )}
+              {upcoming.length === 0 && category === "leo-nui" && <NextTripPromoCard itemCount={0} />}
               {past.length > 0 && (
                 <ProgramGroup
                   title="Đã diễn ra"
