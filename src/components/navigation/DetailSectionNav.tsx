@@ -19,7 +19,26 @@ export function DetailSectionNav({
   label: string;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  // Còn mục bị khuất ở mép nào thì mép đó mờ dần (thay cho thanh cuộn xám của trình duyệt).
+  const [hidden, setHidden] = useState({ left: false, right: false });
   const listRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const update = () => {
+      const left = list.scrollLeft > 4;
+      const right = list.scrollLeft + list.clientWidth < list.scrollWidth - 4;
+      setHidden((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+    };
+    update();
+    list.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      list.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [items]);
 
   useEffect(() => {
     if (items.length === 0) return;
@@ -74,7 +93,12 @@ export function DetailSectionNav({
     >
       <ul
         ref={listRef}
-        className="flex max-w-full gap-2 overflow-x-auto overscroll-x-contain px-1 py-1"
+        className="flex max-w-full gap-2 overflow-x-auto overscroll-x-contain px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={
+          hidden.left || hidden.right
+            ? { maskImage: `linear-gradient(to right, ${hidden.left ? "transparent" : "#000"}, #000 2.5rem calc(100% - 2.5rem), ${hidden.right ? "transparent" : "#000"})` }
+            : undefined
+        }
       >
         {items.map((item) => {
           const active = item.id === activeId;

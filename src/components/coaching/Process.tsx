@@ -679,7 +679,7 @@ export function Process() {
         <div ref={headingRef} className={wideLayout ? "col-span-2 max-w-2xl" : "mb-8 max-w-2xl md:mb-10"}>
           <p className="mb-3 font-mono text-sm font-bold uppercase tracking-[.18em] text-[#8a6300]">Từng bước rõ ràng</p>
           <h2 className="font-display text-3xl font-bold text-blue md:text-5xl">Quy trình đồng hành</h2>
-          <p className="mt-4 max-w-xl leading-7 text-blue/70">Bạn đã chọn người muốn gặp? Gửi lời nhắn từ hồ sơ của họ, rồi Sunshine Center sẽ hỗ trợ thống nhất lịch cho phiên đầu tiên.</p>
+          <p className="mt-4 max-w-xl leading-7 text-blue/70">Gửi lời nhắn ngay trên hồ sơ của coach, rồi Sunshine Center sẽ hỗ trợ thống nhất lịch cho phiên đầu tiên.</p>
         </div>
 
         <div
