@@ -260,7 +260,7 @@ export function MissionOverviewGroupPhotoParallax() {
         src="/images/mission/cong-dong-sunshine-dong-co-fansipan-12x5.jpg"
         alt="Cộng đồng Sunshine Center mặc áo vàng trên đồng cỏ hoa trong hành trình Fansipan"
         fill
-        sizes="100vw"
+        sizes="(max-width: 639px) 120vw, 100vw"
         className="object-cover"
       />
     </div>

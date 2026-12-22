@@ -45,7 +45,7 @@ export function StoriesMoments() {
                         src={`${COMMUNITY}${moment.file}`}
                         alt={programImageCaption(moment.file) ?? moment.label}
                         fill
-                        sizes={index === 0 ? "(min-width: 1024px) 38rem, 90vw" : "(min-width: 1024px) 19rem, 45vw"}
+                        sizes={index === 0 ? "(min-width: 1024px) 43rem, 90vw" : "(min-width: 1024px) 19rem, 45vw"}
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                       />
                     </div>

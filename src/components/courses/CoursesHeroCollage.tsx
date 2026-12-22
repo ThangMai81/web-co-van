@@ -27,7 +27,8 @@ const TILES: Tile[] = [
     label: "Trẻ em",
     Icon: Smile,
     className: "aspect-square",
-    sizes: "(min-width: 1024px) 235px, (min-width: 768px) 155px, 45vw",
+    // Ảnh 4:3 cắt vuông: cần rộng hơn khung 1/3.
+    sizes: "(min-width: 1024px) 312px, (min-width: 768px) 207px, 55vw",
   },
   {
     src: "/images/courses/hero-co-yen-tranh-huong-duong-1x1.jpg",

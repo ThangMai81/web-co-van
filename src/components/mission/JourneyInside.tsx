@@ -32,7 +32,7 @@ export function JourneyInside() {
           src="/images/mission/hanh-trinh-kinabalu-doan-dinh-2x1.jpg"
           alt="Đoàn Sunshine Center trên đỉnh núi Kinabalu, phía trên biển mây"
           fill
-          sizes="100vw"
+          sizes="(max-width: 639px) 150vw, 100vw"
           className="object-cover object-[60%_70%]"
         />
         <div

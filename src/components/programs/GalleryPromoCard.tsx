@@ -34,7 +34,7 @@ export default function GalleryPromoCard({ itemCount }: { itemCount: number }) {
             src="/images/programs/community/fansipan-t12-leo-tam-nguoi-truoc-nui-3x2.jpg"
             alt=""
             fill
-            sizes="(min-width: 1280px) 30rem, (min-width: 640px) 60vw, 100vw"
+            sizes="(min-width: 1280px) 35rem, (min-width: 640px) 60vw, 100vw"
             className="object-cover"
           />
         </div>

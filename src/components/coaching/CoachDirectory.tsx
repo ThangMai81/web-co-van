@@ -643,15 +643,17 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
                   const sequenceIndex = arcCenterSequence + slot;
                   const coach = visibleCoaches[wrapIndex(sequenceIndex, visibleCoaches.length)];
                   const featured = slot === 0;
+                  // Thẻ giữa rộng gấp hơn hai lần các thẻ bên: khai đúng cỡ để chân dung không bị mờ.
+                  const portraitSizes = featured ? "(min-width: 1024px) 38vw, 85vw" : "(min-width: 1024px) 14rem, 34vw";
                   const fadingCoach = featured && !prefersReducedMotion && outgoingCoach && currentCoach?.slug !== outgoingCoach.slug
                     ? outgoingCoach
                     : null;
                   const cardContent = <>
                       <div className={`${styles.portraitFrame} relative aspect-[4/4.5] overflow-hidden bg-blue/10`}>
                         {fadingCoach && <div className={styles.portraitOutgoing} aria-hidden="true">
-                          {fadingCoach.image ? <Image src={fadingCoach.image} alt="" fill sizes="(min-width: 1024px) 14rem, 34vw" className={styles.portraitImage} /> : <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,.85),transparent_40%),linear-gradient(145deg,var(--coach-accent),#172d55)]" style={{ "--coach-accent": fadingCoach.accent } as CSSProperties}><span className="font-display text-7xl font-bold text-white drop-shadow-lg">{fadingCoach.initials}</span></div>}
+                          {fadingCoach.image ? <Image src={fadingCoach.image} alt="" fill sizes={portraitSizes} className={styles.portraitImage} /> : <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,.85),transparent_40%),linear-gradient(145deg,var(--coach-accent),#172d55)]" style={{ "--coach-accent": fadingCoach.accent } as CSSProperties}><span className="font-display text-7xl font-bold text-white drop-shadow-lg">{fadingCoach.initials}</span></div>}
                         </div>}
-                        {coach.image ? <Image src={coach.image} alt="" fill sizes="(min-width: 1024px) 14rem, 34vw" className={`${styles.portraitImage} ${fadingCoach ? styles.portraitImageEntering : ""}`} /> : <div className={`flex h-full items-center justify-center bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,.85),transparent_40%),linear-gradient(145deg,var(--coach-accent),#172d55)] ${fadingCoach ? styles.portraitImageEntering : ""}`} style={{ "--coach-accent": coach.accent } as CSSProperties}><span className="font-display text-7xl font-bold text-white drop-shadow-lg">{coach.initials}</span></div>}
+                        {coach.image ? <Image src={coach.image} alt="" fill sizes={portraitSizes} className={`${styles.portraitImage} ${fadingCoach ? styles.portraitImageEntering : ""}`} /> : <div className={`flex h-full items-center justify-center bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,.85),transparent_40%),linear-gradient(145deg,var(--coach-accent),#172d55)] ${fadingCoach ? styles.portraitImageEntering : ""}`} style={{ "--coach-accent": coach.accent } as CSSProperties}><span className="font-display text-7xl font-bold text-white drop-shadow-lg">{coach.initials}</span></div>}
                       </div>
                       <div className={styles.portraitCopy}>
                         <span className={`${styles.portraitName} font-sans text-2xl font-bold text-blue`}>{coach.name}</span>
