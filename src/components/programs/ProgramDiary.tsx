@@ -42,20 +42,24 @@ export default function ProgramDiary({ diary }: { diary: Diary }) {
             <p className="mt-3 max-w-[62ch] leading-relaxed text-blue/80">{chapter.text}</p>
             {chapter.images.length > 0 && (
               <div className={`mt-5 grid gap-3 ${chapter.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
-                {chapter.images.map((image) => (
+                {chapter.images.map((image, index) => {
+                  // Số ảnh lẻ: ảnh đầu trải hết chiều ngang, các ảnh sau xếp hai cột.
+                  const wide = chapter.images.length === 1 || (chapter.images.length % 2 === 1 && index === 0);
+                  return (
                   <figure
                     key={image.src}
-                    className="relative aspect-[2/1] overflow-hidden rounded-2xl bg-blue/10 shadow-md shadow-blue/10"
+                    className={`relative aspect-[2/1] overflow-hidden rounded-2xl bg-blue/10 shadow-md shadow-blue/10 ${wide ? "sm:col-span-2" : ""}`}
                   >
                     <Image
                       src={image.src}
                       alt={image.alt}
                       fill
-                      sizes={chapter.images.length > 1 ? "(min-width: 896px) 26rem, (min-width: 640px) 45vw, 90vw" : "(min-width: 896px) 52rem, 90vw"}
+                      sizes={wide ? "(min-width: 896px) 52rem, 90vw" : "(min-width: 896px) 26rem, (min-width: 640px) 45vw, 90vw"}
                       className="object-cover"
                     />
                   </figure>
-                ))}
+                  );
+                })}
               </div>
             )}
           </li>

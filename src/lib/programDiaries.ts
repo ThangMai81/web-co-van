@@ -1,6 +1,6 @@
 /**
  * "Nhật ký hành trình" cho chương trình đã diễn ra (theo slug).
- * Nguồn: ảnh/video trên Drive Sunshine Center (thư mục chuyến đi, ảnh nhiếp ảnh chặng leo "Fansipan/Máy 1", video Highlight 12.12, ảnh hội trường "Ảnh tại hội trường", clip bình minh trên đỉnh),
+ * Nguồn: ảnh/video trên Drive Sunshine Center (thư mục chuyến đi, ảnh nhiếp ảnh chặng leo "Fansipan/Máy 1" và "Fansipan/Không Logo", video Highlight 12.12, ảnh hội trường "Ảnh tại hội trường", clip bình minh trên đỉnh),
  * biểu mẫu thông tin đoàn (chỉ đếm số người), phiếu khảo sát sau chuyến đi (chỉ số liệu tổng hợp, không trích lời ai)
  * và bảng lịch 21 buổi Zoom sau chuyến đi. Không thêm chi tiết nào ngoài các nguồn đó.
  */
@@ -33,7 +33,8 @@ export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
         label: "Chặng 2",
         title: "Đường lên đỉnh",
         text: "Xuất phát trong đêm với đèn pin soi đường, đoàn leo bộ qua những cánh rừng và sườn núi phủ mây, nắm tay nhau tiếp sức qua từng chặng.",
-        images: [{ src: `${T12}duong-len-nam-tay-2x1.jpg`, alt: "Sáu thành viên áo vàng nắm tay nhau giơ cao trên sườn núi Hoàng Liên Sơn" },
+        images: [{ src: `${T12}xuat-phat-dem-2x1.jpg`, alt: "Cả đoàn áo vàng tập trung chụp ảnh chung ở điểm xuất phát khi trời còn tối" },
+          { src: `${T12}duong-len-nam-tay-2x1.jpg`, alt: "Sáu thành viên áo vàng nắm tay nhau giơ cao trên sườn núi Hoàng Liên Sơn" },
           { src: `${T12}duong-len-co-do-2x1.jpg`, alt: "Cả nhóm ngồi nghỉ trên sườn núi, vẫy cờ đỏ sao vàng giữa mây trời" },
         ],
       },
@@ -41,8 +42,9 @@ export const PROGRAM_DIARIES: Record<string, ProgramDiary> = {
         label: "Chặng 3",
         title: "Chạm đỉnh 3.143m",
         text: "Cả đoàn cùng nhau lên tới nóc nhà Đông Dương, dự lễ thượng cờ và ngắm bình minh trên biển mây.",
-        images: [{ src: `${T12}dinh-binh-minh-bien-may-2x1.jpg`, alt: "Bình minh trên biển mây nhìn từ đỉnh Fansipan" },
-          { src: `${T12}dinh-co-to-quoc-2x1.jpg`, alt: "Cờ Tổ quốc tung bay trên đỉnh Fansipan giữa trời xanh" },
+        images: [{ src: `${T12}dinh-le-thuong-co-2x1.jpg`, alt: "Cả đoàn đứng nghiêm dự lễ thượng cờ trên sàn đỉnh Fansipan, phía sau là biển mây" },
+          { src: `${T12}dinh-binh-minh-bien-may-2x1.jpg`, alt: "Bình minh trên biển mây nhìn từ đỉnh Fansipan" },
+          { src: `${T12}dinh-bia-3143-2x1.jpg`, alt: "Cả nhóm vẫy tay trên bệ chữ FANSIPAN 3.143m dưới trời xanh" },
         ],
       },
       {
