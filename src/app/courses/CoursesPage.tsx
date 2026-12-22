@@ -14,6 +14,7 @@ import { HeroLineMaskReveal } from "@/components/ui/HeroLineMaskReveal";
 import heroMotionStyles from "@/components/ui/HeroSection.module.css";
 import type { CourseListItem } from "@/types/course";
 import { getCachedApiJson } from "@/lib/apiCache";
+import { searchCourses } from "@/lib/courseSearch";
 import { editorialFont } from "@/lib/editorialFont";
 
 type CatalogListResult<T> =
@@ -28,7 +29,6 @@ async function getCourses(
   const query = new URLSearchParams();
   if (category) query.set("category", category);
   if (sort) query.set("sort", sort);
-  if (search) query.set("search", search);
 
   try {
     const json: unknown = await getCachedApiJson(
@@ -43,7 +43,8 @@ async function getCourses(
       return { kind: "unavailable" };
     }
 
-    return { kind: "loaded", items: json.data as CourseListItem[] };
+    const items = json.data as CourseListItem[];
+    return { kind: "loaded", items: search ? searchCourses(items, search) : items };
   } catch {
     return { kind: "unavailable" };
   }
