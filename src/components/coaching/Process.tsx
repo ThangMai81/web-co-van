@@ -710,7 +710,7 @@ export function Process() {
                     src={item.image}
                     alt={item.title}
                     fill
-                    sizes={wideLayout ? "112px" : "(min-width: 768px) 33vw, calc(100vw - 3rem)"}
+                    sizes={wideLayout ? "112px" : "(min-width: 1440px) 416px, (min-width: 768px) 33vw, calc(100vw - 3rem)"}
                     className="object-cover"
                   />
                   <span className="absolute left-3 top-3 rounded-full bg-yellow px-2.5 py-1 font-mono text-xs font-bold text-blue">{item.step}</span>

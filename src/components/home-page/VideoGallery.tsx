@@ -192,7 +192,7 @@ export function VideoGallery() {
                           : span === 4
                             ? "(min-width: 1024px) 100vw, (min-width: 640px) 50vw, 100vw"
                             : span === 2
-                              ? "50vw"
+                              ? "(min-width: 1440px) 616px, 48vw"
                               : "(min-width: 1024px) 25vw, 43.5vw"
                       }
                       className={`${styles.thumbImg} object-cover`}

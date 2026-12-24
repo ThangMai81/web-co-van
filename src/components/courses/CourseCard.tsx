@@ -454,7 +454,7 @@ export default function CourseCard({ course }: { course: CourseListItem }) {
               src={thumbnail}
               alt={thumbnailAlt}
               fill
-              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 84vw"
+              sizes="(min-width: 1440px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 45vw, 84vw"
               className="object-cover object-center"
             />
           ) : (

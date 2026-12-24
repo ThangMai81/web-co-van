@@ -109,7 +109,7 @@ export function Hero({ bookingHref }: { bookingHref: string }) {
               alt="Coach Yến Lê mỉm cười bên kệ sách, tay cầm một cuốn sách"
               fill
               preload
-              sizes="(min-width: 1024px) 45vw, calc(100vw - 3rem)"
+              sizes="(min-width: 1440px) 628px, (min-width: 1024px) 47vw, calc(100vw - 3rem)"
               className="object-cover"
             />
           </div>

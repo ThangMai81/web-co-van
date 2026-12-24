@@ -144,7 +144,7 @@ export default function ProgramHero({
                   src={coverImage}
                   alt={program.title}
                   priority
-                  sizes="(max-width: 64rem) calc(100vw - 3rem), (max-width: 90rem) calc(50vw - 4rem), 42rem"
+                  sizes="(max-width: 64rem) calc(100vw - 3rem), (max-width: 80rem) 43vw, 552px"
                   viewerEnabled={viewerEnabled}
                 />
               </ProgramHeroWarmSweep>

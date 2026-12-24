@@ -26,7 +26,7 @@ export default function ProgramCardThumbnail({
         alt={alt}
         fill
         // Khớp lưới ProgramGrid: 1 cột (<640px), 2 cột (sm), 3 cột (xl) — tránh tải ảnh rộng cả màn hình cho thẻ nhỏ.
-        sizes="(min-width: 1280px) 460px, (min-width: 640px) 50vw, 100vw"
+        sizes="(min-width: 1280px) 402px, (min-width: 640px) 50vw, 100vw"
         onError={() => setFailedSrc(src)}
         onLoad={() =>
           setFailedSrc((currentFailedSrc) =>

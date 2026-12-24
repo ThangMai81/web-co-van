@@ -72,31 +72,33 @@ export default function ProgramGallery({
   const placeholderImages = displayImages.map(
     (displaySrc, index) => displaySrc !== images[index],
   );
+  // Bề rộng đo thật trên trang (đã tính phần ảnh 4:3 bị cắt khi khung cao hơn). Khai bằng px vì rem trong `sizes` luôn là
+  // 16px, còn trang này đặt chữ gốc 90% từ 768px trở lên nên khai rem thì trình duyệt tải ảnh lớn hơn cần.
   const galleryLayout = (index: number) => {
     const count = images.length;
     if (count === 1) {
       return {
         className: "col-span-2 aspect-[4/3] sm:aspect-[16/9] lg:col-span-12 lg:row-span-2 lg:aspect-auto",
-        sizes: "(min-width: 1024px) 60rem, 100vw",
+        sizes: "(min-width: 1024px) 740px, calc(100vw - 88px)",
       };
     }
     if (count === 2) {
       return index === 0
-        ? { className: "col-span-2 aspect-[4/3] lg:col-span-7 lg:row-span-2 lg:aspect-auto", sizes: "(min-width: 1024px) 34rem, 100vw" }
-        : { className: "col-span-2 aspect-[4/3] lg:col-span-5 lg:row-span-2 lg:aspect-auto", sizes: "(min-width: 1024px) 25rem, 100vw" };
+        ? { className: "col-span-2 aspect-[4/3] lg:col-span-7 lg:row-span-2 lg:aspect-auto", sizes: "(min-width: 1024px) 528px, calc(100vw - 88px)" }
+        : { className: "col-span-2 aspect-[4/3] lg:col-span-5 lg:row-span-2 lg:aspect-auto", sizes: "(min-width: 1024px) 528px, calc(100vw - 88px)" };
     }
     if (count === 3) {
       return index === 0
-        ? { className: "col-span-2 aspect-[16/10] lg:col-span-7 lg:row-span-2 lg:aspect-auto", sizes: "(min-width: 1024px) 34rem, 100vw" }
-        : { className: "col-span-1 aspect-square lg:col-span-5 lg:aspect-auto", sizes: "(min-width: 1024px) 25rem, 50vw" };
+        ? { className: "col-span-2 aspect-[16/10] lg:col-span-7 lg:row-span-2 lg:aspect-auto", sizes: "(min-width: 1024px) 528px, calc(100vw - 88px)" }
+        : { className: "col-span-1 aspect-square lg:col-span-5 lg:aspect-auto", sizes: "(min-width: 1024px) 300px, calc(50vw - 52px)" };
     }
     if (index === 0) {
-      return { className: "col-span-2 aspect-[16/10] lg:col-span-6 lg:row-span-2 lg:aspect-auto", sizes: "(min-width: 1024px) 30rem, 100vw" };
+      return { className: "col-span-2 aspect-[16/10] lg:col-span-6 lg:row-span-2 lg:aspect-auto", sizes: "(min-width: 1024px) 528px, calc(100vw - 88px)" };
     }
     if (index === 1) {
-      return { className: "col-span-2 aspect-[16/9] lg:col-span-6 lg:aspect-auto", sizes: "(min-width: 1024px) 30rem, 100vw" };
+      return { className: "col-span-2 aspect-[16/9] lg:col-span-6 lg:aspect-auto", sizes: "(min-width: 1024px) 360px, calc(100vw - 88px)" };
     }
-    return { className: "col-span-1 aspect-square lg:col-span-3 lg:aspect-auto", sizes: "(min-width: 1024px) 15rem, 50vw" };
+    return { className: "col-span-1 aspect-square lg:col-span-3 lg:aspect-auto", sizes: "(min-width: 1024px) 250px, calc(50vw - 52px)" };
   };
 
   const openImageViewer = (index: number) => {
