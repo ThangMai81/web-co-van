@@ -29,26 +29,23 @@ export function JourneyDialog({ holiday, name, journey, onClose }: Props) {
       className="holiday-journey"
     >
       <div className="holiday-journey__head">
-        <button type="button" aria-label="Đóng hành trình của bạn" onClick={onClose} className="holiday-journey__close">
+        <button type="button" aria-label="Đóng phần nhìn lại hành trình" onClick={onClose} className="holiday-journey__close">
           <X size={20} aria-hidden="true" />
         </button>
         <p className="text-sm font-bold text-yellow">{christmas ? `Giáng sinh ${holiday.year}` : `Khép lại năm ${holiday.year}`}</p>
         <h2 id="holiday-journey-title" className="mt-1 pr-10 font-display text-2xl font-bold leading-tight text-white">
-          {name}, đây là hành trình của bạn
+          {journey.isSample ? `${name}, cùng nhìn lại năm ${holiday.year}` : `${name}, đây là hành trình của bạn`}
         </h2>
         <p className="mt-2 text-sm leading-6 text-white/80">
-          {christmas
+          {journey.isSample
+            ? "Những chuyến đi của cộng đồng Sunshine Center trong năm qua."
+            : christmas
             ? "Mùa Giáng sinh này, mời bạn dừng lại một chút và nhìn về những chặng đường đã qua."
             : `Năm ${holiday.year} khép lại, mời bạn nhìn về những chặng đường đã qua.`}
         </p>
       </div>
 
       <div className="px-5 pb-5 pt-4 sm:px-7 sm:pb-7">
-        {journey.isSample && (
-          <p className="mb-3 rounded-lg bg-yellow/25 px-3 py-2 text-xs font-semibold leading-5 text-blue">
-            Dữ liệu mẫu: các chuyến dưới đây chưa lấy từ tài khoản của bạn.
-          </p>
-        )}
         <ol className="holiday-journey__list">
           {journey.moments.map((moment) => (
             <li key={moment.id}>

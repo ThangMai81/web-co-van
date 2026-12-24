@@ -9,7 +9,7 @@ export type JourneyMoment = {
   href: string;
 };
 
-/** isSample: true thì popup ghi rõ "Dữ liệu mẫu" để không ai hiểu nhầm là chuyến họ đã đi. */
+/** isSample: true thì popup giới thiệu đây là các chuyến của cộng đồng, không nói là chuyến người xem đã đi. */
 export type UserJourney = { moments: JourneyMoment[]; isSample: boolean };
 
 const COMMUNITY = "/images/programs/community/";
