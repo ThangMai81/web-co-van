@@ -4,4 +4,6 @@ export async function register() {
   if (process.env.NODE_ENV !== "production") return;
   const { startBackendWarmup } = await import("./lib/backendWarmup");
   startBackendWarmup();
+  const { startSelfWarmup } = await import("./lib/selfWarmup");
+  startSelfWarmup();
 }
