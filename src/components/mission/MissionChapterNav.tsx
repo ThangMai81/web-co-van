@@ -117,8 +117,16 @@ export function MissionChapterNav() {
 
   // Điện thoại: thanh chương cuộn ngang, giữ mục đang đọc luôn trong tầm nhìn
   useEffect(() => {
-    if (!activeId) return;
     const list = listRef.current;
+    if (!activeId) {
+      // Chưa vào chương nào hoặc đã qua chương cuối. Khi khách trở lại đầu trang thì thanh cũng về đầu.
+      const reset = () => {
+        if (list?.scrollLeft && window.scrollY < window.innerHeight) list.scrollTo({ left: 0 });
+      };
+      reset();
+      window.addEventListener("scroll", reset, { passive: true });
+      return () => window.removeEventListener("scroll", reset);
+    }
     const link = list?.querySelector<HTMLElement>(`a[href="#${activeId}"]`);
     if (!list || !link || list.scrollWidth <= list.clientWidth) return;
     const target = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;

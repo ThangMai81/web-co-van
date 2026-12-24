@@ -8,6 +8,7 @@ import { HolidaySeason } from "@/components/holiday/HolidaySeason";
 import { HOLIDAY_SCRIPT } from "@/lib/holiday";
 import { CATALOG_FILTER_SCRIPT } from "@/lib/catalogFilters";
 import { ApiPreconnect } from "@/components/ApiPreconnect";
+import { WaitPageWorker } from "@/components/WaitPageWorker";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 
@@ -63,6 +64,7 @@ export default function RootLayout({
         <RouteEntryFade>{children}</RouteEntryFade>
         <BackToTop />
         <HolidaySeason />
+        <WaitPageWorker />
       </body>
     </html>
   );

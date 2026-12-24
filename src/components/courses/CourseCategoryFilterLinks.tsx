@@ -117,7 +117,7 @@ export default function CourseCategoryFilterLinks({
         onClick={handleAllClick}
         className={`inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-sm transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
           !activeCategory
-            ? "bg-yellow font-extrabold text-blue shadow-sm"
+            ? "bg-yellow font-bold text-blue shadow-sm"
             : "font-bold text-blue/80 hover:bg-yellow/25"
         }`}
       >
@@ -135,7 +135,7 @@ export default function CourseCategoryFilterLinks({
           onAnimationEnd={handleIconAnimationEnd(cat)}
           className={`flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
             activeCategory === cat
-              ? "bg-yellow font-extrabold text-blue shadow-sm"
+              ? "bg-yellow font-bold text-blue shadow-sm"
               : "font-bold text-blue/80 hover:bg-yellow/25"
           }`}
         >

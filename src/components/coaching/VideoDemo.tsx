@@ -84,8 +84,8 @@ export function VideoDemo() {
                       <path d="M8 5v14l11-7z" />
                     </svg>
                   </span>
-                  <span className="absolute bottom-5 left-6 font-mono text-xs font-bold uppercase tracking-[0.2em] text-white/85">
-                    Một buổi coaching 1:1 · Sunshine Center
+                  <span className="absolute inset-x-4 bottom-3 text-center font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white/85 sm:inset-x-auto sm:bottom-5 sm:left-6 sm:text-xs sm:tracking-[0.2em]">
+                    Một buổi coaching 1:1<span className="max-sm:hidden"> · Sunshine Center</span>
                   </span>
                 </button>
               )}

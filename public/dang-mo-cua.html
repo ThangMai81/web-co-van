@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#142850">
+<title>Đang mở trang — Sunshine Center</title>
+<!-- Trang chờ do public/sw.js hiện khi máy chủ đang ngủ hoặc khách mất mạng. Mọi thứ nằm trong tệp này vì lúc đó không tải
+     thêm được gì. Sửa tệp này thì đổi số ở CACHE trong sw.js. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:2rem 1.25rem;background:#142850;color:#fff;font:400 1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;overflow:hidden}
+main{position:relative;max-width:30rem}
+.mat-troi{position:relative;width:7rem;height:7rem;margin:0 auto 2rem;display:grid;place-items:center}
+.mat-troi::before,.mat-troi::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fece01}
+.mat-troi::before{opacity:.22;animation:toa 2.4s ease-out infinite}
+.mat-troi::after{inset:.75rem;background:#fff;box-shadow:0 0 0 .25rem #fece01}
+.mat-troi img{position:relative;z-index:1;width:3.5rem;height:3.5rem;object-fit:contain}
+h1{margin:0;font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.25;font-weight:700;text-wrap:balance}
+p{margin:.9rem auto 0;color:rgb(255 255 255/.85);text-wrap:pretty}
+a,button{font:inherit}
+.nut{display:inline-block;margin-top:1.75rem;padding:.75rem 1.5rem;border:0;border-radius:999px;background:#fece01;color:#142850;font-weight:700;cursor:pointer}
+.goi{color:#fece01;font-weight:700;white-space:nowrap}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes toa{from{transform:scale(.8);opacity:.45}to{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mat-troi::before{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="mat-troi"><img alt="" width="56" height="56" src="data:image/webp;base64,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"></div>
+<div role="status">
+<h1 id="tieu-de">Đang mở trang cho bạn</h1>
+<p id="loi">Trang web vừa nghỉ nên cần khoảng một phút để khởi động. Bạn cứ để yên, trang sẽ tự mở.</p>
+</div>
+<button class="nut" type="button" id="thu">Thử lại ngay</button>
+<p>Cần gặp ngay? Gọi <a class="goi" href="tel:0935626186">0935 626 186</a></p>
+</main>
+<script>
+(function () {
+  var title = document.getElementById("tieu-de"), text = document.getElementById("loi");
+  var offline = { t: "Bạn đang mất kết nối mạng", p: "Kiểm tra Wi-Fi hoặc 4G giúp Sunshine nhé. Có mạng lại, trang sẽ tự mở." };
+  var waking = { t: title.textContent, p: text.textContent };
+  var started = Date.now();
+  function show(s) { if (title.textContent !== s.t) { title.textContent = s.t; text.textContent = s.p; } }
+  function reload() { location.reload(); }
+  // Hỏi tới khi máy chủ web trả lời đúng; trang chờ của Render không có {"ok":true}.
+  function ask() {
+    if (!navigator.onLine) { show(offline); return setTimeout(ask, 2000); }
+    show(waking);
+    if (Date.now() - started > 150000) text.textContent = "Lần này lâu hơn thường lệ. Bạn để trang mở hoặc quay lại sau ít phút giúp Sunshine nhé.";
+    fetch("/site-api/health", { cache: "no-store", headers: { accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.ok) reload(); else setTimeout(ask, 3000); })
+      .catch(function () { setTimeout(ask, 3000); });
+  }
+  document.getElementById("thu").onclick = reload;
+  setTimeout(ask, 2500);
+})();
+</script>
+</body>
+</html>

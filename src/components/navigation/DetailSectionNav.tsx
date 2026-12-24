@@ -72,8 +72,12 @@ export function DetailSectionNav({
 
   // Giữ mục đang đọc trong tầm nhìn khi danh sách tràn ngang (mobile)
   useEffect(() => {
-    if (!activeId) return;
     const list = listRef.current;
+    if (!activeId) {
+      // Chưa tới mục nào (khách ở đầu trang): danh sách cũng về đầu.
+      if (list) list.scrollLeft = 0;
+      return;
+    }
     const link = list?.querySelector<HTMLElement>(`[data-nav-id="${activeId}"]`);
     if (!list || !link) return;
     // Chỉ cuộn ngang trong danh sách — không kéo cả trang
