@@ -1,4 +1,5 @@
 import { youtubeVideoId } from "@/lib/programLabels";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import YouTubeFacade from "@/components/ui/YouTubeFacade";
 import type { ProgramLocalVideo } from "@/lib/programVideos";
 
@@ -33,18 +34,17 @@ export default function ProgramVideo({
           <span className="sr-only"> (mở trong thẻ mới)</span>
         </a>
       ) : local ? (
-        <video
+        <LazyVideo
           src={local.src}
           poster={local.poster}
           title={local.title}
           aria-label={local.title}
           controls
           playsInline
-          preload="metadata"
           className="aspect-video w-full bg-black object-cover"
         >
           {local.captions && <track kind="captions" src={local.captions} srcLang="vi" label="Tiếng Việt" default />}
-        </video>
+        </LazyVideo>
       ) : null}
     </div>
   );

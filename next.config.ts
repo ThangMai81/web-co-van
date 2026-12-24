@@ -68,6 +68,12 @@ const nextConfig: NextConfig = {
     // Thêm 512 vào danh sách mặc định: ảnh hai cột trên điện thoại 3x cần ~510px, không có thì phải tải cỡ 640.
     imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
     minimumCacheTTL: 2_678_400,
+    // Ảnh bìa video có ?v= (đổi số khi thay file, xem lib/programVideos.ts); Next chỉ nhận đúng số khai ở đây.
+    localPatterns: [
+      { pathname: "/**", search: "" },
+      { pathname: "/images/programs/**", search: "?v=3" },
+      { pathname: "/images/programs/**", search: "?v=5" },
+    ],
     remotePatterns: [
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
       { protocol: "https", hostname: "res.cloudinary.com" },

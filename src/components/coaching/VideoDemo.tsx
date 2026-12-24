@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Ear, Lightbulb, Footprints, type LucideIcon } from "lucide-react";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import { Reveal } from "@/components/animation/Reveal";
 
 const SESSION_BEATS: { icon: LucideIcon; title: string; body: string }[] = [
@@ -60,11 +61,10 @@ export function VideoDemo() {
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
           <Reveal direction="left">
             <div className="group relative mx-auto w-full max-w-[calc((100svh-5rem)*16/9)] aspect-video overflow-hidden rounded-3xl border border-white/15 bg-black shadow-2xl shadow-black/40">
-              <video
-                ref={videoRef}
+              <LazyVideo
+                videoRef={videoRef}
                 src="/videos/coaching-1-1-dien-ra-the-nao.mp4"
                 poster="/images/coaching/video-buoi-coaching-poster.jpg"
-                preload="metadata"
                 playsInline
                 className="h-full w-full object-cover"
                 onPlay={() => setPlaying(true)}

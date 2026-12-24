@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { youtubeVideoId } from "@/lib/programLabels";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import YouTubeFacade from "@/components/ui/YouTubeFacade";
 
 /**
@@ -42,11 +43,10 @@ export default function CourseIntroVideo({
             />
           ) : (
             <>
-              <video
-                ref={videoRef}
+              <LazyVideo
+                videoRef={videoRef}
                 src="/videos/gioi-thieu-khoa-hoc.mp4"
                 poster="/images/courses/video-gioi-thieu-khoa-hoc-poster.jpg"
-                preload="metadata"
                 playsInline
                 controls={playing}
                 className="h-full w-full object-cover"
