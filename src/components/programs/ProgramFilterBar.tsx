@@ -93,6 +93,7 @@ function CategoryPill({
     <Link
       href={href}
       scroll={false}
+      prefetch={false} // Trang động không có loading.js: tải trước chỉ nhận khung rỗng mà vẫn tốn máy chủ.
       aria-current={active ? "true" : undefined}
       className={`flex min-h-10 items-center gap-1.5 rounded-full px-3 py-2 text-sm transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
         active
@@ -119,6 +120,7 @@ function StatusPill({
     <Link
       href={href}
       scroll={false}
+      prefetch={false} // Trang động không có loading.js: tải trước chỉ nhận khung rỗng mà vẫn tốn máy chủ.
       aria-current={active ? "true" : undefined}
       className={`min-h-10 rounded-full px-3 py-2 text-sm transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
         active

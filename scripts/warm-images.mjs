@@ -28,7 +28,7 @@ const PAGES = [
   "/programs/kinabalu-gap-go-chinh-minh",
 ];
 // Cỡ điện thoại và máy tính hay dùng làm trước, phòng khi hết giờ.
-const WIDTH_ORDER = [640, 750, 828, 384, 1080, 1200, 1920, 256];
+const WIDTH_ORDER = [512, 640, 750, 828, 384, 1080, 1200, 1920, 256];
 
 const startedAt = Date.now();
 const timeLeft = () => BUDGET_MS - (Date.now() - startedAt);

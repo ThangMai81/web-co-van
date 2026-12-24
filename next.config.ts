@@ -62,6 +62,8 @@ const nextConfig: NextConfig = {
     // Bỏ hai cỡ mặc định 2048 và 3840: gần như mọi ảnh gốc rộng tối đa ~1600px nên hai cỡ đó chỉ tạo lại cùng một ảnh,
     // mỗi lần mất khoảng 3 giây trên máy chủ gói miễn phí.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // Thêm 512 vào danh sách mặc định: ảnh hai cột trên điện thoại 3x cần ~510px, không có thì phải tải cỡ 640.
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
     minimumCacheTTL: 2_678_400,
     remotePatterns: [
       { protocol: "https", hostname: "lh3.googleusercontent.com" },

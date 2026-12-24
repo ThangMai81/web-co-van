@@ -109,6 +109,7 @@ export default function CourseCategoryFilterLinks({
       <Link
         href={buildHref(undefined, activeSort, activeSearch)}
         scroll={false}
+        prefetch={false} // Như bộ lọc chương trình: không có loading.js nên tải trước chỉ nhận khung rỗng.
         // Giống bộ lọc ở /programs: chủ đề đang chọn được máy đọc màn hình báo là "trang hiện tại".
         aria-current={!activeCategory ? "true" : undefined}
         onClick={handleAllClick}
@@ -125,6 +126,7 @@ export default function CourseCategoryFilterLinks({
           key={cat}
           href={buildHref(cat, activeSort, activeSearch)}
           scroll={false}
+          prefetch={false} // Như bộ lọc chương trình: không có loading.js nên tải trước chỉ nhận khung rỗng.
           aria-current={activeCategory === cat ? "true" : undefined}
           onClick={handleCategoryClick(cat)}
           onAnimationEnd={handleIconAnimationEnd(cat)}
