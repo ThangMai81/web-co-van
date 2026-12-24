@@ -39,6 +39,11 @@ const typedAddresses: Record<string, string[]> = {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Nhúng CSS vào HTML: trang vẽ được ngay khi có HTML. Để CSS ở tệp riêng thì nó phải xếp hàng cùng ~15 tệp JS ở máy
+    // Render ~0,1 CPU rồi mới vẽ. Đổi lại HTML nặng hơn và CSS không được nhớ đệm riêng.
+    inlineCss: true,
+  },
   async redirects() {
     return Object.entries(typedAddresses).flatMap(([destination, sources]) =>
       sources.map((source) => ({ source, destination, permanent: false })),
