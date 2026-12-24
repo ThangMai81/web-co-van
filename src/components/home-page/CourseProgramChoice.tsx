@@ -105,7 +105,7 @@ export function CourseProgramChoice() {
                   src={choice.image}
                   alt={choice.alt}
                   fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 768px) 50vw, calc(100vw - 3rem)"
                   className={`${styles.panelImage} object-cover`}
                   style={{ objectPosition: choice.imagePosition }}
                 />

@@ -48,7 +48,7 @@ export function VoiceCard({
             src={image}
             alt={`Ảnh của ${who}`}
             fill
-            sizes="(min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 768px) 44vw, calc(100vw - 3rem)"
             className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
             style={{ objectPosition: imagePosition }}
           />

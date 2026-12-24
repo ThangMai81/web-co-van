@@ -83,7 +83,7 @@ export default function ProgramDiary({ diary, slug }: { diary: Diary; slug: Prog
                           src={image.src}
                           alt={image.alt}
                           fill
-                          sizes={wide ? "(min-width: 896px) 52rem, 90vw" : "(min-width: 896px) 26rem, (min-width: 640px) 45vw, 90vw"}
+                          sizes={wide ? "(min-width: 896px) 52rem, 90vw" : "(min-width: 896px) 23.5rem, (min-width: 640px) 45vw, 90vw"}
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                         />
                       </button>

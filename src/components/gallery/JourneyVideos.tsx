@@ -34,7 +34,7 @@ export function JourneyVideos() {
                     src={video.poster.replace(/\?.*$/, "")}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 95vw"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 88vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                   <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
