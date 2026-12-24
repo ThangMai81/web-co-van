@@ -54,6 +54,12 @@ export default function CourseCurriculum({
     0,
   );
   const offlineLessonCount = totalLessons - onlineLessonCount;
+  // Tổng giờ nhập tay có khóa không khớp giờ từng buổi bên dưới (16 tiếng nhưng 2 buổi x 4 tiếng): khi lệch thì không hiện tổng.
+  const lessonHours = curriculum
+    .flatMap((chapter) => chapter.lessons)
+    .reduce((sum, lesson) => sum + (lesson.durationHours ?? 0), 0);
+  const labelledHours = Number.parseFloat(totalDurationLabel?.replace(",", ".") ?? "");
+  const totalMatches = lessonHours === 0 || Number.isNaN(labelledHours) || labelledHours === lessonHours;
   const hasMixedFormats = onlineLessonCount > 0 && offlineLessonCount > 0;
   const [formatFilter, setFormatFilter] = useState<Lesson["format"] | "all">(
     "all",
@@ -280,7 +286,7 @@ export default function CourseCurriculum({
         <h2 className="font-editorial text-2xl font-bold md:text-3xl">Nội dung chương trình</h2>
         <span className="rounded-full bg-yellow/15 px-3 py-1 text-sm font-semibold text-yellow">
           {visibleChapters.length} Chương • {visibleLessonCount} Bài giảng
-          {formatFilter === "all" && totalDurationLabel
+          {formatFilter === "all" && totalDurationLabel && totalMatches
             ? ` • ${totalDurationLabel}`
             : ""}
         </span>
