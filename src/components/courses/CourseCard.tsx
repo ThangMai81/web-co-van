@@ -425,7 +425,7 @@ export default function CourseCard({ course }: { course: CourseListItem }) {
         : "";
 
   return (
-    <div className={`${styles.cardStage} ${cardMotionClass}`}>
+    <div data-catalog-item={course.category} className={`${styles.cardStage} ${cardMotionClass}`}>
       <span
         className={`${styles.pageBackplate} ${styles.pageBackplateFirst}`}
         aria-hidden="true"

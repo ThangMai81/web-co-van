@@ -49,7 +49,11 @@ export default function ProgramsPage({
       <main className="min-h-svh bg-white">
       <header className="relative overflow-clip bg-blue pb-12 pt-[88px] sm:pb-14">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-yellow/20 blur-3xl" />
-        {isLoaded && <ProgramJourneyCurve items={journeyPrograms} />}
+        {isLoaded && (
+          <div className="catalog-count">
+            <ProgramJourneyCurve items={journeyPrograms} />
+          </div>
+        )}
         <div
           className={[
             "relative z-10 mx-auto grid max-w-[var(--page-w)] gap-8 px-6",
@@ -101,7 +105,7 @@ export default function ProgramsPage({
           </div>
 
           {isLoaded && (
-            <div className="catalog-filtered">
+            <div className="catalog-count">
               <ProgramJourneyStats
                 total={programs.length}
                 upcoming={upcoming.length}
@@ -202,7 +206,7 @@ function ProgramGroup({
         <h2 id={headingId} className="font-display text-2xl font-bold text-blue md:text-3xl">
           {title}
         </h2>
-        <span className="rounded-full bg-blue px-3 py-1 text-xs font-bold text-yellow">
+        <span className="catalog-count rounded-full bg-blue px-3 py-1 text-xs font-bold text-yellow">
           {items.length}
         </span>
         <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-blue/20 to-transparent" />

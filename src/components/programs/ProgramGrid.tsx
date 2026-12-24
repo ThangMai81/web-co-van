@@ -183,6 +183,7 @@ export default function ProgramGrid({
     >
       <div
         ref={gridRef}
+        data-catalog-grid=""
         className={`${journeyBridgeTarget ? "relative isolate " : ""}grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 xl:gap-6`}
       >
         {shouldMeasureBridge ? (
@@ -214,6 +215,7 @@ export default function ProgramGrid({
             <div
               key={program._id}
               data-program-journey-slug={program.slug}
+              data-catalog-item={program.category}
               onTransitionEnd={(event) => handleRevealEnd(event, program.slug)}
             >
               {cardCompleted ? (

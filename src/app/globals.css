@@ -73,7 +73,9 @@ html {
 }
 
 /* Mở thẳng /programs, /courses kèm bộ lọc: ẩn tới khi lọc xong (CATALOG_FILTER_SCRIPT). JS hỏng thì tự hiện sau 10 giây. */
-html[data-dang-loc] .catalog-filtered {
+html[data-dang-loc] .catalog-count,
+html[data-dang-loc="het"] .catalog-filtered,
+html[data-dang-loc="loai"] [data-catalog-grid] > :not([data-catalog-item]) {
   visibility: hidden;
   animation: catalog-show 0s 10s forwards;
 }

@@ -23,7 +23,7 @@ export default function CourseGrid({ items }: { items: CourseListItem[] }) {
 
   return (
     <div>
-      <div ref={gridRef} className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
+      <div ref={gridRef} data-catalog-grid="" className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
         {shown.map((course) => (
           <CourseCard key={course._id} course={course} />
         ))}

@@ -49,8 +49,12 @@ export function coursesTitle({ category, search }: CourseFilters) {
   return parts.length > 0 ? [...parts, "Khóa học"].join(" · ") : "Khóa học coach, chữa lành và trẻ em";
 }
 
+const CATEGORIES = { programs: Object.keys(CATEGORY_LABELS), courses: Object.keys(COURSE_CATEGORY_LABELS) };
+
 /**
- * Chạy trong HTML trước khi vẽ: trang dựng sẵn luôn chứa đủ danh sách, nên mở thẳng link có bộ lọc thì tạm ẩn danh sách
- * (globals.css) tới khi trình duyệt lọc xong, khỏi nháy cả danh sách. useCatalogSearch gỡ dấu này.
+ * Chạy trong HTML trước khi vẽ, khi mở thẳng link có bộ lọc: trang dựng sẵn luôn chứa đủ danh sách nên phải che phần thừa
+ * tới khi trình duyệt lọc xong (useCatalogSearch gỡ data-dang-loc; kiểu dáng ở globals.css).
+ * - "loai": chỉ lọc theo loại → ẩn đúng các thẻ khác loại, thẻ cần xem hiện ngay;
+ * - "het": lọc kiểu khác (tìm chữ, thời gian, sắp xếp) → tạm ẩn cả danh sách.
  */
-export const CATALOG_FILTER_SCRIPT = `if(/^\\/(programs|courses)$/.test(location.pathname)&&/[?&](category|status|sort|search)=/.test(location.search))document.documentElement.dataset.dangLoc=""`;
+export const CATALOG_FILTER_SCRIPT = `(function(){var m=/^\\/(programs|courses)$/.exec(location.pathname);if(!m||!location.search)return;var q=new URLSearchParams(location.search),c=q.get("category"),d=document,h=d.documentElement.dataset;if(q.get("status")||q.get("sort")||q.get("search")){h.dangLoc="het";return}if(${JSON.stringify(CATEGORIES)}[m[1]].indexOf(c)<0)return;h.dangLoc="loai";var s=d.createElement("style"),i='[data-catalog-item="'+c+'"]',p='html[data-dang-loc="loai"] .catalog-filtered ';s.textContent=p+"[data-catalog-item]:not("+i+"),"+p+"section:not(:has("+i+")){display:none}";d.head.appendChild(s)})()`;

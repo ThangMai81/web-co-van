@@ -83,7 +83,7 @@ export default function CoursesPage({
           <div
             className={[
               heroMotionStyles.coursesCount,
-              "catalog-filtered",
+              "catalog-count",
               "mb-6 mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-6 sm:flex sm:gap-8 lg:mb-0",
             ].join(" ")}
           >
