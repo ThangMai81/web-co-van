@@ -5,11 +5,14 @@ import { getCachedApiJson } from "./apiCache";
 // Đo trên Render 24/12/2026: chạy ngay sau 1 giây thì ảnh đầu tiên của khách có lần mất 6,2 giây, vì phải giành CPU.
 // Vì vậy chờ 20 giây rồi gọi lần lượt, nghỉ giữa hai lượt.
 
+// Ảnh đầu tiên sau khi khởi động mất ~4 giây vì Next khởi tạo kho ảnh đã nén (các ảnh sau ~0,2 giây). Việc này khách nào
+// cũng phải chờ, nên gọi một ảnh nhỏ ngay để nó bắt đầu sớm hơn, trong lúc khách còn đang tải HTML.
+const FIRST_IMAGE = "/_next/image?url=%2Fimages%2FSunshine_brand_without_slogan.png&w=96&q=75";
+const FIRST_IMAGE_DELAY_MS = 200;
 const START_DELAY_MS = 20_000;
 const PAUSE_MS = 500;
 const MAX_DETAILS = 12;
 const PATHS = [
-  "/_next/image?url=%2Fimages%2FSunshine_brand_without_slogan.png&w=96&q=75",
   "/",
   "/programs",
   "/gallery",
@@ -59,5 +62,7 @@ export function startSelfWarmup() {
   const port = process.env.PORT;
   if (!port) return;
   // register() phải chạy xong thì máy chủ mới nhận yêu cầu, nên hẹn giờ chứ không chờ ở đây.
-  setTimeout(() => void warmSelf(`http://127.0.0.1:${port}`), START_DELAY_MS).unref?.();
+  const base = `http://127.0.0.1:${port}`;
+  setTimeout(() => void warmPath(base + FIRST_IMAGE), FIRST_IMAGE_DELAY_MS).unref?.();
+  setTimeout(() => void warmSelf(base), START_DELAY_MS).unref?.();
 }
