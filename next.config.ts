@@ -39,11 +39,6 @@ const typedAddresses: Record<string, string[]> = {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  experimental: {
-    // Nhúng CSS vào HTML: trình duyệt vẽ trang ngay, không phải chờ thêm một lượt tải CSS từ Render.
-    // Đổi lại HTML mỗi trang nặng hơn một chút (CSS không được nhớ đệm riêng). Bỏ dòng này là về như cũ.
-    inlineCss: true,
-  },
   async redirects() {
     return Object.entries(typedAddresses).flatMap(([destination, sources]) =>
       sources.map((source) => ({ source, destination, permanent: false })),
