@@ -5,10 +5,12 @@ import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { HashTargetKeeper } from "@/components/navigation/HashTargetKeeper";
 import { HolidaySeason } from "@/components/holiday/HolidaySeason";
+import { HOLIDAY_SCRIPT } from "@/lib/holiday";
 import { ApiPreconnect } from "@/components/ApiPreconnect";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
 import "./globals.css";
+import "@/components/holiday/holiday-header.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-sans-raw",
@@ -48,7 +50,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={beVietnamPro.variable} data-scroll-behavior="smooth">
+    <html lang="vi" className={beVietnamPro.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Đặt data-holiday trên <html> trước lần vẽ đầu (vì vậy cần suppressHydrationWarning). */}
+        <script dangerouslySetInnerHTML={{ __html: HOLIDAY_SCRIPT }} />
+      </head>
       <body>
         <ApiPreconnect />
         <SkipToContent />

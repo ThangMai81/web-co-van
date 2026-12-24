@@ -1,40 +1,5 @@
 /* Trang trí theo dịp lễ. Chỉ được tải khi đang trong dịp (xem HolidaySeason). */
 
-/* Dây đèn treo dưới thanh đầu trang. */
-html[data-holiday] header.fixed::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 26px;
-  pointer-events: none;
-  background: var(--holiday-garland) repeat-x center top / 120px 26px;
-}
-
-html[data-holiday="giang-sinh"] {
-  --holiday-garland: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2226%22 viewBox=%220 0 120 26%22 fill=%22none%22%3E%3Cpath d=%22M0 1.5Q60 22.5 120 1.5%22 stroke=%22%231f5a43%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M20 7.5v3%22 stroke=%22%231f5a43%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%2220%22 cy=%2214.5%22 rx=%223.4%22 ry=%225%22 fill=%22%23c8323c%22/%3E%3Cpath d=%22M60 12v3%22 stroke=%22%231f5a43%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%2260%22 cy=%2219%22 rx=%223.4%22 ry=%225%22 fill=%22%23fece01%22/%3E%3Cpath d=%22M100 7.5v3%22 stroke=%22%231f5a43%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%22100%22 cy=%2214.5%22 rx=%223.4%22 ry=%225%22 fill=%22%232f7d5b%22/%3E%3C/svg%3E");
-}
-
-html[data-holiday="cuoi-nam"] {
-  --holiday-garland: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2226%22 viewBox=%220 0 120 26%22 fill=%22none%22%3E%3Cpath d=%22M0 1.5Q60 22.5 120 1.5%22 stroke=%22%23142850%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M20 7.5v3%22 stroke=%22%23142850%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%2220%22 cy=%2214.5%22 rx=%223.4%22 ry=%225%22 fill=%22%23fece01%22/%3E%3Cpath d=%22M60 12v3%22 stroke=%22%23142850%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%2260%22 cy=%2219%22 rx=%223.4%22 ry=%225%22 fill=%22%23f1d998%22/%3E%3Cpath d=%22M100 7.5v3%22 stroke=%22%23142850%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%22100%22 cy=%2214.5%22 rx=%223.4%22 ry=%225%22 fill=%22%23d8a73d%22/%3E%3C/svg%3E");
-}
-
-/* Mũ Noel trên logo. */
-html[data-holiday="giang-sinh"] header.fixed a[href="/"] {
-  position: relative;
-}
-
-html[data-holiday="giang-sinh"] header.fixed a[href="/"]::before {
-  content: "";
-  position: absolute;
-  left: 9px;
-  top: -9px;
-  width: 26px;
-  height: 21px;
-  transform: rotate(8deg);
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 26%22%3E%3Cpath d=%22M4 20C6 9 14 2 21 3c5 1 7 6 7 11-2-3-4-4-6-4 2 3 3 6 3 10z%22 fill=%22%23c8323c%22/%3E%3Crect x=%221%22 y=%2218.500%22 width=%2227%22 height=%226.500%22 rx=%223.250%22 fill=%22%23fff%22 stroke=%22%23d5deea%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2228%22 cy=%2215%22 r=%223.500%22 fill=%22%23fff%22 stroke=%22%23d5deea%22 stroke-width=%22.8%22/%3E%3C/svg%3E") no-repeat center / contain;
-}
-
 /* Tuyết (Giáng sinh) hoặc giấy vàng (cuối năm): ít hạt, chỉ dùng transform để không phải vẽ lại trang. */
 .holiday-particles {
   position: fixed;

@@ -19,6 +19,13 @@ export function holidayAt(date: Date): Holiday | null {
   return null;
 }
 
+/**
+ * Bản rút gọn của holidayAt chạy trong <head>, trước khi có React, để đèn và mũ Noel hiện ngay. Sửa ngày ở holidayAt thì
+ * sửa cả ở đây. Việt Nam luôn là UTC+7 (252e5 ms), không có giờ mùa hè.
+ */
+export const HOLIDAY_SCRIPT =
+  '(function(){var d=new Date(Date.now()+252e5),m=d.getUTCMonth()+1,n=d.getUTCDate(),k=m===12&&n>=20?(n<=26?"giang-sinh":"cuoi-nam"):m===1&&n<=2?"cuoi-nam":"";if(k)document.documentElement.dataset.holiday=k})()';
+
 const readFlag = (key: string) => {
   try {
     return localStorage.getItem(key) === "1";

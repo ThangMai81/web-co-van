@@ -24,13 +24,6 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
   const [shown, setShown] = useState<{ userId: string; journey: UserJourney } | null>(null);
 
   useEffect(() => {
-    document.documentElement.dataset.holiday = holiday.kind;
-    return () => {
-      delete document.documentElement.dataset.holiday;
-    };
-  }, [holiday]);
-
-  useEffect(() => {
     if (!user || onAuthPage) return;
     // Theo từng tài khoản: hai người dùng chung máy thì mỗi người vẫn được xem một lần.
     const seen = holidayFlag(holiday, `hanh-trinh:${user.id}`);
