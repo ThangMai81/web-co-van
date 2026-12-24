@@ -14,6 +14,7 @@ const FOOT_LINKS = [
   { href: "/mission", label: "Sứ mệnh" },
   { href: "/stories", label: "Câu chuyện học viên" },
   { href: "/gallery", label: "Thư viện ảnh" },
+  { href: "/hanh-trinh-2026", label: "Hành trình 2026" },
 ];
 
 const SOCIAL_LINKS = [

@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sparkles, TreePine, X } from "lucide-react";
 import { holidayFlag, type Holiday } from "@/lib/holiday";
 import { loadUserJourney, type UserJourney } from "@/lib/holidayJourney";
 import { useStoredUser } from "@/lib/useStoredUser";
+import { JOURNEY_PATH, JOURNEY_YEAR } from "@/lib/yearJourney";
 import { JourneyDialog } from "./JourneyDialog";
 import "./holiday.css";
 
@@ -18,13 +20,15 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
   const user = useStoredUser();
   const pathname = usePathname();
   const onAuthPage = AUTH_PATHS.some((path) => pathname.startsWith(path));
+  const onJourneyPage = pathname === JOURNEY_PATH;
   // Component chỉ chạy ở trình duyệt (ssr: false) nên đọc localStorage ngay lúc khởi tạo được.
   const [greetingOpen, setGreetingOpen] = useState(() => !holidayFlag(holiday, "loi-chuc").read());
   const [particlesOn, setParticlesOn] = useState(() => !holidayFlag(holiday, "tat-hieu-ung").read());
   const [shown, setShown] = useState<{ userId: string; journey: UserJourney } | null>(null);
 
   useEffect(() => {
-    if (!user || onAuthPage) return;
+    // Đang ở trang Hành trình thì không chen popup cùng nội dung.
+    if (!user || onAuthPage || onJourneyPage) return;
     // Theo từng tài khoản: hai người dùng chung máy thì mỗi người vẫn được xem một lần.
     const seen = holidayFlag(holiday, `hanh-trinh:${user.id}`);
     if (seen.read()) return;
@@ -39,7 +43,7 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [holiday, onAuthPage, user]);
+  }, [holiday, onAuthPage, onJourneyPage, user]);
 
   const closeJourney = useCallback(() => setShown(null), []);
 
@@ -48,7 +52,8 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
 
   return (
     <>
-      {particlesOn && (
+      {/* Trang Hành trình có chuyển động riêng, và trên điện thoại lời chúc che nút chuyển thẻ. */}
+      {particlesOn && !onJourneyPage && (
         <div className="holiday-particles" aria-hidden="true">
           {PARTICLES.map((i) => (
             <span
@@ -68,7 +73,7 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
         </div>
       )}
 
-      {greetingOpen && !onAuthPage && (
+      {greetingOpen && !onAuthPage && !onJourneyPage && (
         <aside className="holiday-greeting" aria-label="Lời chúc mùa lễ">
           <span className="holiday-greeting__icon" aria-hidden="true">
             <Icon size={20} />
@@ -80,6 +85,11 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
             <p className="text-xs leading-snug text-white/80">
               {christmas ? "Chúc bạn một mùa lễ ấm áp bên người thương." : "Cảm ơn bạn đã đồng hành. Chúc năm mới bình an."}
             </p>
+            {holiday.year === JOURNEY_YEAR && (
+              <Link href={JOURNEY_PATH} prefetch={false} className="holiday-greeting__toggle holiday-greeting__journey">
+                Nhìn lại năm {JOURNEY_YEAR}
+              </Link>
+            )}
             {particlesOn && (
               <button
                 type="button"

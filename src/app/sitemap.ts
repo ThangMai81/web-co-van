@@ -18,6 +18,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/mission", priority: 0.7 },
   { path: "/stories", priority: 0.7 },
   { path: "/gallery", priority: 0.6 },
+  { path: "/hanh-trinh-2026", priority: 0.6 },
 ];
 
 type ListItem = { slug?: unknown; updatedAt?: unknown; [key: string]: unknown };

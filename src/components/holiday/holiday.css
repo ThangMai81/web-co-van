@@ -105,6 +105,13 @@ html[data-holiday="giang-sinh"] .holiday-greeting__icon {
   text-underline-offset: 3px;
 }
 
+.holiday-greeting__journey {
+  /* Không ẩn khi máy bật giảm chuyển động (khác với nút tắt hiệu ứng). */
+  display: inline-block;
+  margin-right: 1rem;
+  line-height: 1.75rem;
+}
+
 .holiday-greeting__close,
 .holiday-journey__close {
   display: grid;
@@ -121,7 +128,7 @@ html[data-holiday="giang-sinh"] .holiday-greeting__icon {
   background: rgb(255 255 255 / 12%);
 }
 
-.holiday-greeting button:focus-visible,
+.holiday-greeting :is(a, button):focus-visible,
 .holiday-journey__close:focus-visible {
   outline: 2px solid var(--color-yellow);
   outline-offset: 2px;

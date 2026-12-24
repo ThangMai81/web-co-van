@@ -154,6 +154,8 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
         `${process.env.NEXT_PUBLIC_API_URL}/api/inquiries`,
         {
           method: "POST",
+          // Gửi kèm cookie đăng nhập (nếu có) để yêu cầu được gắn với tài khoản, hiện lại ở trang Hành trình 2026.
+          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: data.get("name"),

@@ -19,6 +19,7 @@ const PATHS = [
   "/courses",
   "/coaching",
   "/stories",
+  "/hanh-trinh-2026",
 ];
 
 /**

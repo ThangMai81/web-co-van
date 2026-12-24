@@ -6,6 +6,7 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import type { Holiday } from "@/lib/holiday";
 import type { UserJourney } from "@/lib/holidayJourney";
+import { JOURNEY_PATH, JOURNEY_YEAR } from "@/lib/yearJourney";
 
 type Props = { holiday: Holiday; name: string; journey: UserJourney; onClose: () => void };
 
@@ -62,11 +63,11 @@ export function JourneyDialog({ holiday, name, journey, onClose }: Props) {
         </ol>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Link
-            href="/gallery"
+            href={holiday.year === JOURNEY_YEAR ? JOURNEY_PATH : "/gallery"}
             onClick={onClose}
             className="rounded-full bg-yellow px-6 py-3 text-sm font-bold text-blue transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
           >
-            Xem lại ảnh
+            {holiday.year === JOURNEY_YEAR ? `Xem hành trình ${JOURNEY_YEAR}` : "Xem lại ảnh"}
           </Link>
           <button
             type="button"
