@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { pushCatalogUrl } from "@/lib/useCatalogSearch";
 import { ArrowUpDown, ChevronDown } from "@/lib/icons";
 
 const SORT_OPTIONS = [
@@ -26,7 +26,6 @@ export default function ProgramSortSelect({
   const popupId = useId();
   const ref = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const router = useRouter();
   const current =
     SORT_OPTIONS.find((o) => o.value === (sort || "newest")) ?? SORT_OPTIONS[0];
 
@@ -91,7 +90,7 @@ export default function ProgramSortSelect({
               aria-current={current.value === opt.value ? "true" : undefined}
               onClick={() => {
                 setOpen(false);
-                router.push(buildHref(opt.value), { scroll: false });
+                pushCatalogUrl(buildHref(opt.value));
               }}
               className={`block w-full px-4 py-2.5 text-left text-sm font-bold transition ${
                 current.value === opt.value

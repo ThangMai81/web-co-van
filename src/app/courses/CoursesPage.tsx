@@ -1,84 +1,48 @@
+"use client";
+
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { siteUrl } from "@/lib/siteUrl";
 import { contactHref } from "@/lib/contactHref";
-import { JsonLd } from "@/components/seo/JsonLd";
 import CourseGrid from "@/components/courses/CourseGrid";
-import { CourseFAQ } from "@/components/courses/CourseFAQ";
 import { CourseGuide } from "@/components/courses/CourseGuide";
-import { CourseClosingCTA } from "@/components/courses/CourseClosingCTA";
 import CourseFilterBar from "@/components/courses/CourseFilterBar";
 import CatalogListUnavailable from "@/components/ui/CatalogListUnavailable";
 import HeroSection from "@/components/ui/HeroSection";
-import CoursesHeroCollage from "@/components/courses/CoursesHeroCollage";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { HeroLineMaskReveal } from "@/components/ui/HeroLineMaskReveal";
 import heroMotionStyles from "@/components/ui/HeroSection.module.css";
 import type { CourseListItem } from "@/types/course";
-import { getCachedApiJson } from "@/lib/apiCache";
+import { coursesTitle, readCourseFilters } from "@/lib/catalogFilters";
+import { catalogNavigate, useCatalogSearch, useCatalogTitle } from "@/lib/useCatalogSearch";
 import { searchCourses } from "@/lib/courseSearch";
-import { editorialFont } from "@/lib/editorialFont";
 
-type CatalogListResult<T> =
-  | { kind: "loaded"; items: T[] }
-  | { kind: "unavailable" };
-
-async function getCourses(
-  category?: string,
-  sort?: string,
-  search?: string,
-): Promise<CatalogListResult<CourseListItem>> {
-  const query = new URLSearchParams();
-  if (category) query.set("category", category);
-  if (sort) query.set("sort", sort);
-
-  try {
-    const json: unknown = await getCachedApiJson(
-      `/api/courses?${query.toString()}`,
-    );
-    if (
-      typeof json !== "object" ||
-      json === null ||
-      !("data" in json) ||
-      !Array.isArray(json.data)
-    ) {
-      return { kind: "unavailable" };
-    }
-
-    const items = json.data as CourseListItem[];
-    return { kind: "loaded", items: search ? searchCourses(items, search) : items };
-  } catch {
-    return { kind: "unavailable" };
-  }
+/** Mới nhất giữ nguyên thứ tự back-end trả về; "Đánh giá cao nhất" xếp như back-end (sort ổn định). */
+function selectCourses(all: CourseListItem[], category?: string, sort?: string, search?: string) {
+  const items = all.filter((course) => !category || course.category === category);
+  if (sort === "rating-desc") items.sort((a, b) => b.ratingAverage - a.ratingAverage);
+  return search ? searchCourses(items, search) : items;
 }
 
-export default async function CoursesPage({
-  category,
-  sort,
-  search,
+/** `all`: mọi khóa học, null khi chưa tải được. Lọc và tìm ngay ở trình duyệt. */
+export default function CoursesPage({
+  all,
+  fontClassName,
+  collage,
+  children,
 }: {
-  category?: string;
-  sort?: string;
-  search?: string;
+  all: CourseListItem[] | null;
+  fontClassName: string;
+  collage: ReactNode;
+  children: ReactNode;
 }) {
-  const result = await getCourses(category, sort, search);
-  const isLoaded = result.kind === "loaded";
-  const courses = isLoaded ? result.items : [];
+  const { category, sort, search } = readCourseFilters(useCatalogSearch("/courses"));
+  const isLoaded = all !== null;
+  const courses = selectCourses(all ?? [], category, sort, search);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: courses.map((c, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      url: `${siteUrl()}/courses/${c.slug}`,
-      name: c.title,
-    })),
-  };
+  useCatalogTitle("/courses", coursesTitle({ category, search }));
 
   return (
-    <main className={`${editorialFont.variable} min-h-svh bg-white`}>
-      {isLoaded && <JsonLd data={jsonLd} />}
-
+    <main className={`${fontClassName} min-h-svh bg-white`}>
       {/* === VÙNG 1: GIỚI THIỆU === */}
       <HeroSection
         leadingContent={
@@ -88,7 +52,7 @@ export default async function CoursesPage({
             items={[{ label: "Trang chủ", href: "/" }, { label: "Khóa học" }]}
           />
         }
-        aside={<CoursesHeroCollage />}
+        aside={collage}
       >
         <div
           className={[
@@ -119,6 +83,7 @@ export default async function CoursesPage({
           <div
             className={[
               heroMotionStyles.coursesCount,
+              "catalog-filtered",
               "mb-6 mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-6 sm:flex sm:gap-8 lg:mb-0",
             ].join(" ")}
           >
@@ -175,7 +140,7 @@ export default async function CoursesPage({
         aria-labelledby="danh-sach-khoa-hoc-heading"
         className="scroll-mt-40 bg-blue/[0.025] py-10 md:py-14"
       >
-        <div className="mx-auto max-w-[var(--page-w)] px-6">
+        <div className="catalog-filtered mx-auto max-w-[var(--page-w)] px-6">
           {/* Tiêu đề ẩn cho máy đọc màn hình: thẻ khóa học (h3) nằm dưới một h2, không nhảy cóc cấp. */}
           <h2 id="danh-sach-khoa-hoc-heading" className="sr-only">Danh sách khóa học</h2>
           {/* Tìm/lọc giữ con trỏ ở ô tìm hoặc nút lọc: báo số kết quả cho máy đọc màn hình (vùng luôn có sẵn để đọc khi chữ đổi). */}
@@ -201,6 +166,8 @@ export default async function CoursesPage({
               <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                   href="/courses#danh-sach-khoa-hoc"
+                  prefetch={false}
+                  onNavigate={catalogNavigate("/courses#danh-sach-khoa-hoc")}
                   className="inline-flex min-h-11 items-center justify-center rounded-full bg-blue px-6 py-3 text-sm font-semibold text-white hover:bg-blue/90"
                 >
                   Xem tất cả khóa học
@@ -223,8 +190,7 @@ export default async function CoursesPage({
 
       {/* === VÙNG 4: GỢI Ý CHỌN KHÓA HỌC === */}
       <CourseGuide activeCategory={category} />
-      <CourseFAQ />
-      <CourseClosingCTA />
+      {children}
     </main>
   );
 }

@@ -6,6 +6,7 @@ import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { HashTargetKeeper } from "@/components/navigation/HashTargetKeeper";
 import { HolidaySeason } from "@/components/holiday/HolidaySeason";
 import { HOLIDAY_SCRIPT } from "@/lib/holiday";
+import { CATALOG_FILTER_SCRIPT } from "@/lib/catalogFilters";
 import { ApiPreconnect } from "@/components/ApiPreconnect";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
@@ -52,8 +53,8 @@ export default function RootLayout({
   return (
     <html lang="vi" className={beVietnamPro.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* Đặt data-holiday trên <html> trước lần vẽ đầu (vì vậy cần suppressHydrationWarning). */}
-        <script dangerouslySetInnerHTML={{ __html: HOLIDAY_SCRIPT }} />
+        {/* Đặt data-holiday, data-dang-loc trên <html> trước lần vẽ đầu (vì vậy cần suppressHydrationWarning). */}
+        <script dangerouslySetInnerHTML={{ __html: HOLIDAY_SCRIPT + ";" + CATALOG_FILTER_SCRIPT }} />
       </head>
       <body>
         <ApiPreconnect />

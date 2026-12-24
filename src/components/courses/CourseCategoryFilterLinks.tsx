@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type AnimationEvent, type MouseEvent } from "react";
 import { COURSE_CATEGORY_LABELS } from "@/lib/courseLabels";
+import { catalogNavigate } from "@/lib/useCatalogSearch";
 import CourseCategoryIcon from "./CourseCategoryIcon";
 import styles from "./CourseCategoryFilterLinks.module.css";
 
@@ -109,7 +110,8 @@ export default function CourseCategoryFilterLinks({
       <Link
         href={buildHref(undefined, activeSort, activeSearch)}
         scroll={false}
-        prefetch={false} // Như bộ lọc chương trình: không có loading.js nên tải trước chỉ nhận khung rỗng.
+        prefetch={false}
+        onNavigate={catalogNavigate(buildHref(undefined, activeSort, activeSearch))}
         // Giống bộ lọc ở /programs: chủ đề đang chọn được máy đọc màn hình báo là "trang hiện tại".
         aria-current={!activeCategory ? "true" : undefined}
         onClick={handleAllClick}
@@ -126,7 +128,8 @@ export default function CourseCategoryFilterLinks({
           key={cat}
           href={buildHref(cat, activeSort, activeSearch)}
           scroll={false}
-          prefetch={false} // Như bộ lọc chương trình: không có loading.js nên tải trước chỉ nhận khung rỗng.
+          prefetch={false}
+          onNavigate={catalogNavigate(buildHref(cat, activeSort, activeSearch))}
           aria-current={activeCategory === cat ? "true" : undefined}
           onClick={handleCategoryClick(cat)}
           onAnimationEnd={handleIconAnimationEnd(cat)}

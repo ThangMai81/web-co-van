@@ -72,6 +72,18 @@ html {
   }
 }
 
+/* Mở thẳng /programs, /courses kèm bộ lọc: ẩn tới khi lọc xong (CATALOG_FILTER_SCRIPT). JS hỏng thì tự hiện sau 10 giây. */
+html[data-dang-loc] .catalog-filtered {
+  visibility: hidden;
+  animation: catalog-show 0s 10s forwards;
+}
+
+@keyframes catalog-show {
+  to {
+    visibility: visible;
+  }
+}
+
 html:has(.route-detail-enter) {
   scroll-behavior: auto !important;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { pushCatalogUrl } from "@/lib/useCatalogSearch";
 import { ArrowUpDown, ChevronDown } from "@/lib/icons";
 
 const SORT_OPTIONS = [
@@ -29,7 +29,6 @@ export default function CourseSortSelect({
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const router = useRouter();
   const current =
     SORT_OPTIONS.find((o) => o.value === (sort || "newest")) ?? SORT_OPTIONS[0];
 
@@ -97,7 +96,7 @@ export default function CourseSortSelect({
               aria-current={current.value === opt.value ? "true" : undefined}
               onClick={() => {
                 setOpen(false);
-                router.push(buildHref(opt.value), { scroll: false });
+                pushCatalogUrl(buildHref(opt.value));
               }}
               className={`flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-bold transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset ${
                 current.value === opt.value

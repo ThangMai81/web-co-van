@@ -1,9 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { siteUrl } from "@/lib/siteUrl";
 import { contactHref } from "@/lib/contactHref";
 import { CATEGORY_LABELS } from "@/lib/programLabels";
-import { JsonLd } from "@/components/seo/JsonLd";
 import ProgramGrid from "@/components/programs/ProgramGrid";
 import NextTripPromoCard from "@/components/programs/NextTripPromoCard";
 import GalleryPromoCard from "@/components/programs/GalleryPromoCard";
@@ -12,85 +12,41 @@ import {
   ProgramJourneySequenceProvider,
   ProgramJourneyStats,
 } from "@/components/programs/ProgramJourneySequence";
-import { ProgramFlowTimeline } from "@/components/programs/ProgramFlowTimeline";
-import { ProgramFAQ } from "@/components/programs/ProgramFAQ";
 import ProgramFilterBar from "@/components/programs/ProgramFilterBar";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import CatalogListUnavailable from "@/components/ui/CatalogListUnavailable";
 import { HeroLineMaskReveal } from "@/components/ui/HeroLineMaskReveal";
 import motionStyles from "@/components/ui/PhysicalHeroMotion.module.css";
 import type { Program, ProgramCategory } from "@/types/program";
-import { getCachedApiJson } from "@/lib/apiCache";
+import { programsTitle, readProgramFilters } from "@/lib/catalogFilters";
+import { catalogNavigate, useCatalogSearch, useCatalogTitle } from "@/lib/useCatalogSearch";
 
-type CatalogListResult<T> =
-  | { kind: "loaded"; items: T[] }
-  | { kind: "unavailable" };
-
-async function getPrograms(
-  category?: string,
-  status?: string,
-  sort?: string,
-): Promise<CatalogListResult<Program>> {
-  const query = new URLSearchParams();
-  if (category) query.set("category", category);
-  if (status) query.set("status", status);
-  if (sort) query.set("sort", sort);
-
-  try {
-    const json: unknown = await getCachedApiJson(
-      `/api/programs?${query.toString()}`,
-    );
-    if (
-      typeof json !== "object" ||
-      json === null ||
-      !("data" in json) ||
-      !Array.isArray(json.data)
-    ) {
-      return { kind: "unavailable" };
-    }
-
-    return { kind: "loaded", items: json.data as Program[] };
-  } catch {
-    return { kind: "unavailable" };
-  }
-}
-
-export default async function ProgramsPage({
-  category,
-  status,
-  sort,
+/** `all`: mọi chương trình theo thứ tự back-end trả về, null khi chưa tải được. Lọc ngay ở trình duyệt. */
+export default function ProgramsPage({
+  all,
+  children,
 }: {
-  category?: string;
-  status?: string;
-  sort?: string;
+  all: Program[] | null;
+  children: ReactNode;
 }) {
-  const result = await getPrograms(category, status, sort);
-  const isLoaded = result.kind === "loaded";
-  const programs = isLoaded ? result.items : [];
+  const { category, status, sort } = readProgramFilters(useCatalogSearch("/programs"));
+  const isLoaded = all !== null;
+  const programs = (all ?? []).filter(
+    (p) => (!category || p.category === category) && (!status || p.status === status),
+  );
+
+  useCatalogTitle("/programs", programsTitle({ category, status }));
 
   const showSplit = !status && !sort;
   const upcoming = programs.filter((p) => p.status === "upcoming");
   const past = programs.filter((p) => p.status === "past");
   const journeyPrograms = showSplit ? [...upcoming, ...past] : programs;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: programs.map((p, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      url: `${siteUrl()}/programs/${p.slug}`,
-      name: p.title,
-    })),
-  };
-
   return (
     <ProgramJourneySequenceProvider
       hasPrograms={isLoaded && journeyPrograms.length > 0}
     >
       <main className="min-h-svh bg-white">
-      {isLoaded && <JsonLd data={jsonLd} />}
-
       <header className="relative overflow-clip bg-blue pb-12 pt-[88px] sm:pb-14">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-yellow/20 blur-3xl" />
         {isLoaded && <ProgramJourneyCurve items={journeyPrograms} />}
@@ -145,10 +101,12 @@ export default async function ProgramsPage({
           </div>
 
           {isLoaded && (
-            <ProgramJourneyStats
-              total={programs.length}
-              upcoming={upcoming.length}
-            />
+            <div className="catalog-filtered">
+              <ProgramJourneyStats
+                total={programs.length}
+                upcoming={upcoming.length}
+              />
+            </div>
           )}
         </div>
       </header>
@@ -167,7 +125,7 @@ export default async function ProgramsPage({
       </nav>
 
       <section aria-label="Danh sách chương trình" className="bg-blue/[0.025] py-10 md:py-14">
-        <div className="mx-auto max-w-[var(--page-w)] px-6">
+        <div className="catalog-filtered mx-auto max-w-[var(--page-w)] px-6">
           {/* Bấm lọc giữ con trỏ ở nút lọc: báo số chương trình cho máy đọc màn hình. */}
           <p role="status" className="sr-only">
             {isLoaded && (category || status)
@@ -211,8 +169,7 @@ export default async function ProgramsPage({
         </div>
       </section>
 
-      <ProgramFlowTimeline />
-      <ProgramFAQ />
+      {children}
       </main>
     </ProgramJourneySequenceProvider>
   );
@@ -277,6 +234,8 @@ function ProgramsEmptyState({ category, status }: { category?: string; status?: 
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
         <Link
           href={widen.href}
+          prefetch={false}
+          onNavigate={catalogNavigate(widen.href)}
           scroll={false}
           className="inline-flex min-h-11 items-center justify-center rounded-full bg-blue px-6 py-3 text-sm font-semibold text-white hover:bg-blue/90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
         >

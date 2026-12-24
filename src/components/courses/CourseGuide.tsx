@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type PointerEvent } from "react";
+import { catalogNavigate } from "@/lib/useCatalogSearch";
 import styles from "./CourseGuide.module.css";
 
 const PATHS = [
@@ -101,6 +102,8 @@ export function CourseGuide({ activeCategory }: { activeCategory?: string }) {
               <Link
                 key={path.category}
                 href={`/courses?category=${path.category}#danh-sach-khoa-hoc`}
+                prefetch={false}
+                onNavigate={catalogNavigate(`/courses?category=${path.category}#danh-sach-khoa-hoc`)}
                 onPointerMove={handleMove}
                 onPointerLeave={handleLeave}
                 aria-current={active ? "true" : undefined}

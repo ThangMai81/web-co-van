@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { pushCatalogUrl } from "@/lib/useCatalogSearch";
 import { Search } from "@/lib/icons";
 
 export default function CourseSearchInput({
@@ -15,7 +15,6 @@ export default function CourseSearchInput({
 }) {
   const [value, setValue] = useState(search || "");
   const [syncedSearch, setSyncedSearch] = useState(search);
-  const router = useRouter();
 
   // URL đổi (bấm lọc khác, quay lại trang) thì ô tìm hiện đúng từ khóa — chỉnh ngay lúc render, không cần effect.
   if (search !== syncedSearch) {
@@ -29,7 +28,7 @@ export default function CourseSearchInput({
     if (sort) query.set("sort", sort);
     if (nextValue.trim()) query.set("search", nextValue.trim());
     const qs = query.toString();
-    router.push(qs ? `/courses?${qs}` : "/courses", { scroll: false });
+    pushCatalogUrl(qs ? `/courses?${qs}` : "/courses");
   }
 
   return (

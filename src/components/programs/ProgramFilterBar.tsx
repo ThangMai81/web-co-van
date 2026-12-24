@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CATEGORY_LABELS, STATUS_LABELS } from "@/lib/programLabels";
 import CategoryIcon from "./CategoryIcon";
 import ProgramSortSelect from "./ProgramSortSelect";
+import { catalogNavigate } from "@/lib/useCatalogSearch";
 import type { ProgramCategory, ProgramStatus } from "@/types/program";
 
 function buildHref(category?: string, status?: string, sort?: string) {
@@ -93,7 +94,8 @@ function CategoryPill({
     <Link
       href={href}
       scroll={false}
-      prefetch={false} // Trang động không có loading.js: tải trước chỉ nhận khung rỗng mà vẫn tốn máy chủ.
+      prefetch={false}
+      onNavigate={catalogNavigate(href)}
       aria-current={active ? "true" : undefined}
       className={`flex min-h-10 items-center gap-1.5 rounded-full px-3 py-2 text-sm transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
         active
@@ -120,7 +122,8 @@ function StatusPill({
     <Link
       href={href}
       scroll={false}
-      prefetch={false} // Trang động không có loading.js: tải trước chỉ nhận khung rỗng mà vẫn tốn máy chủ.
+      prefetch={false}
+      onNavigate={catalogNavigate(href)}
       aria-current={active ? "true" : undefined}
       className={`min-h-10 rounded-full px-3 py-2 text-sm transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
         active
