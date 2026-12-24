@@ -14,7 +14,8 @@ import { availableParallelism } from "node:os";
 
 const PORT = Number(process.env.WARM_IMAGES_PORT ?? 3987);
 const BASE = `http://127.0.0.1:${PORT}`;
-const BUDGET_MS = Number(process.env.WARM_IMAGES_BUDGET_MS ?? 150_000);
+const BUDGET_MS = Number(process.env.WARM_IMAGES_BUDGET_MS ?? 200_000);
+// Trang đông khách làm trước; các trang còn lại lấy từ sitemap (gồm trang chi tiết mới thêm sau này).
 const PAGES = [
   "/",
   "/programs",
@@ -28,7 +29,7 @@ const PAGES = [
   "/programs/kinabalu-gap-go-chinh-minh",
 ];
 // Cỡ điện thoại và máy tính hay dùng làm trước, phòng khi hết giờ.
-const WIDTH_ORDER = [512, 640, 750, 828, 384, 1080, 1200, 1920, 256];
+const WIDTH_ORDER = [512, 640, 750, 828, 384, 1080, 1200, 1920, 256, 128, 96, 64, 48, 32];
 
 const startedAt = Date.now();
 const timeLeft = () => BUDGET_MS - (Date.now() - startedAt);
@@ -52,11 +53,21 @@ async function waitUntilReady() {
   throw new Error("máy chủ thử không khởi động kịp");
 }
 
-/** Đường dẫn ảnh trong HTML và trong dữ liệu RSC (có \\ và &amp;). Chỉ lấy ảnh trong /public. */
+/** Mọi trang trong sitemap. Không đọc được thì chỉ làm các trang viết sẵn ở trên. */
+async function sitemapPages() {
+  try {
+    const xml = await (await get("/sitemap.xml", 15_000)).text();
+    return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  } catch {
+    return [];
+  }
+}
+
+/** Đường dẫn ảnh trong HTML và trong dữ liệu RSC (có \\ và &amp;): ảnh trong /public và ảnh bìa video YouTube. */
 async function imageUrls(page) {
   try {
     const html = (await (await get(page, 15_000)).text()).replaceAll("&amp;", "&").replaceAll("\\u0026", "&");
-    return html.match(/\/_next\/image\?url=%2Fimages%2F[^"'\s,\\]+/g) ?? [];
+    return html.match(/\/_next\/image\?url=(?:%2Fimages%2F|https%3A%2F%2Fi\.ytimg\.com%2F)[^"'\s,\\]+/g) ?? [];
   } catch {
     console.log(`[warm-images] bỏ qua ${page} (không mở được)`);
     return [];
@@ -67,7 +78,10 @@ const widthRank = (url) => WIDTH_ORDER.indexOf(Number(/[?&]w=(\d+)/.exec(url)?.[
 
 async function warm() {
   await waitUntilReady();
-  const found = new Set((await Promise.all(PAGES.map(imageUrls))).flat());
+  const found = new Set();
+  for (const page of new Set([...PAGES, ...(await sitemapPages())])) {
+    for (const url of await imageUrls(page)) found.add(url);
+  }
   const queue = [...found].filter((url) => widthRank(url) >= 0).sort((a, b) => widthRank(a) - widthRank(b));
   const total = queue.length;
   let done = 0;
