@@ -1,0 +1,256 @@
+/* Trang trí theo dịp lễ. Chỉ được tải khi đang trong dịp (xem HolidaySeason). */
+
+/* Dây đèn treo dưới thanh đầu trang. */
+html[data-holiday] header.fixed::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 26px;
+  pointer-events: none;
+  background: var(--holiday-garland) repeat-x center top / 120px 26px;
+}
+
+html[data-holiday="giang-sinh"] {
+  --holiday-garland: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2226%22 viewBox=%220 0 120 26%22 fill=%22none%22%3E%3Cpath d=%22M0 1.5Q60 22.5 120 1.5%22 stroke=%22%231f5a43%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M20 7.5v3%22 stroke=%22%231f5a43%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%2220%22 cy=%2214.5%22 rx=%223.4%22 ry=%225%22 fill=%22%23c8323c%22/%3E%3Cpath d=%22M60 12v3%22 stroke=%22%231f5a43%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%2260%22 cy=%2219%22 rx=%223.4%22 ry=%225%22 fill=%22%23fece01%22/%3E%3Cpath d=%22M100 7.5v3%22 stroke=%22%231f5a43%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%22100%22 cy=%2214.5%22 rx=%223.4%22 ry=%225%22 fill=%22%232f7d5b%22/%3E%3C/svg%3E");
+}
+
+html[data-holiday="cuoi-nam"] {
+  --holiday-garland: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2226%22 viewBox=%220 0 120 26%22 fill=%22none%22%3E%3Cpath d=%22M0 1.5Q60 22.5 120 1.5%22 stroke=%22%23142850%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M20 7.5v3%22 stroke=%22%23142850%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%2220%22 cy=%2214.5%22 rx=%223.4%22 ry=%225%22 fill=%22%23fece01%22/%3E%3Cpath d=%22M60 12v3%22 stroke=%22%23142850%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%2260%22 cy=%2219%22 rx=%223.4%22 ry=%225%22 fill=%22%23f1d998%22/%3E%3Cpath d=%22M100 7.5v3%22 stroke=%22%23142850%22 stroke-width=%222.4%22/%3E%3Cellipse cx=%22100%22 cy=%2214.5%22 rx=%223.4%22 ry=%225%22 fill=%22%23d8a73d%22/%3E%3C/svg%3E");
+}
+
+/* Mũ Noel trên logo. */
+html[data-holiday="giang-sinh"] header.fixed a[href="/"] {
+  position: relative;
+}
+
+html[data-holiday="giang-sinh"] header.fixed a[href="/"]::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: -9px;
+  width: 26px;
+  height: 21px;
+  transform: rotate(8deg);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 26%22%3E%3Cpath d=%22M4 20C6 9 14 2 21 3c5 1 7 6 7 11-2-3-4-4-6-4 2 3 3 6 3 10z%22 fill=%22%23c8323c%22/%3E%3Crect x=%221%22 y=%2218.500%22 width=%2227%22 height=%226.500%22 rx=%223.250%22 fill=%22%23fff%22 stroke=%22%23d5deea%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2228%22 cy=%2215%22 r=%223.500%22 fill=%22%23fff%22 stroke=%22%23d5deea%22 stroke-width=%22.8%22/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Tuyết (Giáng sinh) hoặc giấy vàng (cuối năm): ít hạt, chỉ dùng transform để không phải vẽ lại trang. */
+.holiday-particles {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.holiday-particles span {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  /* Viền xanh nhạt để hạt tuyết vẫn thấy được trên nền sáng. */
+  box-shadow: 0 0 3px 1px rgb(96 130 180 / 45%);
+  opacity: 0.85;
+  animation: holiday-fall linear infinite;
+}
+
+html[data-holiday="cuoi-nam"] .holiday-particles span {
+  height: calc(var(--size) * 1.5);
+  border-radius: 1px;
+  background: var(--color-sun);
+  box-shadow: none;
+}
+
+html[data-holiday="cuoi-nam"] .holiday-particles span:nth-child(3n) {
+  background: var(--color-yellow);
+}
+
+@keyframes holiday-fall {
+  from {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), 105vh, 0) rotate(300deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .holiday-particles span:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+/* Máy bật giảm chuyển động: bỏ hẳn hạt rơi. */
+@media (prefers-reduced-motion: reduce) {
+  .holiday-particles,
+  .holiday-greeting__toggle {
+    display: none;
+  }
+}
+
+/* Dải lời chúc góc trái dưới, chừa chỗ cho nút "Về đầu trang" bên phải. */
+.holiday-greeting {
+  position: fixed;
+  z-index: 46;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: min(23rem, calc(100vw - 6rem));
+  padding: 0.75rem 0.5rem 0.75rem 0.875rem;
+  border-radius: 1rem;
+  background: var(--color-blue);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 22%), 0 8px 24px rgb(20 40 80 / 28%);
+}
+
+@media (min-width: 768px) {
+  .holiday-greeting {
+    bottom: 2rem;
+    left: 2rem;
+  }
+}
+
+.holiday-greeting__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: var(--color-blue);
+  background: var(--color-yellow);
+}
+
+html[data-holiday="giang-sinh"] .holiday-greeting__icon {
+  color: #fff;
+  background: #b3262f;
+}
+
+.holiday-greeting__toggle {
+  min-height: 1.75rem;
+  color: var(--color-yellow);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.holiday-greeting__close,
+.holiday-journey__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.holiday-greeting__close:hover,
+.holiday-journey__close:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.holiday-greeting button:focus-visible,
+.holiday-journey__close:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+/* Popup "Hành trình của bạn". */
+.holiday-journey {
+  width: min(92vw, 34rem);
+  max-width: none;
+  max-height: min(90dvh, 48rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1.5rem;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: 0 24px 60px rgb(9 20 44 / 45%);
+}
+
+.holiday-journey[open] {
+  animation: holiday-journey-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.holiday-journey::backdrop {
+  background: rgb(9 20 44 / 62%);
+}
+
+@keyframes holiday-journey-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.holiday-journey__head {
+  position: relative;
+  padding: 1.5rem 1.25rem 1.75rem;
+  background: var(--color-blue);
+}
+
+.holiday-journey__head::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 26px;
+  pointer-events: none;
+  background: var(--holiday-garland) repeat-x center top / 120px 26px;
+}
+
+.holiday-journey__head + div {
+  margin-top: 1.25rem;
+}
+
+.holiday-journey__close {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .holiday-journey__head {
+    padding-inline: 1.75rem;
+  }
+}
+
+.holiday-journey__list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.holiday-journey__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-inline: -0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.875rem;
+  transition: background-color 160ms ease;
+}
+
+.holiday-journey__item:hover {
+  background: rgb(20 40 80 / 6%);
+}
+
+.holiday-journey__item:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.holiday-journey__photo {
+  flex: none;
+  width: 7rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.625rem;
+  object-fit: cover;
+}

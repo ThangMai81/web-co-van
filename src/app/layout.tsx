@@ -4,6 +4,7 @@ import { BackToTop } from "@/components/navigation/BackToTop";
 import { RouteEntryFade } from "@/components/navigation/RouteEntryFade";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { HashTargetKeeper } from "@/components/navigation/HashTargetKeeper";
+import { HolidaySeason } from "@/components/holiday/HolidaySeason";
 import { ApiPreconnect } from "@/components/ApiPreconnect";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
@@ -56,6 +57,7 @@ export default function RootLayout({
             script đăng nhập Google (~107 KB nén / 287 KB JS) dù chỉ trang đăng nhập dùng. */}
         <RouteEntryFade>{children}</RouteEntryFade>
         <BackToTop />
+        <HolidaySeason />
       </body>
     </html>
   );

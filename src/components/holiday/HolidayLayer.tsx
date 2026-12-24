@@ -1,0 +1,123 @@
+"use client";
+
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { usePathname } from "next/navigation";
+import { Sparkles, TreePine, X } from "lucide-react";
+import { holidayFlag, type Holiday } from "@/lib/holiday";
+import { loadUserJourney, type UserJourney } from "@/lib/holidayJourney";
+import { useStoredUser } from "@/lib/useStoredUser";
+import { JourneyDialog } from "./JourneyDialog";
+import "./holiday.css";
+
+/** Trang đang làm dở việc đăng nhập: không chen popup vào. */
+const AUTH_PATHS = ["/sign-in", "/forgot-password", "/reset-password"];
+const JOURNEY_DELAY_MS = 900;
+const PARTICLES = Array.from({ length: 22 }, (_, i) => i);
+
+export function HolidayLayer({ holiday }: { holiday: Holiday }) {
+  const user = useStoredUser();
+  const pathname = usePathname();
+  const onAuthPage = AUTH_PATHS.some((path) => pathname.startsWith(path));
+  // Component chỉ chạy ở trình duyệt (ssr: false) nên đọc localStorage ngay lúc khởi tạo được.
+  const [greetingOpen, setGreetingOpen] = useState(() => !holidayFlag(holiday, "loi-chuc").read());
+  const [particlesOn, setParticlesOn] = useState(() => !holidayFlag(holiday, "tat-hieu-ung").read());
+  const [shown, setShown] = useState<{ userId: string; journey: UserJourney } | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.holiday = holiday.kind;
+    return () => {
+      delete document.documentElement.dataset.holiday;
+    };
+  }, [holiday]);
+
+  useEffect(() => {
+    if (!user || onAuthPage) return;
+    // Theo từng tài khoản: hai người dùng chung máy thì mỗi người vẫn được xem một lần.
+    const seen = holidayFlag(holiday, `hanh-trinh:${user.id}`);
+    if (seen.read()) return;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      const journey = await loadUserJourney(user, holiday.year).catch(() => null);
+      if (cancelled || !journey?.moments.length) return;
+      seen.write();
+      setShown({ userId: user.id, journey });
+    }, JOURNEY_DELAY_MS);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [holiday, onAuthPage, user]);
+
+  const closeJourney = useCallback(() => setShown(null), []);
+
+  const christmas = holiday.kind === "giang-sinh";
+  const Icon = christmas ? TreePine : Sparkles;
+
+  return (
+    <>
+      {particlesOn && (
+        <div className="holiday-particles" aria-hidden="true">
+          {PARTICLES.map((i) => (
+            <span
+              key={i}
+              style={
+                {
+                  // Rải đều nhưng không thẳng hàng; số cố định để không đổi chỗ mỗi lần render.
+                  left: `${(i * 37 + 5) % 100}%`,
+                  "--size": `${5 + ((i * 7) % 6)}px`,
+                  "--drift": `${((i * 29) % 90) - 45}px`,
+                  animationDuration: `${15 + ((i * 5) % 12)}s`,
+                  animationDelay: `${-((i * 11) % 27)}s`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
+
+      {greetingOpen && !onAuthPage && (
+        <aside className="holiday-greeting" aria-label="Lời chúc mùa lễ">
+          <span className="holiday-greeting__icon" aria-hidden="true">
+            <Icon size={20} />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-bold leading-snug text-white">
+              {christmas ? "Giáng sinh an lành" : `Tạm biệt ${holiday.year}, chào ${holiday.year + 1}`}
+            </p>
+            <p className="text-xs leading-snug text-white/80">
+              {christmas ? "Chúc bạn một mùa lễ ấm áp bên người thương." : "Cảm ơn bạn đã đồng hành. Chúc năm mới bình an."}
+            </p>
+            {particlesOn && (
+              <button
+                type="button"
+                className="holiday-greeting__toggle"
+                onClick={() => {
+                  holidayFlag(holiday, "tat-hieu-ung").write();
+                  setParticlesOn(false);
+                }}
+              >
+                {christmas ? "Tắt tuyết rơi" : "Tắt hiệu ứng"}
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            aria-label="Đóng lời chúc"
+            className="holiday-greeting__close"
+            onClick={() => {
+              holidayFlag(holiday, "loi-chuc").write();
+              setGreetingOpen(false);
+            }}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </aside>
+      )}
+
+      {/* Đăng xuất hoặc phiên hết hạn trong lúc popup đang mở thì popup tự đóng. */}
+      {shown && user?.id === shown.userId && (
+        <JourneyDialog holiday={holiday} name={user.name} journey={shown.journey} onClose={closeJourney} />
+      )}
+    </>
+  );
+}
