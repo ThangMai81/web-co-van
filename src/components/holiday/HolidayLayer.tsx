@@ -7,6 +7,7 @@ import { Sparkles, TreePine, X } from "lucide-react";
 import { holidayFlag, type Holiday } from "@/lib/holiday";
 import { loadUserJourney, type UserJourney } from "@/lib/holidayJourney";
 import { useStoredUser } from "@/lib/useStoredUser";
+import { vietnamYear } from "@/lib/vietnamYear";
 import { JOURNEY_PATH, JOURNEY_YEAR } from "@/lib/yearJourney";
 import { JourneyDialog } from "./JourneyDialog";
 import "./holiday.css";
@@ -49,6 +50,12 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
 
   const christmas = holiday.kind === "giang-sinh";
   const Icon = christmas ? TreePine : Sparkles;
+  const newYear = holiday.year + 1;
+  const greeting = christmas
+    ? "Giáng sinh an lành"
+    : Number(vietnamYear()) >= newYear
+      ? `Chúc mừng năm mới ${newYear}`
+      : `Tạm biệt ${holiday.year}, chào ${newYear}`;
 
   return (
     <>
@@ -79,9 +86,7 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
             <Icon size={20} />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-bold leading-snug text-white">
-              {christmas ? "Giáng sinh an lành" : `Tạm biệt ${holiday.year}, chào ${holiday.year + 1}`}
-            </p>
+            <p className="text-sm font-bold leading-snug text-white">{greeting}</p>
             <p className="text-xs leading-snug text-white/80">
               {christmas ? "Chúc bạn một mùa lễ ấm áp bên người thương." : "Cảm ơn bạn đã đồng hành. Chúc năm mới bình an."}
             </p>

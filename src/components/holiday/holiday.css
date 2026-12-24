@@ -80,6 +80,13 @@ html[data-holiday="cuoi-nam"] .holiday-particles span:nth-child(3n) {
   }
 }
 
+/* Điện thoại: đang gõ thì bàn phím đẩy dải lời chúc lên ngay trên ô nhập, nên giấu tạm. */
+@media (max-width: 767px) {
+  body:has(:is(input, textarea, select):focus) .holiday-greeting {
+    visibility: hidden;
+  }
+}
+
 .holiday-greeting__icon {
   display: grid;
   flex: none;

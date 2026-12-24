@@ -30,7 +30,7 @@ const STEPS = [
 
 export function ProgramFlowTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLOListElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -132,33 +132,35 @@ export function ProgramFlowTimeline() {
           </div>
         </div>
 
-        <ol ref={trackRef} className={`${styles.track} relative`}>
+        <div ref={trackRef} className={`${styles.track} relative`}>
           <span aria-hidden="true" className={styles.rail} />
           <span aria-hidden="true" className={styles.railFill} />
-          {STEPS.map((step) => (
-            <li
-              key={step.no}
-              data-flow-step
-              data-active="false"
-              className={`${styles.step} relative pb-12 pl-16 last:pb-0 md:pl-24`}
-            >
-              <span aria-hidden="true" className={styles.node}>
-                <span className={styles.nodeCore} />
-              </span>
-              <div className={styles.card}>
-                <span className={`${styles.no} font-display text-5xl font-bold md:text-6xl`}>
-                  {step.no}
+          <ol>
+            {STEPS.map((step) => (
+              <li
+                key={step.no}
+                data-flow-step
+                data-active="false"
+                className={`${styles.step} relative pb-12 pl-16 last:pb-0 md:pl-24`}
+              >
+                <span aria-hidden="true" className={styles.node}>
+                  <span className={styles.nodeCore} />
                 </span>
-                <h3 className="mt-1 text-xl font-bold text-white md:text-2xl">
-                  {step.title}
-                </h3>
-                <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-white/75 md:text-base">
-                  {step.desc}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+                <div className={styles.card}>
+                  <span className={`${styles.no} font-display text-5xl font-bold md:text-6xl`}>
+                    {step.no}
+                  </span>
+                  <h3 className="mt-1 text-xl font-bold text-white md:text-2xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-white/75 md:text-base">
+                    {step.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
