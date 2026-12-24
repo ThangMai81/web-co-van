@@ -54,7 +54,7 @@ export function FloatingContact({ motionActive }: { motionActive: boolean }) {
     <DesktopPortal>
     {/* Điện thoại xoay ngang: chữ tiêu đề lấp kín chiều cao nên nút để góc trái trên sẽ che chữ → dời sang mép phải, dưới nút tạm dừng.
         Màn lớn: đặt cao hơn nút "Về đầu trang" (bottom-8, cao 48px) để không bị nút đó che. */}
-    <div className={`absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-28 lg:left-auto lg:right-6 lg:top-auto phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3 transition-[opacity,visibility] duration-300 ${coversForm ? "lg:invisible lg:opacity-0" : ""}`}>
+    <nav aria-label="Mạng xã hội" className={`absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-28 lg:left-auto lg:right-6 lg:top-auto phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3 transition-[opacity,visibility] duration-300 ${coversForm ? "lg:invisible lg:opacity-0" : ""}`}>
       <a
         href={FACEBOOK_URL}
         target="_blank"
@@ -82,7 +82,7 @@ export function FloatingContact({ motionActive }: { motionActive: boolean }) {
           <YoutubeIcon className="h-7 w-7 text-white" />
         </span>
       </a>
-    </div>
+    </nav>
     </DesktopPortal>
   );
 }

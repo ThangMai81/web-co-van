@@ -7,7 +7,7 @@ import { getCachedApiJson } from "./apiCache";
 
 const START_DELAY_MS = 20_000;
 const PAUSE_MS = 500;
-const MAX_PROGRAMS = 12;
+const MAX_DETAILS = 12;
 const PATHS = [
   "/_next/image?url=%2Fimages%2FSunshine_brand_without_slogan.png&w=96&q=75",
   "/",
@@ -17,17 +17,19 @@ const PATHS = [
   "/coaching",
 ];
 
-/** Trang chi tiết các chương trình: lượt mở đầu sau khi khởi động mất khoảng 4 giây (đo trên Render 24/12/2026), các lượt sau dưới 1,5 giây. */
-async function programPaths(): Promise<string[]> {
+/**
+ * Trang chi tiết: lượt mở đầu sau khi khởi động mất 0,9–2,2 giây, đã làm nóng thì 0,4–0,6 giây (đo xen kẽ trên Render
+ * 24/12/2026). `listPath` trùng với backendWarmup nên dùng chung một lượt gọi, và chờ được back-end thức dậy.
+ */
+async function detailPaths(listPath: string, prefix: string): Promise<string[]> {
   try {
-    // Cùng đường dẫn với backendWarmup nên dùng chung một lượt gọi, và chờ được back-end thức dậy.
-    const json = (await getCachedApiJson("/api/programs?")) as { data?: { slug?: unknown }[] } | null;
+    const json = (await getCachedApiJson(listPath)) as { data?: { slug?: unknown }[] } | null;
     if (!Array.isArray(json?.data)) return [];
     return json.data
-      .map((program) => program?.slug)
+      .map((item) => item?.slug)
       .filter((slug): slug is string => typeof slug === "string" && slug.length > 0)
-      .slice(0, MAX_PROGRAMS)
-      .map((slug) => `/programs/${encodeURIComponent(slug)}`);
+      .slice(0, MAX_DETAILS)
+      .map((slug) => `${prefix}/${encodeURIComponent(slug)}`);
   } catch {
     return [];
   }
@@ -49,7 +51,8 @@ async function warmPath(url: string) {
 
 async function warmSelf(base: string) {
   for (const path of PATHS) await warmPath(base + path);
-  for (const path of await programPaths()) await warmPath(base + path);
+  for (const path of await detailPaths("/api/programs?", "/programs")) await warmPath(base + path);
+  for (const path of await detailPaths("/api/courses?", "/courses")) await warmPath(base + path);
 }
 
 export function startSelfWarmup() {
