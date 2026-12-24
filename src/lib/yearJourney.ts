@@ -5,12 +5,6 @@ export const JOURNEY_YEAR = 2026;
 export const WISH_YEAR = 2027;
 export const JOURNEY_PATH = `/hanh-trinh-${JOURNEY_YEAR}`;
 
-/**
- * Bật sau khi back-end có /api/journeys (nhánh feat/hanh-trinh-nam của web-co-van-back-end). Còn tắt thì trang không gọi
- * API: ai cũng thấy các chuyến của cộng đồng (có ghi rõ), lời hẹn lưu trên thiết bị.
- */
-export const JOURNEY_API_READY: boolean = false;
-
 const COMMUNITY = "/images/programs/community/";
 
 export type Place = { id: string; name: string; lon: number; lat: number };
@@ -133,9 +127,8 @@ export type MyJourney = {
   wishes: string[];
 };
 
-/** null: chưa đăng nhập, chưa có API hoặc lỗi. Trang khi đó hiện các chuyến của cộng đồng. */
+/** null: phiên đăng nhập không còn hoặc lỗi. Trang khi đó hiện các chuyến của cộng đồng. */
 export async function fetchMyJourney(): Promise<MyJourney | null> {
-  if (!JOURNEY_API_READY) return null;
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/journeys/me?wishYear=${WISH_YEAR}`, {
     credentials: "include",
     cache: "no-store",
@@ -164,8 +157,8 @@ export function readLocalWishes(user: StoredUser | null): string[] {
 }
 
 /** Trả về nơi đã lưu, để trang nói đúng cho khách biết. Ném lỗi khi không lưu được ở đâu cả. */
-export async function saveWishes(user: StoredUser | null, choices: string[]): Promise<"account" | "device"> {
-  if (user && JOURNEY_API_READY) {
+export async function saveWishes(user: StoredUser | null, choices: string[], toAccount: boolean): Promise<"account" | "device"> {
+  if (toAccount) {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/journeys/wish`, {
       method: "PUT",
       credentials: "include",

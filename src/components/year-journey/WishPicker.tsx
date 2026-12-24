@@ -6,12 +6,13 @@ import { Check } from "lucide-react";
 import type { StoredUser } from "@/lib/auth";
 import { contactHref } from "@/lib/contactHref";
 import { signInHref } from "@/lib/signInHref";
-import { JOURNEY_API_READY, JOURNEY_PATH, readLocalWishes, saveWishes, WISHES, WISH_YEAR } from "@/lib/yearJourney";
+import { JOURNEY_PATH, readLocalWishes, saveWishes, WISHES, WISH_YEAR } from "@/lib/yearJourney";
 import styles from "./YearJourney.module.css";
 
 type Saved = "idle" | "busy" | "account" | "device" | "error";
 
-/** Chỉ render ở trình duyệt (đọc localStorage lúc khởi tạo). `initial`: lựa chọn đã lưu trong tài khoản. */
+/** Chỉ render ở trình duyệt (đọc localStorage lúc khởi tạo). `initial`: lựa chọn trong tài khoản; null (khách, hoặc
+ * không tải được tài khoản) thì lưu trên thiết bị, để không ghi đè lựa chọn cũ trong tài khoản. */
 export function WishPicker({ user, initial }: { user: StoredUser | null; initial: string[] | null }) {
   const [choices, setChoices] = useState<string[]>(() => initial ?? readLocalWishes(user));
   const [saved, setSaved] = useState<Saved>("idle");
@@ -25,7 +26,7 @@ export function WishPicker({ user, initial }: { user: StoredUser | null; initial
     if (saved === "busy") return;
     setSaved("busy");
     try {
-      setSaved(await saveWishes(user, choices));
+      setSaved(await saveWishes(user, choices, initial !== null));
     } catch {
       setSaved("error");
     }
@@ -73,7 +74,7 @@ export function WishPicker({ user, initial }: { user: StoredUser | null; initial
           để Sunshine liên hệ.
         </p>
       )}
-      {!user && JOURNEY_API_READY && (
+      {!user && (
         <p className="mt-4 text-ink/75">
           Đã có tài khoản?{" "}
           <Link href={signInHref(`${JOURNEY_PATH}#loi-hen`)} className={styles.inkLink}>
