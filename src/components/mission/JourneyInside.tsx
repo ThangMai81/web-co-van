@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Link from "next/link";
 import { ArrowRight, Mountain } from "lucide-react";
 import { Reveal } from "@/components/animation/Reveal";
@@ -32,7 +33,7 @@ export function JourneyInside() {
           src="/images/mission/hanh-trinh-kinabalu-doan-dinh-2x1.jpg"
           alt="Đoàn Sunshine Center trên đỉnh núi Kinabalu, phía trên biển mây"
           fill
-          sizes="(max-width: 639px) 150vw, 100vw"
+          sizes={phoneDensityCap(150, "(max-width: 639px) 150vw, 100vw")}
           className="object-cover object-[60%_70%]"
         />
         <div

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { phoneDensityCap } from "@/lib/imageSizes";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useSwipe } from "@/lib/useSwipe";
@@ -95,7 +96,7 @@ export default function CourseGallery({
               alt={item.alt}
               width={item.width}
               height={item.height}
-              sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 92vw"
+              sizes={phoneDensityCap(88, "(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 92vw")}
               className={`h-auto w-full transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none ${
                 item.kind === "poster" ? "rounded-xl" : ""
               }`}

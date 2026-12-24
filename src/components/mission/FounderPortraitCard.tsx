@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { phoneDensityCap } from "@/lib/imageSizes";
 import styles from "./FounderPortraitCard.module.css";
 
 /**
@@ -17,7 +18,7 @@ export function FounderPortraitCard() {
         src="/images/Yến.jpg"
         alt="Shining Coach Yến Lê"
         fill
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes={phoneDensityCap(100, "(min-width: 1024px) 50vw, 100vw")}
         className="object-cover"
         style={{ transform: "scale(1.15)", transformOrigin: "0% 25%" }}
       />

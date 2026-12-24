@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Link from "next/link";
 import { flushSync } from "react-dom";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -644,7 +645,7 @@ export function CoachDirectory({ coaches }: { coaches: Coach[] }) {
                   const coach = visibleCoaches[wrapIndex(sequenceIndex, visibleCoaches.length)];
                   const featured = slot === 0;
                   // Thẻ giữa rộng gấp hơn hai lần các thẻ bên: khai đúng cỡ để chân dung không bị mờ.
-                  const portraitSizes = featured ? "(min-width: 1440px) 548px, (min-width: 1024px) 41vw, (min-width: 640px) 40vw, 85vw" : "(min-width: 1024px) 14rem, 34vw";
+                  const portraitSizes = featured ? phoneDensityCap(88, "(min-width: 1440px) 548px, (min-width: 1024px) 41vw, (min-width: 640px) 40vw, 85vw") : "(min-width: 1024px) 14rem, 34vw";
                   const fadingCoach = featured && !prefersReducedMotion && outgoingCoach && currentCoach?.slug !== outgoingCoach.slug
                     ? outgoingCoach
                     : null;

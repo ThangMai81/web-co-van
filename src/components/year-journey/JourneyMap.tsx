@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import Image from "next/image";
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Link from "next/link";
 import { formatNumber, YEAR_TRIPS, type Place, type YearTrip } from "@/lib/yearJourney";
 import { InView } from "./InView";
@@ -127,7 +128,7 @@ export function JourneyMap({ trips, personal }: { trips: YearTrip[]; personal: b
         </ul>
         <Link key={active.slug} href={`/programs/${active.slug}`} className={styles.stopCard}>
           <span className="relative block aspect-[4/3] overflow-hidden">
-            <Image src={active.image} alt={active.alt} fill sizes="(min-width: 1024px) 480px, 92vw" className="object-cover" />
+            <Image src={active.image} alt={active.alt} fill sizes={phoneDensityCap(88, "(min-width: 1024px) 480px, 92vw")} className="object-cover" />
           </span>
           <span className="block p-5">
             <span className="block text-sm text-white/75">

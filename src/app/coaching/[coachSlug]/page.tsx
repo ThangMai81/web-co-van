@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, type CSSProperties } from "react";
@@ -121,7 +122,7 @@ export default async function CoachProfilePage({
                     fill
                     preload
                     // Khung max-w-md (28rem): ~403px từ 768px (font gốc 90%), tối đa 448px trên điện thoại.
-                    sizes="(min-width: 768px) 404px, min(448px, 100vw)"
+                    sizes={phoneDensityCap(88, "(min-width: 768px) 404px, min(448px, 100vw)")}
                     className={`${m.portraitImg} object-cover`}
                   />
                 </div>
@@ -214,7 +215,7 @@ export default async function CoachProfilePage({
                       src={coach.storyPhoto.src}
                       alt={coach.storyPhoto.alt}
                       fill
-                      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 24rem, 90vw"
+                      sizes={phoneDensityCap(88, "(min-width: 1024px) 24rem, (min-width: 640px) 24rem, 90vw")}
                       className="object-cover"
                     />
                   </div>

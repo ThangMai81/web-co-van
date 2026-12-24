@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { phoneDensityCap } from "@/lib/imageSizes";
 import { useEffect, useRef } from "react";
 import styles from "./MissionOverviewGroupPhotoParallax.module.css";
 
@@ -260,7 +261,7 @@ export function MissionOverviewGroupPhotoParallax() {
         src="/images/mission/cong-dong-sunshine-dong-co-fansipan-12x5.jpg"
         alt="Cộng đồng Sunshine Center mặc áo vàng trên đồng cỏ hoa trong hành trình Fansipan"
         fill
-        sizes="(max-width: 639px) 120vw, 100vw"
+        sizes={phoneDensityCap(120, "(max-width: 639px) 120vw, 100vw")}
         className="object-cover"
       />
     </div>
