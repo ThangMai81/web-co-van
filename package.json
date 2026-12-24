@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/warm-images.mjs",
+    "build": "node scripts/wake-backend.mjs && next build && node scripts/warm-images.mjs",
     "start": "next start",
     "lint": "eslint"
   },

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/animation/Reveal";
 import { Quote } from "@/lib/icons";
-import { getCachedApiJson } from "@/lib/apiCache";
+import { getStaticApiJson } from "@/lib/apiCache";
 import { nameInitial } from "@/lib/nameInitial";
 import { storyAnchorId } from "@/lib/storyAnchor";
 
@@ -13,15 +13,11 @@ type Testimonial = {
 };
 
 async function getFeaturedTestimonials(): Promise<Testimonial[]> {
-  try {
-    const json = (await getCachedApiJson("/api/testimonials/featured")) as {
-      success?: boolean;
-      data?: Testimonial[];
-    };
-    return json.success && Array.isArray(json.data) ? json.data : [];
-  } catch {
-    return [];
-  }
+  const json = (await getStaticApiJson("/api/testimonials/featured", 300)) as {
+    success?: boolean;
+    data?: Testimonial[];
+  } | null;
+  return json?.success && Array.isArray(json.data) ? json.data : [];
 }
 
 export async function TestimonialsCollage() {

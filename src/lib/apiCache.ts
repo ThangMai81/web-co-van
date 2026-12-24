@@ -104,3 +104,24 @@ export async function fetchApiJson(
 export function getCachedApiJson(path: string): Promise<unknown> {
   return swrCached(`json:${path}`, () => fetchApiJson(path));
 }
+
+/**
+ * Như getCachedApiJson nhưng dùng được trong trang dựng sẵn (không gọi "no-store" nên trang không phải dựng lại cho từng
+ * khách). Lúc chạy thật mà back-end lỗi thì ném lỗi: Next giữ bản trang cũ và thử lại ở lượt sau.
+ * Lúc build hoặc dev thì trả null, để back-end ngủ không làm hỏng build.
+ */
+export async function getStaticApiJson(path: string, revalidateSeconds: number): Promise<unknown> {
+  try {
+    const base = apiBaseUrl();
+    if (!base) throw new Error("NEXT_PUBLIC_API_URL is not set");
+    const res = await fetch(`${base}${path}`, {
+      next: { revalidate: revalidateSeconds },
+      signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
+    });
+    if (res.status !== 200) throw new Error(`HTTP ${res.status} for ${path}`);
+    return stripPrices(await res.json());
+  } catch (error) {
+    if (process.env.NODE_ENV !== "production" || process.env.NEXT_PHASE === "phase-production-build") return null;
+    throw error;
+  }
+}
