@@ -11,7 +11,7 @@ import CourseReviews from "./CourseReviews";
 import RelatedCourses from "./RelatedCourses";
 import { CourseClosingCTA } from "./CourseClosingCTA";
 import type { CourseDetailResponse, CourseListItem, RelatedCourse } from "@/types/course";
-import { getCachedApiJson } from "@/lib/apiCache";
+import { getStaticApiJson } from "@/lib/apiCache";
 import { fetchDetailRouteData } from "@/lib/detailRouteFetch";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { ReadingProgress } from "@/components/navigation/ReadingProgress";
@@ -183,8 +183,7 @@ export async function getCourseDetail(
  */
 async function getOtherCourses(slug: string, related: RelatedCourse[]): Promise<RelatedCourse[]> {
   try {
-    // Cùng đường dẫn với trang /courses khi không lọc, để dùng chung bộ nhớ đệm.
-    const json = (await getCachedApiJson("/api/courses?")) as { data?: CourseListItem[] };
+    const json = (await getStaticApiJson("/api/courses?", 300)) as { data?: CourseListItem[] } | null;
     if (!Array.isArray(json?.data)) return related;
     const sameTopic = new Set(related.map((item) => item.slug));
     const others = json.data.filter((item) => item.slug !== slug);

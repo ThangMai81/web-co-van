@@ -13,6 +13,14 @@ import { programImageCaption } from "@/lib/programImageCaptions";
 import { programVideoSchema } from "@/lib/programVideos";
 import { siteUrl } from "@/lib/siteUrl";
 
+// Dựng ở lượt xem đầu (selfWarmup gọi sẵn sau khi khởi động) rồi dùng lại, làm mới sau 5 phút. Để mảng rỗng: back-end lỗi
+// lúc build không làm hỏng build.
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {

@@ -141,8 +141,8 @@ export async function getCoaches(): Promise<Coach[]> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!apiUrl) return fallbackCoaches;
   try {
-    const { getCachedApiJson } = await import("@/lib/apiCache");
-    const result = (await getCachedApiJson("/api/coaches")) as { data?: Coach[] };
+    const { getStaticApiJson } = await import("@/lib/apiCache");
+    const result = (await getStaticApiJson("/api/coaches", 300)) as { data?: Coach[] };
     return result.data?.length
       ? result.data.map((coach) => mergeCoachDetails(coach, demoCoaches.find((item) => item.slug === coach.slug)))
       : fallbackCoaches;
@@ -156,8 +156,8 @@ export async function getCoach(slug: string): Promise<Coach | null> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!apiUrl) return fallback;
   try {
-    const { getCachedApiJson } = await import("@/lib/apiCache");
-    const result = (await getCachedApiJson(`/api/coaches/${encodeURIComponent(slug)}`)) as { data?: Coach };
+    const { getStaticApiJson } = await import("@/lib/apiCache");
+    const result = (await getStaticApiJson(`/api/coaches/${encodeURIComponent(slug)}`, 300)) as { data?: Coach };
     return result.data ? mergeCoachDetails(result.data, fallback ?? undefined) : fallback;
   } catch {
     return fallback;

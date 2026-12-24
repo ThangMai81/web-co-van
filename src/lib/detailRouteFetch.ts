@@ -1,5 +1,5 @@
 // Server-side helper imported only by the course and program Server Components.
-import { swrCached } from "./apiCache";
+import { cache } from "react";
 import { stripPrices } from "./stripPrices";
 type FailureKind =
   | "network"
@@ -18,6 +18,7 @@ type Failure = {
 
 type DetailDataGuard<T> = (value: unknown) => value is T;
 
+const DETAIL_REVALIDATE_SECONDS = 300;
 const MAX_ATTEMPTS = 4;
 const TOTAL_BUDGET_MS = 55_000; // back-end Render Free cần khoảng 1 phút để thức dậy
 const PER_ATTEMPT_TIMEOUT_MS = 20_000;
@@ -77,9 +78,14 @@ function rememberFailure(endpoint: string, error: unknown) {
 }
 
 /**
- * Lấy dữ liệu trang chi tiết qua bộ nhớ đệm phía server: lần xem sau trả ngay,
- * và khi back-end đang khởi động/lỗi thì dùng bản đã lưu thay vì hiện trang lỗi.
+ * Lấy dữ liệu trang chi tiết. Trang được dựng sẵn và làm mới sau DETAIL_REVALIDATE_SECONDS (generateStaticParams trong
+ * page.tsx); làm mới mà back-end lỗi thì hàm này ném lỗi và Next giữ bản trang cũ. `cache` gộp các lượt gọi trong cùng
+ * một lần dựng trang (tiêu đề, dữ liệu cấu trúc, nội dung).
  */
+const loadDetail = cache((endpoint: string, isExpectedData: DetailDataGuard<unknown>) =>
+  fetchDetailRouteDataUncached(endpoint, isExpectedData),
+);
+
 export async function fetchDetailRouteData<T>(
   endpoint: string,
   isExpectedData: DetailDataGuard<T>,
@@ -87,9 +93,7 @@ export async function fetchDetailRouteData<T>(
   const failure = recentFailures.get(endpoint);
   if (failure && Date.now() - failure.at < RECENT_FAILURE_MS) throw failure.error;
   try {
-    return await swrCached(`detail:${endpoint}`, () =>
-      fetchDetailRouteDataUncached(endpoint, isExpectedData),
-    );
+    return (await loadDetail(endpoint, isExpectedData)) as T | null;
   } catch (error) {
     rememberFailure(endpoint, error);
     throw error;
@@ -148,7 +152,7 @@ async function fetchDetailRouteDataUncached<T>(
     try {
       const response = await fetch(requestUrl, {
         method: "GET",
-        cache: "no-store",
+        next: { revalidate: DETAIL_REVALIDATE_SECONDS },
         signal: controller.signal,
       });
 

@@ -18,6 +18,7 @@ const PATHS = [
   "/gallery",
   "/courses",
   "/coaching",
+  "/stories",
 ];
 
 /**
@@ -56,6 +57,7 @@ async function warmSelf(base: string) {
   for (const path of PATHS) await warmPath(base + path);
   for (const path of await detailPaths("/api/programs?", "/programs")) await warmPath(base + path);
   for (const path of await detailPaths("/api/courses?", "/courses")) await warmPath(base + path);
+  for (const path of await detailPaths("/api/coaches", "/coaching")) await warmPath(base + path);
 }
 
 export function startSelfWarmup() {

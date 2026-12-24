@@ -44,6 +44,14 @@ function instructorSchema(name: string) {
   return { "@type": "Person", name, ...(href ? { url: `${siteUrl()}${href}` } : {}) };
 }
 
+// Dựng ở lượt xem đầu (selfWarmup gọi sẵn sau khi khởi động) rồi dùng lại, làm mới sau 5 phút. Để mảng rỗng: back-end lỗi
+// lúc build không làm hỏng build.
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {

@@ -1,12 +1,11 @@
 import type { Program } from "@/types/program";
-import { getCachedApiJson } from "@/lib/apiCache";
+import { getStaticApiJson } from "@/lib/apiCache";
 import { Reveal } from "@/components/animation/Reveal";
 import ProgramCard from "./ProgramCard";
 
 async function getUpcoming(): Promise<Program[]> {
   try {
-    // Cùng đường dẫn với trang /programs khi không lọc, để dùng chung bộ nhớ đệm.
-    const json = (await getCachedApiJson("/api/programs?")) as { data?: Program[] };
+    const json = (await getStaticApiJson("/api/programs?", 300)) as { data?: Program[] } | null;
     return (Array.isArray(json?.data) ? json.data : [])
       .filter((p) => p.status === "upcoming")
       .slice(0, 2);

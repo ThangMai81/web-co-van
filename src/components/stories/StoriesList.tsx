@@ -6,7 +6,7 @@ import { StoriesHero } from "./StoriesHero";
 import { StoriesJourney } from "./StoriesJourney";
 import { StoriesMoments } from "./StoriesMoments";
 import styles from "./Stories.module.css";
-import { getCachedApiJson } from "@/lib/apiCache";
+import { getStaticApiJson } from "@/lib/apiCache";
 
 type Testimonial = {
   _id: string;
@@ -17,15 +17,12 @@ type Testimonial = {
 };
 
 async function getTestimonials(): Promise<Testimonial[]> {
-  try {
-    const json = (await getCachedApiJson("/api/testimonials")) as {
-      success?: boolean;
-      data?: Testimonial[];
-    };
-    return json.success && Array.isArray(json.data) ? json.data : [];
-  } catch {
-    return [];
-  }
+  // Back-end lỗi lúc làm mới thì hàm này ném lỗi: Next giữ bản trang cũ, không lưu trang "chưa có câu chuyện nào".
+  const json = (await getStaticApiJson("/api/testimonials", 300)) as {
+    success?: boolean;
+    data?: Testimonial[];
+  } | null;
+  return json?.success && Array.isArray(json.data) ? json.data : [];
 }
 
 const COLUMN_DIRECTION = ["left", "up", "right"] as const;
