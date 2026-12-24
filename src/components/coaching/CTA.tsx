@@ -10,7 +10,9 @@ export function CTA({ bookingHref, hasChoice }: { bookingHref: string; hasChoice
     <section id="booking" className="relative isolate overflow-hidden bg-blue px-6 py-24 text-center text-white">
       <HomeHeroBackdrop
         variant="coaching"
-        videoSource="/videos/home-forest-loop.mp4"
+        // Nền phủ tối nên dùng bản 540p nhẹ (bản 720p tốn thêm khoảng 1,2 MB mỗi lượt xem; Render chỉ cho 5 GB một tháng).
+        videoSource="/videos/home-forest-loop-540.mp4"
+        portraitVideoSource="/videos/home-forest-loop-540-portrait.mp4"
         posterSource="/images/home-forest-poster.webp"
         controlPlacement="section-bottom"
       />

@@ -102,6 +102,8 @@ type HomeHeroBackdropProps = {
   videoSource?: string;
   /** Bản video nhẹ hơn cho màn hình nhỏ (dưới 768px). */
   mobileVideoSource?: string;
+  /** Bản cắt sẵn dải dọc cho điện thoại cầm dọc (cùng cách cắt với MOBILE_PORTRAIT_VIDEO_SOURCE). */
+  portraitVideoSource?: string;
   posterSource?: string;
   controlPlacement?: "viewport" | "section-bottom";
   homeBloomActive?: boolean;
@@ -164,6 +166,7 @@ export function HomeHeroBackdrop({
   variant = "home",
   videoSource: desktopVideoSource = VIDEO_SOURCE,
   mobileVideoSource,
+  portraitVideoSource,
   posterSource = POSTER_SOURCE,
   controlPlacement = "viewport",
   homeBloomActive = false,
@@ -184,6 +187,7 @@ export function HomeHeroBackdrop({
     getServerSmallScreen,
   );
   const smallScreenSource =
+    (portraitSmallScreen ? portraitVideoSource : undefined) ??
     mobileVideoSource ??
     (desktopVideoSource === VIDEO_SOURCE
       ? portraitSmallScreen

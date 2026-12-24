@@ -11,7 +11,9 @@ export async function About() {
     <section id="companions" className="relative isolate scroll-mt-24 overflow-hidden bg-blue px-6 py-24 text-white">
       <HomeHeroBackdrop
         variant="coaching"
-        videoSource="/videos/home-fansipan-loop.mp4"
+        // Nền phủ tối nên dùng bản 540p nhẹ (bản 720p tốn thêm khoảng 1,8 MB mỗi lượt xem; Render chỉ cho 5 GB một tháng).
+        videoSource="/videos/home-fansipan-loop-540.mp4"
+        portraitVideoSource="/videos/home-fansipan-loop-540-portrait.mp4"
         posterSource="/images/home-fansipan-poster.webp"
       />
       <div className="relative z-10 mx-auto max-w-[var(--page-w)]">
