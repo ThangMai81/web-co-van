@@ -203,7 +203,10 @@ export default async function ProgramsPage({
               )}
             </div>
           ) : (
-            <ProgramGrid items={programs} journeyBridgeTarget />
+            <>
+              <h2 className="sr-only">Danh sách chương trình</h2>
+              <ProgramGrid items={programs} journeyBridgeTarget />
+            </>
           )}
         </div>
       </section>
