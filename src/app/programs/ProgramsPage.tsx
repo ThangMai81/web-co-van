@@ -40,6 +40,9 @@ export default function ProgramsPage({
   const showSplit = !status && !sort;
   const upcoming = programs.filter((p) => p.status === "upcoming");
   const past = programs.filter((p) => p.status === "past");
+  // Chưa có chuyến leo núi sắp tới: thẻ mời có sẵn trong HTML (ẩn) để mở thẳng link lọc "Leo núi" thì hiện ngay từ đầu,
+  // danh sách bên dưới không bị đẩy xuống khi JS chạy xong (CATALOG_FILTER_SCRIPT).
+  const noClimbAhead = isLoaded && !all.some((p) => p.category === "leo-nui" && p.status === "upcoming");
   const journeyPrograms = showSplit ? [...upcoming, ...past] : programs;
 
   return (
@@ -153,7 +156,11 @@ export default function ProgramsPage({
                   endCard={!category || category === "leo-nui" ? <NextTripPromoCard itemCount={upcoming.length} /> : null}
                 />
               )}
-              {upcoming.length === 0 && category === "leo-nui" && <NextTripPromoCard itemCount={0} />}
+              {noClimbAhead && (category === "leo-nui" || !category) && (
+                <div data-catalog-only="leo-nui" className={category === "leo-nui" ? undefined : "hidden"}>
+                  <NextTripPromoCard itemCount={0} />
+                </div>
+              )}
               {past.length > 0 && (
                 <ProgramGroup
                   title="Đã diễn ra"
