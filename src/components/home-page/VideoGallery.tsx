@@ -8,15 +8,25 @@ import VideoModal from "./VideoModal";
 import styles from "./VideoGallery.module.css";
 import type { GalleryVideo, Video } from "@/types/video";
 import { PROGRAM_VIDEOS } from "@/lib/programVideos";
+import { SUMMIT_FILM } from "@/lib/tripFilms";
 
 /** Chuyến mới nhất: video nằm sẵn trên web (chưa có trên YouTube), đứng ngay sau video nổi bật. */
-const LATEST_TRIP_VIDEO: GalleryVideo = {
-  _id: "fansipan-thang-12-2026",
-  title: "Chinh phục Fansipan, tháng 12/2026",
-  place: "Lào Cai · Núi Fansipan",
-  durationLabel: "01:05",
-  file: PROGRAM_VIDEOS["chinh-phuc-fansipan-thang-12-2026"],
-};
+const LATEST_TRIP_VIDEOS: GalleryVideo[] = [
+  {
+    _id: "fansipan-thang-12-2026-cham-dinh",
+    title: "Khoảnh khắc chạm đỉnh Fansipan",
+    place: "Lào Cai · Tháng 12/2026",
+    durationLabel: "02:03",
+    file: SUMMIT_FILM,
+  },
+  {
+    _id: "fansipan-thang-12-2026",
+    title: "Chinh phục Fansipan, tháng 12/2026",
+    place: "Lào Cai · Núi Fansipan",
+    durationLabel: "01:05",
+    file: PROGRAM_VIDEOS["chinh-phuc-fansipan-thang-12-2026"],
+  },
+];
 
 /**
  * Ảnh bìa thay cho ảnh YouTube tự chọn khi ảnh đó không dùng được.
@@ -57,7 +67,7 @@ function lgSpan(index: number, total: number): 1 | 2 | 4 {
 }
 
 function withLatestTrip(list: Video[]): GalleryVideo[] {
-  return list.length ? [list[0], LATEST_TRIP_VIDEO, ...list.slice(1)] : [];
+  return list.length ? [list[0], ...LATEST_TRIP_VIDEOS, ...list.slice(1)] : [];
 }
 
 export function VideoGallery({ initialVideos }: { initialVideos: Video[] | null }) {
@@ -194,7 +204,7 @@ export function VideoGallery({ initialVideos }: { initialVideos: Video[] | null 
                       // Khớp bố cục thật: điện thoại 2 cột (chỉ thẻ nổi bật và thẻ toàn hàng trải hết bề ngang),
                       // 640–1023px mỗi thẻ 1/2 (thẻ nổi bật trải cả hàng khi số video lẻ), từ 1024px thẻ nổi bật 1/2, thẻ toàn hàng 4/4, còn lại 1/4.
                       sizes={phoneDensityCap(
-                        featured || span === 4 ? 88 : 57,
+                        featured || span === 4 || (index === videos.length - 1 && index % 2 === 1) ? 88 : 57,
                         featured
                           ? `(min-width: 1024px) 50vw, ${videos.length % 2 === 1 ? "100vw" : "(min-width: 640px) 50vw, 100vw"}`
                           : span === 4

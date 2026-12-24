@@ -65,11 +65,8 @@ export function realVideoUrl(url?: string): string | undefined {
   return value;
 }
 
-/** schema.org VideoObject cho video có sẵn đang hiện trên trang chương trình (không áp dụng khi dùng link video ngoài). */
-export function programVideoSchema(slug: string, videoUrl: string | undefined, description: string, base: string) {
-  if (realVideoUrl(videoUrl)) return null;
-  const video = PROGRAM_VIDEOS[slug];
-  if (!video) return null;
+/** schema.org VideoObject cho một video có sẵn trên web. */
+export function localVideoSchema(video: ProgramLocalVideo, description: string, base: string) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
@@ -80,4 +77,11 @@ export function programVideoSchema(slug: string, videoUrl: string | undefined, d
     uploadDate: video.uploadDate,
     duration: video.duration,
   };
+}
+
+/** VideoObject cho video đang hiện trên trang chương trình (không áp dụng khi dùng link video ngoài). */
+export function programVideoSchema(slug: string, videoUrl: string | undefined, description: string, base: string) {
+  if (realVideoUrl(videoUrl)) return null;
+  const video = PROGRAM_VIDEOS[slug];
+  return video ? localVideoSchema(video, description, base) : null;
 }

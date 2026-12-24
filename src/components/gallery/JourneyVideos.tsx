@@ -1,7 +1,11 @@
 import { phoneDensityCap } from "@/lib/imageSizes";
 import Image from "next/image";
 import Link from "next/link";
-import { PROGRAM_VIDEOS } from "@/lib/programVideos";
+import { TripFilm } from "@/components/gallery/TripFilm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PROGRAM_VIDEOS, localVideoSchema } from "@/lib/programVideos";
+import { siteUrl } from "@/lib/siteUrl";
+import { CELEBRATION_FILM } from "@/lib/tripFilms";
 
 const JOURNEYS = [
   { slug: "chinh-phuc-fansipan-thang-12-2026", title: "Fansipan tháng 12/2026", note: "Có tiếng người trong đoàn" },
@@ -16,15 +20,27 @@ function clock(duration: string) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-/** Bốn video hành trình: chỉ hiện ảnh bìa, bấm vào sang trang chương trình để xem (trang này không tải video nào). */
+const CELEBRATION_NOTE =
+  "Ngày cả đoàn ngồi lại sau khi xuống núi: chia sẻ, nhận giấy chứng nhận, đêm gala và lửa trại.";
+
+/** Phim ngày chúc mừng xem tại chỗ, rồi bốn video hành trình bấm vào sang trang chương trình (chưa bấm thì không tải video nào). */
 export function JourneyVideos() {
   return (
     <section id="video" aria-labelledby="video-heading" className="scroll-mt-24 border-t border-blue/10 py-12 md:py-16">
       <h2 id="video-heading" className="font-display text-2xl font-bold text-blue md:text-4xl">
         Xem bằng video
       </h2>
-      <p className="mt-2 max-w-[60ch] text-blue/75">Khoảng một phút cho mỗi hành trình.</p>
-      <ul className="mt-6 grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+      <JsonLd data={localVideoSchema(CELEBRATION_FILM, CELEBRATION_NOTE, siteUrl())} />
+      <div className="mt-6 grid items-center gap-5 lg:grid-cols-[minmax(0,720px)_minmax(0,1fr)] lg:gap-10">
+        <TripFilm film={CELEBRATION_FILM} length={clock(CELEBRATION_FILM.duration)} />
+        <div>
+          <h3 className="font-display text-xl font-bold leading-snug text-blue md:text-2xl">{CELEBRATION_FILM.title}</h3>
+          <p className="mt-2 max-w-[48ch] leading-7 text-blue/75">{CELEBRATION_NOTE}</p>
+        </div>
+      </div>
+      <h3 className="mt-12 font-display text-xl font-bold text-blue md:text-2xl">Từng hành trình</h3>
+      <p className="mt-1 max-w-[60ch] text-blue/75">Khoảng một phút cho mỗi hành trình.</p>
+      <ul className="mt-5 grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
         {JOURNEYS.map(({ slug, title, note }) => {
           const video = PROGRAM_VIDEOS[slug];
           return (

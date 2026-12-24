@@ -32,10 +32,12 @@
   gap: 1rem 0.875rem;
 }
 
-/* Điện thoại: thẻ nổi bật và thẻ toàn hàng trải 2 cột, các thẻ còn lại xếp đôi để gallery không quá dài */
+/* Điện thoại: thẻ nổi bật và thẻ toàn hàng trải 2 cột, các thẻ còn lại xếp đôi để gallery không quá dài.
+   Số video chẵn: thẻ cuối cũng trải cả hàng để không hở một ô trống bên cạnh. */
 @media (max-width: 639px) {
   .featured,
-  .wide {
+  .wide,
+  .card:last-child:nth-child(even) {
     grid-column: span 2;
   }
 }
