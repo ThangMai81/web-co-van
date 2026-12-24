@@ -272,9 +272,9 @@ export function SiteHeader() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    // Menu đóng chỉ trong suốt chứ vẫn phủ màn hình, nên Next tưởng khách đang thấy và tải trước mọi trang
-                    // ngay lúc vào web (~240 KB trên điện thoại). Chờ khách mở menu mới tải.
-                    prefetch={menuOpen}
+                    // Tải trước ngay cả khi menu đóng là cố ý. Đã thử chờ khách mở menu (Render, 24/12/2026): mở trang nhẹ hơn
+                    // ~220 KB nhưng bấm menu chậm từ 0,2–0,3 giây lên 0,9–1,1 giây.
+                    prefetch
                     onClick={() => closeMenu(false)}
                     aria-current={isActive ? "page" : undefined}
                     className={`flex min-h-12 w-full items-center rounded-xl border px-3 py-2 text-left font-display text-lg font-semibold leading-snug transition-colors hover:border-yellow hover:text-blue ${isActive ? "border-yellow bg-yellow text-blue" : "border-blue/10 bg-white text-ink"}`}
@@ -291,7 +291,6 @@ export function SiteHeader() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    prefetch={menuOpen ? null : false}
                     onClick={() => closeMenu(false)}
                     aria-current={isActive ? "page" : undefined}
                     className={`flex min-h-11 items-center justify-center rounded-xl border px-2 py-2 text-center text-sm font-semibold transition-colors hover:border-yellow hover:text-blue ${isActive ? "border-yellow bg-yellow text-blue" : "border-blue/10 bg-blue/5 text-ink"}`}
@@ -314,7 +313,6 @@ export function SiteHeader() {
             ) : (
               <Link
                 href={signInHref(pathname)}
-                prefetch={menuOpen ? null : false}
                 onClick={() => closeMenu(false)}
                 className="flex min-h-12 w-full items-center rounded-xl border border-sun/40 bg-sun px-3 py-2 text-left font-display text-lg font-semibold text-ink"
               >
