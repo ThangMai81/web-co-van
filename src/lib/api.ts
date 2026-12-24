@@ -1,9 +1,9 @@
+import { accountFetch } from "./accountFetch";
 import { clearSession } from "./auth";
 
 export async function apiFetch(path: string, options: RequestInit = {}) {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
+  const res = await accountFetch(path, {
     ...options,
-    credentials: "include", // luôn gửi cookie httpOnly kèm request
     headers: {
       "Content-Type": "application/json",
       ...options.headers,

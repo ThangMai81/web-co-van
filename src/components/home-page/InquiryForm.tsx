@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Check, Send } from "@/lib/icons";
 import { Clock, HeartHandshake, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
+import { accountFetch, usesAccountProxy } from "@/lib/accountFetch";
 import { friendlyError } from "@/lib/friendlyError";
 import { SlowServerHint } from "@/components/ui/SlowServerHint";
 import { warmUpApi } from "@/lib/warmUpApi";
@@ -150,29 +151,30 @@ export function InquiryForm({ coachName, availability, bookingNoticeHours }: { c
     const data = new FormData(form);
 
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/inquiries`,
-        {
-          method: "POST",
-          // Gửi kèm cookie đăng nhập (nếu có) để yêu cầu được gắn với tài khoản, hiện lại ở trang Hành trình 2026.
-          credentials: "include",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: data.get("name"),
-            phone: data.get("phone"),
-            age: Number(data.get("age")),
-            email: data.get("email"),
-            concern,
-            concernDetail: [
-              programOfInterest ? `Hỏi về: ${programOfInterest}` : "",
-              needsDetail ? concernDetail : "",
-              preferredDate ? `Ngày mong muốn: ${formatPreferredDate(preferredDate)}` : "",
-              preferredSlot ? `Khung giờ mong muốn: ${preferredSlot}` : "",
-            ].filter(Boolean).join("\n"),
-            coachName: coachName ?? "",
-          }),
-        },
-      );
+      const request: RequestInit = {
+        method: "POST",
+        // Gửi kèm cookie đăng nhập (nếu có) để yêu cầu được gắn với tài khoản, hiện lại ở trang Hành trình 2026.
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          phone: data.get("phone"),
+          age: Number(data.get("age")),
+          email: data.get("email"),
+          concern,
+          concernDetail: [
+            programOfInterest ? `Hỏi về: ${programOfInterest}` : "",
+            needsDetail ? concernDetail : "",
+            preferredDate ? `Ngày mong muốn: ${formatPreferredDate(preferredDate)}` : "",
+            preferredSlot ? `Khung giờ mong muốn: ${preferredSlot}` : "",
+          ].filter(Boolean).join("\n"),
+          coachName: coachName ?? "",
+        }),
+      };
+      let res = await accountFetch("/api/inquiries", request);
+      // Đi qua web thì mọi khách chung một hạn mức gửi; hết hạn mức thì gửi thẳng, không để mất yêu cầu.
+      if (res.status === 429 && usesAccountProxy()) {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/inquiries`, request);
+      }
 
       if (!res.ok) {
         const json = await res.json().catch(() => null);

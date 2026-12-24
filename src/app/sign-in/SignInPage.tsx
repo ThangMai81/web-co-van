@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
+import { accountFetch } from "@/lib/accountFetch";
 import { COOKIE_BLOCKED_MESSAGE, confirmLogin } from "@/lib/auth";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import styles from "./SignIn.module.css";
@@ -29,6 +30,14 @@ type Mode = "login" | "register";
 
 const delay = (ms: number) =>
   ({ ["--delay"]: `${ms}ms` }) as unknown as CSSProperties;
+
+function postAuth(action: "google" | "register" | "login", body: object) {
+  return accountFetch(`/auth/${action}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
 
 export function SignIn() {
   const [mode, setMode] = useState<Mode>("login");
@@ -64,20 +73,12 @@ export function SignIn() {
     setFormError(null);
     setLoading(true);
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/auth/google`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify({ credential: response.credential }),
-        },
-      );
+      const res = await postAuth("google", { credential: response.credential });
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Chưa đăng nhập được bằng Google, vui lòng thử lại.");
 
-      await confirmLogin(data.user);
+      await confirmLogin(data.user, () => postAuth("google", { credential: response.credential }));
       setSuccess(true);
       setTimeout(() => router.push(returnPath()), 1200);
     } catch (err) {
@@ -117,20 +118,12 @@ export function SignIn() {
 
       setLoading(true);
       try {
-        const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/auth/register`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-            body: JSON.stringify({ name, email, password }),
-          },
-        );
+        const res = await postAuth("register", { name, email, password });
 
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Chưa đăng ký được, vui lòng thử lại.");
 
-        await confirmLogin(data.user);
+        await confirmLogin(data.user, () => postAuth("login", { email, password }));
         setSuccess(true);
         setTimeout(() => router.push(returnPath()), 1200);
       } catch (err) {
@@ -144,20 +137,12 @@ export function SignIn() {
     } else {
       setLoading(true);
       try {
-        const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-            body: JSON.stringify({ email, password }),
-          },
-        );
+        const res = await postAuth("login", { email, password });
 
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Chưa đăng nhập được, vui lòng thử lại.");
 
-        await confirmLogin(data.user);
+        await confirmLogin(data.user, () => postAuth("login", { email, password }));
         setSuccess(true);
         setTimeout(() => router.push(returnPath()), 1200);
       } catch (err) {

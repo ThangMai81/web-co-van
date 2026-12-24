@@ -1,3 +1,4 @@
+import { accountFetch } from "./accountFetch";
 import type { StoredUser } from "./auth";
 
 /** Dữ liệu trang "Hành trình 2026" (/hanh-trinh-2026). */
@@ -129,8 +130,7 @@ export type MyJourney = {
 
 /** null: phiên đăng nhập không còn hoặc lỗi. Trang khi đó hiện các chuyến của cộng đồng. */
 export async function fetchMyJourney(): Promise<MyJourney | null> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/journeys/me?wishYear=${WISH_YEAR}`, {
-    credentials: "include",
+  const res = await accountFetch(`/api/journeys/me?wishYear=${WISH_YEAR}`, {
     cache: "no-store",
   });
   if (!res.ok) return null;
@@ -159,9 +159,8 @@ export function readLocalWishes(user: StoredUser | null): string[] {
 /** Trả về nơi đã lưu, để trang nói đúng cho khách biết. Ném lỗi khi không lưu được ở đâu cả. */
 export async function saveWishes(user: StoredUser | null, choices: string[], toAccount: boolean): Promise<"account" | "device"> {
   if (toAccount) {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/journeys/wish`, {
+    const res = await accountFetch("/api/journeys/wish", {
       method: "PUT",
-      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ year: WISH_YEAR, choices }),
     });

@@ -52,6 +52,21 @@ const nextConfig: NextConfig = {
       sources.map((source) => ({ source, destination, permanent: false })),
     );
   },
+  // Đường dự phòng cho trình duyệt chặn cookie khác tên miền (Safari/iPhone), xem lib/accountFetch.ts.
+  // Chỉ mở đúng những đường dẫn cần cookie đăng nhập.
+  async rewrites() {
+    const api = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+    if (!api) return [];
+    return [
+      "/auth/:action(google|register|login|logout|session)",
+      "/api/journeys/:action(me|wish)",
+      "/api/inquiries",
+      "/api/courses/:id/reviews",
+    ].map((path) => ({
+      source: `/tai-khoan-api${path}`,
+      destination: `${api}${path.replace(/\(.*\)/, "")}`,
+    }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

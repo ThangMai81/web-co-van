@@ -1,3 +1,5 @@
+import { accountFetch, setAccountProxy, usesAccountProxy } from "./accountFetch";
+
 export type StoredUser = {
   id: string;
   email: string;
@@ -35,23 +37,35 @@ export function saveSession(user: StoredUser) {
 
 // FE và BE đang ở hai tên miền con của onrender.com (thuộc Public Suffix List) → cookie đăng nhập là cookie
 // "bên thứ ba"; Safari/iPhone và trình duyệt chặn cookie bên thứ ba sẽ bỏ nó → vừa đăng nhập xong đã bị đăng xuất
-// âm thầm. Sau khi đăng nhập, hỏi lại backend: nếu phiên không được giữ thì báo rõ cho khách thay vì chuyển trang.
+// âm thầm. Sau khi đăng nhập, hỏi lại backend: nếu phiên không được giữ thì đăng nhập lại qua chính tên miền web
+// (accountFetch.ts); vẫn không được mới báo rõ cho khách thay vì chuyển trang.
 export const COOKIE_BLOCKED_MESSAGE =
   "Đăng nhập đúng nhưng trình duyệt đang chặn cookie nên không giữ được phiên (thường gặp trên Safari/iPhone). Hãy thử trình duyệt khác như Chrome, hoặc tắt chặn theo dõi chéo trang trong cài đặt Safari. Cần hỗ trợ: 0935 626 186.";
 
-export async function confirmLogin(user: StoredUser) {
-  saveSession(user);
+async function sessionWasKept(): Promise<boolean> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/session`, {
-      credentials: "include",
-      cache: "no-store",
-    });
+    const res = await accountFetch("/auth/session", { cache: "no-store" });
     // Không chắc chắn (backend lỗi tạm thời) → coi như ổn, không chặn khách.
-    if (!res.ok) return;
+    if (!res.ok) return true;
     const data: { user: StoredUser | null } = await res.json();
-    if (data.user) return;
+    return !!data.user;
   } catch {
-    return;
+    return true;
+  }
+}
+
+/** @param signInAgain gửi lại yêu cầu đăng nhập bằng accountFetch; chỉ gọi khi trình duyệt đã bỏ cookie */
+export async function confirmLogin(user: StoredUser, signInAgain: () => Promise<Response>) {
+  saveSession(user);
+  if (await sessionWasKept()) return;
+  if (!usesAccountProxy()) {
+    setAccountProxy(true);
+    try {
+      if ((await signInAgain()).ok && (await sessionWasKept())) return;
+    } catch {
+      // Đường qua web lỗi -> báo như bên dưới.
+    }
+    setAccountProxy(false);
   }
   localStorage.removeItem(USER_KEY);
   window.dispatchEvent(new Event("authchange"));
@@ -75,10 +89,7 @@ export async function clearSession() {
   window.dispatchEvent(new Event("authchange"));
 
   try {
-    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/logout`, {
-      method: "POST",
-      credentials: "include",
-    });
+    await accountFetch("/auth/logout", { method: "POST" });
   } catch {
     // bỏ qua, client đã tự xóa session rồi
   }
@@ -93,9 +104,7 @@ export async function hydrateSession(): Promise<StoredUser | null> {
 
   try {
     // /auth/session luôn trả 200 ({ user: null } khi chưa đăng nhập) nên không ghi lỗi 401 vào console.
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/session`, {
-      credentials: "include",
-    });
+    const res = await accountFetch("/auth/session");
 
     if (!res.ok) {
       // Backend đang khởi động, lỗi tạm thời (5xx) hoặc chưa có đường này -> giữ nguyên trạng thái hiện có, không đăng xuất oan
