@@ -9,6 +9,8 @@ import styles from "./Hero.module.css";
 const missionHeadingFont = Playfair_Display({
   variable: "--font-mission-display",
   subsets: ["latin", "vietnamese"],
+  // Dòng slogan viết nghiêng: cần phông nghiêng thật (trước đây mượn được từ CSS gộp của trang khác).
+  style: ["normal", "italic"],
   display: "swap",
   // Bản build production gộp CSS khiến font preload này lan sang mọi trang (xem lib/editorialFont.ts).
   preload: false,

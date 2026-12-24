@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
     // Nhúng CSS vào HTML: trang vẽ được ngay khi có HTML. Để CSS ở tệp riêng thì nó phải xếp hàng cùng ~15 tệp JS ở máy
     // Render ~0,1 CPU rồi mới vẽ. Đổi lại HTML nặng hơn và CSS không được nhớ đệm riêng.
     inlineCss: true,
+    // CSS đã nhúng nên tách nhỏ không tốn thêm lượt tải khi mở trang: chỉ gộp những tệp nhỏ, để mỗi trang không phải
+    // mang CSS của trang khác.
+    cssChunking: { type: "graph", requestCost: 1000 },
   },
   async redirects() {
     return Object.entries(typedAddresses).flatMap(([destination, sources]) =>
