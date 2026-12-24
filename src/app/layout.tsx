@@ -10,8 +10,6 @@ import { CATALOG_FILTER_SCRIPT } from "@/lib/catalogFilters";
 import { ApiPreconnect } from "@/components/ApiPreconnect";
 import { siteUrl } from "@/lib/siteUrl";
 import { OPEN_GRAPH_BASE } from "@/lib/openGraphBase";
-import "./globals.css";
-import "@/components/holiday/holiday-header.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-sans-raw",
