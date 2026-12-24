@@ -1,10 +1,12 @@
 import { getCachedApiJson } from "./apiCache";
 
-// Ngay sau khi khởi động, tự gọi vài đường dẫn của chính mình để máy chủ khởi tạo xong bộ ảnh và nạp code các trang.
-// Đo trên Render 24/12/2026: vừa deploy xong, ảnh đầu tiên mất 4,1 giây (các ảnh sau 0,24 giây) và khách đầu phải chờ.
-// Gọi lần lượt, không dồn, để không giành CPU (~0,1 nhân) với khách đang vào.
+// Sau khi khởi động một lúc, tự gọi vài đường dẫn của chính mình để nạp sẵn code và dữ liệu các trang.
+// Phải chờ: lúc vừa khởi động thường có khách đang đợi (máy Render Free thức dậy vì có người vào), mà CPU chỉ ~0,1 nhân.
+// Đo trên Render 24/12/2026: chạy ngay sau 1 giây thì ảnh đầu tiên của khách có lần mất 6,2 giây, vì phải giành CPU.
+// Vì vậy chờ 20 giây rồi gọi lần lượt, nghỉ giữa hai lượt.
 
-const START_DELAY_MS = 1_000;
+const START_DELAY_MS = 20_000;
+const PAUSE_MS = 500;
 const MAX_PROGRAMS = 12;
 const PATHS = [
   "/_next/image?url=%2Fimages%2FSunshine_brand_without_slogan.png&w=96&q=75",
@@ -42,6 +44,7 @@ async function warmPath(url: string) {
   } catch {
     // Chỉ để tăng tốc: lỗi thì bỏ qua, khách vào sẽ khởi tạo như trước.
   }
+  await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
 }
 
 async function warmSelf(base: string) {
