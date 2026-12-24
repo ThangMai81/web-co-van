@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
@@ -87,12 +88,12 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
                     fill
                     // Đúng phần bề ngang ảnh chiếm trong hàng (khung trang tối đa 90rem) để không tải ảnh to gấp đôi cần thiết.
                     // Điện thoại: đo thật là 88% và 42–45% bề ngang màn hình; khai 43,5vw thì máy 390px @3x vừa đúng cỡ 512.
-                    sizes={[
+                    sizes={phoneDensityCap(index === 0 || (index === album.photos.length - 1 && index % 2 === 1) ? 88 : 43.5, [
                       `(min-width: 1440px) ${Math.ceil(widths[albumIndex].desktop[index].share * 87)}rem`,
                       `(min-width: 1024px) ${Math.ceil(widths[albumIndex].desktop[index].share * 96)}vw`,
                       `(min-width: 640px) ${Math.ceil(widths[albumIndex].tablet[index].share * 96)}vw`,
                       index === 0 || (index === album.photos.length - 1 && index % 2 === 1) ? "88vw" : "43.5vw",
-                    ].join(", ")}
+                    ].join(", "))}
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </button>

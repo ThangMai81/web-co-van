@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
@@ -105,7 +106,7 @@ export function CourseProgramChoice() {
                   src={choice.image}
                   alt={choice.alt}
                   fill
-                  sizes="(min-width: 1440px) 638px, (min-width: 768px) 48vw, calc(100vw - 3rem)"
+                  sizes={phoneDensityCap(89, "(min-width: 1440px) 638px, (min-width: 768px) 48vw, calc(100vw - 3rem)")}
                   className={`${styles.panelImage} object-cover`}
                   style={{ objectPosition: choice.imagePosition }}
                 />

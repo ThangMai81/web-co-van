@@ -1,3 +1,4 @@
+import { phoneDensityCap } from "@/lib/imageSizes";
 import { ArrowDown, CalendarDays, MapPin, Radio, Users } from "lucide-react";
 import { CATEGORY_LABELS, STATUS_LABELS } from "@/lib/programLabels";
 import CategoryIcon from "./CategoryIcon";
@@ -144,7 +145,7 @@ export default function ProgramHero({
                   src={coverImage}
                   alt={program.title}
                   priority
-                  sizes="(max-width: 64rem) calc(100vw - 3rem), (max-width: 80rem) 43vw, 552px"
+                  sizes={phoneDensityCap(86, "(max-width: 64rem) calc(100vw - 3rem), (max-width: 80rem) 43vw, 552px")}
                   viewerEnabled={viewerEnabled}
                 />
               </ProgramHeroWarmSweep>

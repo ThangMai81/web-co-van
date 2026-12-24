@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { Hero } from "@/components/home-page/Hero";
 import { CourseProgramChoice } from "@/components/home-page/CourseProgramChoice";
-import { VideoGallery } from "@/components/home-page/VideoGallery";
+import { VideoSection } from "@/components/home-page/VideoSection";
 import { HomeAlbums } from "@/components/home-page/HomeAlbums";
 import { AboutSection } from "@/components/home-page/AboutSection";
 import { VoicesSection } from "@/components/home-page/VoiceSection";
@@ -20,7 +20,7 @@ export function HomePage() {
         <CourseProgramChoice />
         <WhySection />
         <TestimonialsCollage />
-        <VideoGallery />
+        <VideoSection />
         <HomeAlbums />
         <AboutSection />
         <VoicesSection />

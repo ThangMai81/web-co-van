@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneDensityCap } from "@/lib/imageSizes";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -109,7 +110,7 @@ export function Hero({ bookingHref }: { bookingHref: string }) {
               alt="Coach Yến Lê mỉm cười bên kệ sách, tay cầm một cuốn sách"
               fill
               preload
-              sizes="(min-width: 1440px) 628px, (min-width: 1024px) 47vw, calc(100vw - 3rem)"
+              sizes={phoneDensityCap(88, "(min-width: 1440px) 628px, (min-width: 1024px) 47vw, calc(100vw - 3rem)")}
               className="object-cover"
             />
           </div>

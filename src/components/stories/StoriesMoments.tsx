@@ -1,3 +1,4 @@
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/animation/Reveal";
@@ -45,7 +46,7 @@ export function StoriesMoments() {
                         src={`${COMMUNITY}${moment.file}`}
                         alt={programImageCaption(moment.file) ?? moment.label}
                         fill
-                        sizes={index === 0 ? "(min-width: 1440px) 640px, (min-width: 1024px) 48vw, 96vw" : "(min-width: 1024px) 24vw, 47.5vw"}
+                        sizes={index === 0 ? phoneDensityCap(89, "(min-width: 1440px) 640px, (min-width: 1024px) 48vw, calc(100vw - 43px)") : phoneDensityCap(43, "(min-width: 1024px) 24vw, calc(50vw - 27px)")}
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                       />
                     </div>

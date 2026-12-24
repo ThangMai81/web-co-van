@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneDensityCap } from "@/lib/imageSizes";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { CloudRain, HeartHandshake, Sunrise, type LucideIcon } from "lucide-react";
@@ -153,7 +154,7 @@ export function StoriesJourney() {
                         width={1600}
                         height={1000}
                         unoptimized
-                        sizes="(min-width: 768px) 30vw, 85vw"
+                        sizes={phoneDensityCap(88, "(min-width: 768px) 30vw, 85vw")}
                       />
                     </div>
                     <div

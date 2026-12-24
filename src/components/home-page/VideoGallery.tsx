@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneDensityCap } from "@/lib/imageSizes";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -55,9 +56,15 @@ function lgSpan(index: number, total: number): 1 | 2 | 4 {
   return 1;
 }
 
-export function VideoGallery() {
+function withLatestTrip(list: Video[]): GalleryVideo[] {
+  return list.length ? [list[0], LATEST_TRIP_VIDEO, ...list.slice(1)] : [];
+}
+
+export function VideoGallery({ initialVideos }: { initialVideos: Video[] | null }) {
   // null = đang tải: vẫn giữ chỗ cho mục #videos để nút "Xem video" ở hero luôn có chỗ để nhảy tới.
-  const [loadedVideos, setVideos] = useState<GalleryVideo[] | null>(null);
+  const [loadedVideos, setVideos] = useState<GalleryVideo[] | null>(() =>
+    initialVideos ? withLatestTrip(initialVideos) : null,
+  );
   const videos = loadedVideos ?? [];
   const [activeVideo, setActiveVideo] = useState<GalleryVideo | null>(null);
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
@@ -69,14 +76,14 @@ export function VideoGallery() {
   const closeVideo = useCallback(() => setActiveVideo(null), []);
 
   useEffect(() => {
+    if (initialVideos) return;
     fetch("/site-api/videos")
       .then((res) => res.json())
       .then((json) => {
-        const list: Video[] = json.data ?? [];
-        setVideos(list.length ? [list[0], LATEST_TRIP_VIDEO, ...list.slice(1)] : []);
+        setVideos(withLatestTrip(json.data ?? []));
       })
       .catch(() => setVideos([]));
-  }, []);
+  }, [initialVideos]);
 
   // Mở thẳng link /#videos: trình duyệt cuộn trước khi danh sách video tải xong, nên cuộn lại khi đã có.
   useEffect(() => {
@@ -186,15 +193,16 @@ export function VideoGallery() {
                       fill
                       // Khớp bố cục thật: điện thoại 2 cột (chỉ thẻ nổi bật và thẻ toàn hàng trải hết bề ngang),
                       // 640–1023px mỗi thẻ 1/2 (thẻ nổi bật trải cả hàng khi số video lẻ), từ 1024px thẻ nổi bật 1/2, thẻ toàn hàng 4/4, còn lại 1/4.
-                      sizes={
+                      sizes={phoneDensityCap(
+                        featured || span === 4 ? 88 : 57,
                         featured
                           ? `(min-width: 1024px) 50vw, ${videos.length % 2 === 1 ? "100vw" : "(min-width: 640px) 50vw, 100vw"}`
                           : span === 4
                             ? "(min-width: 1024px) 100vw, (min-width: 640px) 50vw, 100vw"
                             : span === 2
                               ? "(min-width: 1440px) 616px, 48vw"
-                              : "(min-width: 1024px) 25vw, 43.5vw"
-                      }
+                              : "(min-width: 1024px) 25vw, 43.5vw",
+                      )}
                       className={`${styles.thumbImg} object-cover`}
                     />
                   </span>

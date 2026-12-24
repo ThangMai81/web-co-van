@@ -1,3 +1,4 @@
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Image from "next/image";
 import Link from "next/link";
 import { Camera } from "@/lib/icons";
@@ -34,7 +35,7 @@ export default function GalleryPromoCard({ itemCount }: { itemCount: number }) {
             src="/images/programs/community/fansipan-t12-leo-tam-nguoi-truoc-nui-3x2.jpg"
             alt=""
             fill
-            sizes="(min-width: 1280px) 498px, (min-width: 640px) 60vw, calc(100vw - 3rem)"
+            sizes={phoneDensityCap(89, "(min-width: 1280px) 498px, (min-width: 640px) 60vw, calc(100vw - 3rem)")}
             className="object-cover"
           />
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ProgramGalleryImageViewer from "./ProgramGalleryImageViewer";
@@ -372,7 +373,7 @@ export default function ProgramGallery({
             src={displaySrc}
             alt={imageLabel}
             fill
-            sizes={layout.sizes}
+            sizes={phoneDensityCap(layout.className.startsWith("col-span-2") ? 77 : 48, layout.sizes)}
             className={`object-cover object-center ${
               revealEntries
                 ? "motion-safe:transition-[clip-path,transform]"

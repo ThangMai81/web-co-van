@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneDensityCap } from "@/lib/imageSizes";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -83,7 +84,7 @@ export default function ProgramDiary({ diary, slug }: { diary: Diary; slug: Prog
                           src={image.src}
                           alt={image.alt}
                           fill
-                          sizes={wide ? "(min-width: 896px) 768px, calc(100vw - 4rem)" : "(min-width: 896px) 23.5rem, (min-width: 640px) 45vw, 90vw"}
+                          sizes={phoneDensityCap(82, wide ? "(min-width: 896px) 768px, calc(100vw - 4rem)" : "(min-width: 896px) 23.5rem, (min-width: 640px) 45vw, 90vw")}
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                         />
                       </button>
@@ -129,7 +130,7 @@ export default function ProgramDiary({ diary, slug }: { diary: Diary; slug: Prog
                     src={PROGRAM_DIARY_CARDS[other].image}
                     alt=""
                     fill
-                    sizes="(min-width: 896px) 27rem, (min-width: 640px) 45vw, 90vw"
+                    sizes={phoneDensityCap(89, "(min-width: 896px) 27rem, (min-width: 640px) 45vw, 90vw")}
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneDensityCap } from "@/lib/imageSizes";
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Quote } from "@/lib/icons";
@@ -48,7 +49,7 @@ export function VoiceCard({
             src={image}
             alt={`Ảnh của ${who}`}
             fill
-            sizes="(min-width: 1440px) 616px, (min-width: 768px) 48vw, calc(100vw - 3rem)"
+            sizes={phoneDensityCap(89, "(min-width: 1440px) 616px, (min-width: 768px) 48vw, calc(100vw - 3rem)")}
             className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
             style={{ objectPosition: imagePosition }}
           />
