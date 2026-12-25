@@ -13,7 +13,7 @@ export type ProgramLocalVideo = {
 export const PROGRAM_VIDEOS: Record<string, ProgramLocalVideo> = {
   "chinh-phuc-fansipan-noc-nha-dong-duong": {
     // ?v=: đổi số khi thay file để trình duyệt không dùng bản cũ đã lưu (cache 7 ngày)
-    src: "/videos/chuong-trinh-fansipan.mp4?v=3",
+    src: "/videos/chuong-trinh-fansipan.mp4?v=4",
     poster: "/images/programs/video-fansipan-poster.jpg?v=3",
     title: "Video giới thiệu hành trình Chinh Phục Fansipan",
     uploadDate: "2026-11-27",
@@ -21,7 +21,7 @@ export const PROGRAM_VIDEOS: Record<string, ProgramLocalVideo> = {
   },
   "chinh-phuc-fansipan-thang-12-2026": {
     // Dựng từ "Video Fan 12.2026.mov" (Drive Sunshine): cảnh thật, tiếng người thật trong chuyến đi, nhạc nền tự soạn
-    src: "/videos/chuong-trinh-fansipan-thang-12.mp4?v=2",
+    src: "/videos/chuong-trinh-fansipan-thang-12.mp4?v=3",
     captions: "/videos/chuong-trinh-fansipan-thang-12.vtt?v=2",
     poster: "/images/programs/video-fansipan-t12-poster.jpg",
     title: "Video hành trình Chinh Phục Fansipan tháng 12/2026",
@@ -29,7 +29,7 @@ export const PROGRAM_VIDEOS: Record<string, ProgramLocalVideo> = {
     duration: "PT65S",
   },
   "kinabalu-gap-go-chinh-minh": {
-    src: "/videos/chuong-trinh-kinabalu.mp4?v=3",
+    src: "/videos/chuong-trinh-kinabalu.mp4?v=4",
     poster: "/images/programs/video-kinabalu-poster.jpg?v=3",
     title: "Video giới thiệu hành trình Kinabalu - Gặp Gỡ Chính Mình",
     uploadDate: "2026-11-27",
@@ -50,7 +50,7 @@ export const PROGRAM_VIDEOS: Record<string, ProgramLocalVideo> = {
     duration: "PT29S",
   },
   "off-chua-lanh-thang-6": {
-    src: "/videos/chuong-trinh-off-chua-lanh.mp4?v=3",
+    src: "/videos/chuong-trinh-off-chua-lanh.mp4?v=4",
     poster: "/images/programs/video-off-chua-lanh-poster.jpg?v=5",
     title: "Video giới thiệu buổi Off Chữa Lành",
     uploadDate: "2026-11-27",

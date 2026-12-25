@@ -4,12 +4,17 @@ import { phoneDensityCap } from "@/lib/imageSizes";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import ProgramGalleryImageViewer from "@/components/programs/ProgramGalleryImageViewer";
 import { justifyRows } from "@/lib/justifyRows";
 import type { PhotoAlbum } from "@/lib/photoAlbums";
 
 // Khoảng cách ảnh từ 640px, khớp sm:gap-3 bên dưới.
 const GAP = "0.75rem";
+// Album dài chỉ mở sẵn 7 ảnh đầu (điện thoại: 1 ảnh lớn và 3 hàng đôi), bấm nút mới tải phần còn lại.
+const PREVIEW_COUNT = 7;
+const COLLAPSE_FROM = 11;
+const isLong = (album: PhotoAlbum) => album.photos.length >= COLLAPSE_FROM;
 
 /**
  * Các album xếp hàng đều chiều cao, giữ nguyên tỉ lệ từng ảnh (không cắt mất người ở mép). Bấm ảnh để xem lớn
@@ -20,13 +25,17 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
   // Khóa = vị trí ảnh trong album đang mở; đặt lại mỗi lần mở để trình xem trả focus về đúng ảnh.
   const triggerRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
   const originIndexRef = useRef<number | null>(null);
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
   const openAlbum = albums[active?.album ?? 0];
   const sources = openAlbum.photos.map((photo) => photo.src);
   const widths = useMemo(
     () =>
       albums.map((album) => {
         const ratios = album.photos.map((photo) => photo.ratio);
-        return { tablet: justifyRows(ratios, 3.9, GAP), desktop: justifyRows(ratios, 5.6, GAP) };
+        // Xếp riêng phần mở sẵn và phần còn lại: hàng nào cũng kín, và mở thêm thì các ảnh đầu không đổi chỗ.
+        const parts = isLong(album) ? [ratios.slice(0, PREVIEW_COUNT), ratios.slice(PREVIEW_COUNT)] : [ratios];
+        const rows = (target: number) => parts.flatMap((part) => justifyRows(part, target, GAP));
+        return { tablet: rows(3.9), desktop: rows(5.6) };
       }),
     [albums],
   );
@@ -70,7 +79,7 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
                 }
                 className={`relative grow-[var(--ratio)] overflow-hidden rounded-xl bg-blue/10 sm:basis-[var(--tablet)] sm:rounded-2xl lg:basis-[var(--desktop)] ${
                   index === 0 ? "basis-full" : "basis-[min(var(--ratio)*var(--row),50%-0.3rem)]"
-                }`}
+                } ${isLong(album) && index >= PREVIEW_COUNT && !expanded.has(album.id) ? "hidden" : ""}`}
               >
                 <button
                   type="button"
@@ -100,6 +109,21 @@ export function PhotoAlbums({ albums }: { albums: PhotoAlbum[] }) {
               </li>
             ))}
           </ul>
+          {isLong(album) && !expanded.has(album.id) && (
+            <button
+              type="button"
+              aria-label={`Xem thêm ${album.photos.length - PREVIEW_COUNT} ảnh: ${album.title}`}
+              onClick={(event) => {
+                const section = event.currentTarget.closest("section");
+                flushSync(() => setExpanded((current) => new Set(current).add(album.id)));
+                // Nút vừa biến mất: đưa focus tới ảnh đầu tiên mới hiện.
+                section?.querySelectorAll<HTMLButtonElement>("li > button")[PREVIEW_COUNT]?.focus({ preventScroll: true });
+              }}
+              className="mt-5 inline-flex min-h-11 items-center rounded-full border border-blue/30 px-5 font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+            >
+              Xem thêm {album.photos.length - PREVIEW_COUNT} ảnh
+            </button>
+          )}
         </section>
       ))}
 

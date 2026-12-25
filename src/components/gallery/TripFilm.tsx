@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { phoneDensityCap } from "@/lib/imageSizes";
+import { videoSrcForScreen } from "@/lib/phoneVideo";
 import type { ProgramLocalVideo } from "@/lib/programVideos";
 
 /** Phim xem ngay tại chỗ: lúc đầu chỉ có ảnh bìa, bấm phát mới tạo thẻ video và tải file. */
@@ -22,7 +23,7 @@ export function TripFilm({ film, length }: { film: ProgramLocalVideo; length: st
           aria-label={film.title}
           className="h-full w-full bg-black"
         >
-          <source src={film.src} type="video/mp4" />
+          <source src={videoSrcForScreen(film.src)} type="video/mp4" />
           {film.captions && <track kind="captions" src={film.captions} srcLang="vi" label="Tiếng Việt" default />}
         </video>
       ) : (

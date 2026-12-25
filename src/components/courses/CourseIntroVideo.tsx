@@ -45,7 +45,7 @@ export default function CourseIntroVideo({
             <>
               <LazyVideo
                 videoRef={videoRef}
-                src="/videos/gioi-thieu-khoa-hoc.mp4"
+                src="/videos/gioi-thieu-khoa-hoc.mp4?v=2"
                 poster="/images/courses/video-gioi-thieu-khoa-hoc-poster.jpg"
                 playsInline
                 controls={playing}

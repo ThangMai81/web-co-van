@@ -20,6 +20,15 @@ type ProgramGalleryImageViewerProps = {
   captions?: string[];
 };
 
+/**
+ * Bản WebP nén sẵn lúc build (scripts/warm-images.mjs) thay cho JPEG gốc: nhẹ hơn mà vẫn đủ nét cho khung xem.
+ * Ảnh ngoài /images giữ nguyên. "Ảnh gốc" ở trên vẫn mở file gốc.
+ */
+const viewerSrc = (src: string) =>
+  src.startsWith("/images/")
+    ? `/_next/image?url=${encodeURIComponent(src)}&w=${window.innerWidth > 1024 ? 1920 : 1200}&q=75`
+    : src;
+
 export default function ProgramGalleryImageViewer({
   programTitle,
   images,
@@ -51,6 +60,8 @@ export default function ProgramGalleryImageViewer({
       : caption ||
         `${programTitle} — ${isDemoPlaceholder ? "ảnh minh họa" : "ảnh"} ${activeIndex + 1}`;
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
+  // Bản nén lỗi thì thử file gốc; file gốc cũng lỗi mới báo.
+  const [failedViewerSrc, setFailedViewerSrc] = useState<string | null>(null);
   const imageFailed = imageSrc !== null && failedImageSrc === imageSrc;
 
   useEffect(() => {
@@ -153,7 +164,7 @@ export default function ProgramGalleryImageViewer({
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (!nextSrc || connection?.saveData) return;
     const preload = new window.Image();
-    preload.src = nextSrc;
+    preload.src = viewerSrc(nextSrc);
   }, [nextSrc]);
 
   const swipe = useSwipe((direction) => {
@@ -235,13 +246,16 @@ export default function ProgramGalleryImageViewer({
           >
             {!imageFailed && (
               <Image
-                src={imageSrc}
+                src={failedViewerSrc === imageSrc ? imageSrc : viewerSrc(imageSrc)}
                 alt={imageLabel}
                 fill
                 unoptimized
                 sizes="100vw"
                 className="object-contain"
-                onError={() => setFailedImageSrc(imageSrc)}
+                onError={() => {
+                  if (failedViewerSrc === imageSrc || viewerSrc(imageSrc) === imageSrc) setFailedImageSrc(imageSrc);
+                  else setFailedViewerSrc(imageSrc);
+                }}
               />
             )}
             {imageFailed && (

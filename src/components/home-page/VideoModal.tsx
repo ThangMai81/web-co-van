@@ -9,6 +9,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { X } from "@/lib/icons";
+import { videoSrcForScreen } from "@/lib/phoneVideo";
 import type { GalleryVideo } from "@/types/video";
 
 export default function VideoModal({
@@ -234,7 +235,7 @@ export default function VideoModal({
         {/* Chỉ iframe này mới thật sự load lúc bấm play, không load sẵn cho cả 6 video cùng lúc */}
         {playerMounted && video.file && (
           <video controls autoPlay playsInline poster={video.file.poster} aria-label={video.title} className="h-full w-full bg-black">
-            <source src={video.file.src} type="video/mp4" />
+            <source src={videoSrcForScreen(video.file.src)} type="video/mp4" />
             {video.file.captions && (
               <track kind="captions" src={video.file.captions} srcLang="vi" label="Tiếng Việt" default />
             )}
