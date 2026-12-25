@@ -71,7 +71,7 @@ export function TestimonialCard({
           onClick={() => setToggled(!expanded)}
           aria-expanded={expanded}
           aria-controls={storyId}
-          className="-mt-2 mb-3 self-start py-2 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
+          className="-mt-3 mb-2 self-start py-3 font-mono text-xs font-bold uppercase tracking-wider text-yellow hover:underline"
         >
           {expanded ? "Thu gọn" : "Đọc thêm"}
           <span className="sr-only">{` câu chuyện của ${testimonial.name}`}</span>

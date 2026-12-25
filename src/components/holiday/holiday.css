@@ -87,6 +87,38 @@ html[data-holiday="cuoi-nam"] .holiday-particles span:nth-child(3n) {
   }
 }
 
+.holiday-greeting__open {
+  display: none;
+}
+
+/* Điện thoại: thu lại còn một nút tròn khi khách cuộn trang hoặc ở trang chi tiết, để không che nút đăng ký. */
+@media (max-width: 767px) {
+  .holiday-greeting[data-compact="true"] {
+    left: 0.75rem;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .holiday-greeting[data-compact="true"] > :not(.holiday-greeting__open) {
+    display: none;
+  }
+
+  .holiday-greeting[data-compact="true"] .holiday-greeting__open {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--color-blue);
+    background: var(--color-yellow);
+  }
+
+  html[data-holiday="giang-sinh"] .holiday-greeting[data-compact="true"] .holiday-greeting__open {
+    color: #fff;
+    background: #b3262f;
+  }
+}
+
 .holiday-greeting__icon {
   display: grid;
   flex: none;
@@ -117,6 +149,16 @@ html[data-holiday="giang-sinh"] .holiday-greeting__icon {
   display: inline-block;
   margin-right: 1rem;
   line-height: 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .holiday-greeting__toggle {
+    min-height: 2.25rem;
+  }
+
+  .holiday-greeting__journey {
+    line-height: 2.25rem;
+  }
 }
 
 .holiday-greeting__close,

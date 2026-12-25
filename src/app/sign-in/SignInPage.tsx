@@ -244,7 +244,7 @@ export function SignIn() {
                     setFormError(null);
                   }}
                   aria-pressed={mode === "login"}
-                  className={`flex-1 rounded-full py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
+                  className={`flex-1 rounded-full py-2 max-md:min-h-11 font-mono text-xs uppercase tracking-wider transition-colors ${
                     mode === "login"
                       ? "text-blue"
                       : "text-blue/70 hover:text-blue"
@@ -259,7 +259,7 @@ export function SignIn() {
                     setFormError(null);
                   }}
                   aria-pressed={mode === "register"}
-                  className={`flex-1 rounded-full py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
+                  className={`flex-1 rounded-full py-2 max-md:min-h-11 font-mono text-xs uppercase tracking-wider transition-colors ${
                     mode === "register"
                       ? "text-blue"
                       : "text-blue/70 hover:text-blue"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sparkles, TreePine, X } from "lucide-react";
@@ -14,6 +14,10 @@ import "./holiday.css";
 
 /** Trang đang làm dở việc đăng nhập: không chen popup vào. */
 const AUTH_PATHS = ["/sign-in", "/forgot-password", "/reset-password"];
+/** Trang chi tiết có nút đăng ký ở cuối màn hình đầu: trên điện thoại lời chúc che mất nút đó. */
+const DETAIL_PATH = /^\/(courses|programs|coaching)\/[^/]+/;
+/** Khách đã cuộn quá mức này là đang đọc trang: điện thoại thu lời chúc thành nút tròn. */
+const COLLAPSE_SCROLL_Y = 120;
 const JOURNEY_DELAY_MS = 900;
 const PARTICLES = Array.from({ length: 22 }, (_, i) => i);
 
@@ -25,6 +29,11 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
   // Component chỉ chạy ở trình duyệt (ssr: false) nên đọc localStorage ngay lúc khởi tạo được.
   const [greetingOpen, setGreetingOpen] = useState(() => !holidayFlag(holiday, "loi-chuc").read());
   const [particlesOn, setParticlesOn] = useState(() => !holidayFlag(holiday, "tat-hieu-ung").read());
+  // Chỉ có tác dụng trên điện thoại (holiday.css); máy tính luôn hiện đủ lời chúc.
+  const [scrolled, setScrolled] = useState(false);
+  const [expandedPath, setExpandedPath] = useState<string | null>(null);
+  const greetingCompact = expandedPath !== pathname && (scrolled || DETAIL_PATH.test(pathname));
+  const greetingCloseRef = useRef<HTMLButtonElement>(null);
   const [shown, setShown] = useState<{ userId: string; journey: UserJourney } | null>(null);
 
   useEffect(() => {
@@ -45,6 +54,20 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
       window.clearTimeout(timer);
     };
   }, [holiday, onAuthPage, onJourneyPage, user]);
+
+  useEffect(() => {
+    if (!greetingOpen) return;
+    let openedAt = window.scrollY;
+    const onScroll = () => {
+      // Tính quãng cuộn từ lúc mở, để khách mở lại ở giữa trang thì lời chúc không thu ngay.
+      if (Math.abs(window.scrollY - openedAt) < COLLAPSE_SCROLL_Y) return;
+      openedAt = window.scrollY;
+      setScrolled(true);
+      setExpandedPath(null);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [greetingOpen, expandedPath]);
 
   const closeJourney = useCallback(() => setShown(null), []);
 
@@ -81,7 +104,19 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
       )}
 
       {greetingOpen && !onAuthPage && !onJourneyPage && (
-        <aside className="holiday-greeting" aria-label="Lời chúc mùa lễ">
+        <aside className="holiday-greeting" data-compact={greetingCompact} aria-label="Lời chúc mùa lễ">
+          <button
+            type="button"
+            aria-label={`Mở lời chúc: ${greeting}`}
+            className="holiday-greeting__open"
+            onClick={() => {
+              setExpandedPath(pathname);
+              // Nút này ẩn đi sau khi mở nên chuyển focus sang nút đóng.
+              window.requestAnimationFrame(() => greetingCloseRef.current?.focus({ preventScroll: true }));
+            }}
+          >
+            <Icon size={20} aria-hidden="true" />
+          </button>
           <span className="holiday-greeting__icon" aria-hidden="true">
             <Icon size={20} />
           </span>
@@ -109,6 +144,7 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
             )}
           </div>
           <button
+            ref={greetingCloseRef}
             type="button"
             aria-label="Đóng lời chúc"
             className="holiday-greeting__close"

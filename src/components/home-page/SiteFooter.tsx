@@ -71,7 +71,7 @@ export function SiteFooter() {
           </p>
           <ul className="mt-6 space-y-3 text-sm text-white/80">
             <li>
-              <a href={telHref(PHONE)} className="group inline-flex items-center gap-3 hover:text-yellow">
+              <a href={telHref(PHONE)} className="group -my-1.5 inline-flex items-center gap-3 py-1.5 hover:text-yellow">
                 <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-yellow transition-colors group-hover:bg-yellow group-hover:text-blue">
                   <Phone size={15} aria-hidden="true" />
                 </span>
@@ -80,7 +80,7 @@ export function SiteFooter() {
             </li>
             {EMAIL && (
               <li>
-                <a href={`mailto:${EMAIL}`} className="group inline-flex items-center gap-3 hover:text-yellow">
+                <a href={`mailto:${EMAIL}`} className="group -my-1.5 inline-flex items-center gap-3 py-1.5 hover:text-yellow">
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-yellow transition-colors group-hover:bg-yellow group-hover:text-blue">
                     <Mail size={15} aria-hidden="true" />
                   </span>
