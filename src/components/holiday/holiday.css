@@ -80,8 +80,8 @@ html[data-holiday="cuoi-nam"] .holiday-particles span:nth-child(3n) {
   }
 }
 
-/* Điện thoại: đang gõ thì bàn phím đẩy dải lời chúc lên ngay trên ô nhập, nên giấu tạm. */
-@media (max-width: 767px) {
+/* Điện thoại (cả khi xoay ngang): đang gõ thì bàn phím đẩy dải lời chúc lên ngay trên ô nhập, nên giấu tạm. */
+@media (max-width: 767px), (max-height: 480px) {
   body:has(:is(input, textarea, select):focus) .holiday-greeting {
     visibility: hidden;
   }
@@ -91,8 +91,9 @@ html[data-holiday="cuoi-nam"] .holiday-particles span:nth-child(3n) {
   display: none;
 }
 
-/* Điện thoại: thu lại còn một nút tròn khi khách cuộn trang hoặc ở trang chi tiết, để không che nút đăng ký. */
-@media (max-width: 767px) {
+/* Điện thoại (cả khi xoay ngang): thu lại còn một nút tròn khi khách cuộn trang, ở trang chi tiết hoặc màn thấp,
+   để không che tiêu đề và nút đăng ký. */
+@media (max-width: 767px), (max-height: 480px) {
   .holiday-greeting[data-compact="true"] {
     left: 0.75rem;
     padding: 0;
@@ -116,6 +117,13 @@ html[data-holiday="cuoi-nam"] .holiday-particles span:nth-child(3n) {
   html[data-holiday="giang-sinh"] .holiday-greeting[data-compact="true"] .holiday-greeting__open {
     color: #fff;
     background: #b3262f;
+  }
+}
+
+/* Xoay ngang: hạ nút tròn sát đáy để không chạm dòng tiêu đề cuối. */
+@media (max-height: 480px) {
+  .holiday-greeting[data-compact="true"] {
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
 }
 

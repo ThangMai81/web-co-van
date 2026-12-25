@@ -2,6 +2,8 @@
 
 /* Điện thoại xoay ngang (thấp, chưa tới cỡ lg): bố cục dọc đặt nút nổi ở chỗ đè lên chữ. */
 @custom-variant phone-landscape (@media (max-width: 1023.98px) and (max-height: 500px));
+/* Điện thoại dọc mà màn thấp (máy nhỏ, hoặc iPhone đang hiện thanh địa chỉ của Safari). */
+@custom-variant phone-short (@media (max-width: 639.98px) and (min-height: 500.02px) and (max-height: 700px));
 
 @theme {
   /* Nâng nhẹ cỡ chữ trên toàn site, giữ nguyên bố cục và khoảng cách. */

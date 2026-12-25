@@ -52,9 +52,10 @@ export function FloatingContact({ motionActive }: { motionActive: boolean }) {
   const coversForm = useCoversForm();
   return (
     <DesktopPortal>
-    {/* Điện thoại xoay ngang: chữ tiêu đề lấp kín chiều cao nên nút để góc trái trên sẽ che chữ → dời sang mép phải, dưới nút tạm dừng.
+    {/* Điện thoại dọc màn thấp: hai nút nằm ngang phía trên chữ (hero chừa chỗ bằng phone-short:pt-…), xếp dọc thì đè tiêu đề.
+        Điện thoại xoay ngang: chữ tiêu đề lấp kín chiều cao nên nút để góc trái trên sẽ che chữ → dời sang mép phải, dưới nút tạm dừng.
         Màn lớn: đặt cao hơn nút "Về đầu trang" (bottom-8, cao 48px) để không bị nút đó che. */}
-    <nav aria-label="Mạng xã hội" className={`absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-28 lg:left-auto lg:right-6 lg:top-auto phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3 transition-[opacity,visibility] duration-300 ${coversForm ? "lg:invisible lg:opacity-0" : ""}`}>
+    <nav aria-label="Mạng xã hội" className={`absolute left-6 top-[88px] z-40 flex flex-col items-center gap-4 md:top-[132px] lg:fixed lg:bottom-28 lg:left-auto lg:right-6 lg:top-auto phone-short:flex-row phone-landscape:left-auto phone-landscape:right-5 phone-landscape:top-[144px] phone-landscape:gap-3 transition-[opacity,visibility] duration-300 ${coversForm ? "lg:invisible lg:opacity-0" : ""}`}>
       <a
         href={FACEBOOK_URL}
         target="_blank"

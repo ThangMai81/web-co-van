@@ -151,7 +151,7 @@ export function Hero() {
         <FloatingContact motionActive={contactMotionActive} />
 
         <div
-          className={`${styles.heroContent} relative z-10 mx-auto flex w-full max-w-[var(--page-w)] flex-1 flex-col justify-center px-6 pt-[120px] pb-8 sm:pt-[74px] sm:pb-20 [@media(min-width:40rem)_and_(max-height:42.5rem)]:pt-[96px] [@media(min-width:40rem)_and_(max-height:42.5rem)]:pb-10`}
+          className={`${styles.heroContent} relative z-10 mx-auto flex w-full max-w-[var(--page-w)] flex-1 flex-col justify-center px-6 pt-[120px] pb-8 phone-short:pt-[164px] sm:pt-[74px] sm:pb-20 [@media(min-width:40rem)_and_(max-height:42.5rem)]:pt-[96px] [@media(min-width:40rem)_and_(max-height:42.5rem)]:pb-10`}
           data-entry-active={entryMotionActive}
         >
           <div

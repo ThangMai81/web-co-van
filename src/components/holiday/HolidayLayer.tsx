@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sparkles, TreePine, X } from "lucide-react";
@@ -18,6 +18,14 @@ const AUTH_PATHS = ["/sign-in", "/forgot-password", "/reset-password"];
 const DETAIL_PATH = /^\/(courses|programs|coaching)\/[^/]+/;
 /** Khách đã cuộn quá mức này là đang đọc trang: điện thoại thu lời chúc thành nút tròn. */
 const COLLAPSE_SCROLL_Y = 120;
+/** Màn thấp (điện thoại nhỏ, đang hiện thanh địa chỉ, hoặc xoay ngang): lời chúc che tiêu đề và nút ở màn hình đầu. */
+const SHORT_SCREEN_QUERY = "(max-width: 767px) and (max-height: 700px), (max-height: 480px)";
+const subscribeShortScreen = (onChange: () => void) => {
+  const query = window.matchMedia(SHORT_SCREEN_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const isShortScreen = () => window.matchMedia(SHORT_SCREEN_QUERY).matches;
 const JOURNEY_DELAY_MS = 900;
 const PARTICLES = Array.from({ length: 22 }, (_, i) => i);
 
@@ -32,7 +40,8 @@ export function HolidayLayer({ holiday }: { holiday: Holiday }) {
   // Chỉ có tác dụng trên điện thoại (holiday.css); máy tính luôn hiện đủ lời chúc.
   const [scrolled, setScrolled] = useState(false);
   const [expandedPath, setExpandedPath] = useState<string | null>(null);
-  const greetingCompact = expandedPath !== pathname && (scrolled || DETAIL_PATH.test(pathname));
+  const shortScreen = useSyncExternalStore(subscribeShortScreen, isShortScreen, () => false);
+  const greetingCompact = expandedPath !== pathname && (scrolled || shortScreen || DETAIL_PATH.test(pathname));
   const greetingCloseRef = useRef<HTMLButtonElement>(null);
   const [shown, setShown] = useState<{ userId: string; journey: UserJourney } | null>(null);
 
